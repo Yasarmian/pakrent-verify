@@ -1,0 +1,8 @@
+{% load i18n %}<div class="row g-3 row-cols-1 row-cols-md-3 row-cols-lg-5">
+{% with s1=_("Register and verify contact details and identity") s2=_("Register the property and its rental units") s3=_("Create the agreement and invite the tenant") s4=_("Both parties review and confirm the same version") s5=_("Legal review, police registration and a verifiable PDF") %}
+<div class="col"><div class="card h-100"><div class="card-body"><div class="feature-icon mb-2">1</div><p class="small mb-0">{{ s1 }}</p></div></div></div>
+<div class="col"><div class="card h-100"><div class="card-body"><div class="feature-icon mb-2">2</div><p class="small mb-0">{{ s2 }}</p></div></div></div>
+<div class="col"><div class="card h-100"><div class="card-body"><div class="feature-icon mb-2">3</div><p class="small mb-0">{{ s3 }}</p></div></div></div>
+<div class="col"><div class="card h-100"><div class="card-body"><div class="feature-icon mb-2">4</div><p class="small mb-0">{{ s4 }}</p></div></div></div>
+<div class="col"><div class="card h-100"><div class="card-body"><div class="feature-icon mb-2">5</div><p class="small mb-0">{{ s5 }}</p></div></div></div>
+{% endwith %}</div>

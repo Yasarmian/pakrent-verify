@@ -1,0 +1,9 @@
+{% extends "public_base.html" %}{% load i18n %}{% block title %}{% trans "Verify agreement" %}{% endblock %}
+{% block content %}<div class="container py-5"><div class="row justify-content-center"><div class="col-lg-8">
+<h1 class="h2 fw-bold text-navy">{% trans "Verify a PakRent Verify document" %}</h1>
+<p class="text-muted">{% trans "Scan the QR code printed on the document, paste the verification link, or check a PDF file's fingerprint." %}</p>
+<div class="card mb-4"><div class="card-body"><h2 class="h6 fw-bold">{% trans "1. Verification link" %}</h2><form method="get" class="d-flex gap-2"><input class="form-control" name="token" placeholder="{% trans 'Paste the link or code from the QR code' %}" aria-label="{% trans 'Verification link' %}" required><button class="btn btn-primary" data-no-disable>{% trans "Check" %}</button></form></div></div>
+<div class="card mb-4"><div class="card-body"><h2 class="h6 fw-bold">{% trans "2. Check a PDF file for modification" %}</h2><p class="small text-muted">{% trans "The SHA-256 fingerprint is calculated in your browser. The file is never uploaded; only the fingerprint is compared." %}</p>
+<input type="file" class="form-control" id="integrity-file" accept="application/pdf" data-lookup-url="{% url 'verify:hash' %}" aria-label="{% trans 'PDF file' %}"><div id="integrity-result" role="status" aria-live="polite"></div></div></div>
+<div class="alert alert-info small mb-0">{% trans "A QR code verifies the associated platform record. A hash comparison verifies whether the digital file has been modified. Neither independently establishes legal validity or official identity verification." %}</div>
+</div></div></div>{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "app_base.html" %}{% load i18n prv %}{% block title %}{% trans "Identity verification" %}{% endblock %}
+{% block content %}<h1 class="h4 fw-bold text-navy mb-1">{% trans "Identity verification" %}</h1>
+<p class="small text-muted">{% trans "Your identity number is encrypted and shown only as its last digit. A valid CNIC format is not proof of identity. Official NADRA verification is not enabled on this platform." %}</p>
+<div class="row g-3"><div class="col-lg-6">
+<div class="card mb-3"><div class="card-header d-flex justify-content-between"><span>{% trans "Identity details" %}</span>{% if record %}{% status_badge record.status record.get_status_display %}{% endif %}</div><div class="card-body">
+{% if record %}<p class="small mb-2">{% trans "On file" %}: <strong>{{ record.get_document_type_display }} {{ record.masked_number }}</strong> · {{ record.name_on_document }}</p>{% if record.rejection_reason %}<div class="alert alert-warning small">{{ record.rejection_reason }}</div>{% endif %}{% endif %}
+{% if not record or record.status not in "PENDING,UNDER_REVIEW" %}<form method="post" novalidate>{% csrf_token %}<input type="hidden" name="action" value="save">{% include "partials/form.html" %}<button class="btn btn-primary btn-sm" type="submit">{% trans "Save details" %}</button></form>{% endif %}
+</div></div></div>
+<div class="col-lg-6"><div class="card mb-3"><div class="card-header">{% trans "Document images" %}</div><div class="card-body">
+<ul class="list-group mb-3">{% for d in docs %}<li class="list-group-item d-flex justify-content-between align-items-center small"><span>{{ d.get_category_display }} · v{{ d.version }}</span><span>{% status_badge d.scan_status d.get_scan_status_display %} <a href="{% url 'documents:stored_link' d.pk %}" class="ms-2">{% trans "View" %}</a></span></li>{% empty %}<li class="list-group-item small text-muted">{% trans "No documents uploaded yet." %}</li>{% endfor %}</ul>
+{% if record %}<form method="post" enctype="multipart/form-data">{% csrf_token %}<input type="hidden" name="action" value="upload">
+<label class="form-label small fw-semibold" for="cat">{% trans "Document" %}</label><select name="category" id="cat" class="form-select form-select-sm mb-2"><option value="CNIC_FRONT">{% trans "CNIC front" %}</option><option value="CNIC_BACK">{% trans "CNIC back" %}</option><option value="ALT_IDENTITY">{% trans "Alternative identity document" %}</option></select>
+{% with form=upload %}{% include "partials/form.html" %}{% endwith %}<button class="btn btn-outline-primary btn-sm" type="submit">{% trans "Upload" %}</button></form>{% endif %}
+</div></div>
+{% if record and record.status in "NOT_SUBMITTED,REJECTED,ADDITIONAL_INFORMATION_REQUIRED" %}<form method="post">{% csrf_token %}<button class="btn btn-teal" name="action" value="submit" data-confirm="{% trans 'Submit your identity documents for review?' %}"><i class="bi bi-send"></i> {% trans "Submit for verification" %}</button></form>{% endif %}
+{% if requests %}<h2 class="h6 fw-bold mt-3">{% trans "History" %}</h2><ul class="timeline small">{% for r in requests %}<li>{{ r.created_at|date:"Y-m-d H:i" }} · {{ r.get_method_display }} · {% status_badge r.status r.get_status_display %}{% if r.is_simulated %} <span class="text-danger">({% trans "simulated" %})</span>{% endif %}</li>{% endfor %}</ul>{% endif %}
+</div></div>{% endblock %}

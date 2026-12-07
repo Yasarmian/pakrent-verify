@@ -1,0 +1,6 @@
+{% extends "public_base.html" %}{% load i18n %}
+{% block title %}{% trans "Frequently asked questions" %}{% endblock %}
+{% block content %}<div class="container py-5"><div class="row justify-content-center"><div class="col-lg-9">
+<h1 class="h2 fw-bold text-navy mb-4">{% trans "Frequently asked questions" %}</h1>
+{% include "core/_faq_body.html" %}
+</div></div></div>{% endblock %}

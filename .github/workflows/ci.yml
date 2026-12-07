@@ -1,0 +1,54 @@
+name: CI
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: pakrent
+          POSTGRES_PASSWORD: ci_only_password
+          POSTGRES_DB: pakrent_verify
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U pakrent" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgres://pakrent:ci_only_password@localhost:5432/pakrent_verify
+      DJANGO_SETTINGS_MODULE: config.settings.testing
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - name: System packages (gettext for translations, PostgreSQL client for the backup/restore test)
+        run: sudo apt-get update && sudo apt-get install -y gettext postgresql-client
+      - name: Install dependencies
+        run: pip install -r requirements-dev.txt && pip check
+      - name: Django checks
+        run: |
+          python manage.py check
+          python manage.py makemigrations --check --dry-run
+          python manage.py compilemessages -l ur
+          python manage.py spectacular --validate --file /tmp/schema.yaml
+      - name: Static files build (same compressed manifest storage as production)
+        env:
+          DJANGO_SETTINGS_MODULE: config.settings.development
+          DEBUG: "false"
+          DJANGO_SECRET_KEY: ci-build-only
+          FIELD_ENCRYPTION_KEY: q7xC1vO4rN0b8Hc7Gz2QeYp7Zc3mJ9a4Wl6uF2sT1dE=
+          HASH_PEPPER: ci-build-only
+          AUDIT_CHECKPOINT_KEY: ci-build-only
+          JWT_SIGNING_KEY: ci-build-only-0123456789abcdef
+        run: python manage.py collectstatic --noinput
+      - name: Tests with coverage (PostgreSQL)
+        run: pytest --cov --cov-report=term --cov-report=xml
+      - uses: actions/upload-artifact@v4
+        with:
+          name: coverage
+          path: coverage.xml

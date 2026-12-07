@@ -1,0 +1,8 @@
+{% extends "app_base.html" %}{% load i18n prv %}{% block title %}{% trans "Invitation" %}{% endblock %}
+{% block content %}<div class="row justify-content-center"><div class="col-lg-6"><div class="card"><div class="card-body p-4"><h1 class="h4 fw-bold text-navy">{% trans "Rental agreement invitation" %}</h1>
+<p>{% blocktrans with who=inv.invited_by.full_name ref=inv.agreement.reference %}{{ who }} invited you to agreement {{ ref }}.{% endblocktrans %}</p>
+<p class="small text-muted">{{ inv.agreement.property.public_location }} · {% status_badge inv.status inv.get_status_display %}</p>
+{% if not email_matches %}<div class="alert alert-danger">{% trans "This invitation was sent to a different email address. Sign in with the invited email to respond." %}</div>
+{% elif inv.status == 'PENDING' %}<form method="post" class="d-flex gap-2 mb-3">{% csrf_token %}<button class="btn btn-teal" name="action" value="accept">{% trans "Accept invitation" %}</button></form>
+<form method="post">{% csrf_token %}<label class="form-label small" for="note">{% trans "Or decline (optional reason)" %}</label><input class="form-control mb-2" id="note" name="note"><button class="btn btn-outline-danger btn-sm" name="action" value="reject" data-confirm="{% trans 'Decline this invitation?' %}">{% trans "Decline" %}</button></form>{% endif %}
+</div></div></div></div>{% endblock %}

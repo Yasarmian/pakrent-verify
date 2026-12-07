@@ -1,0 +1,11 @@
+{% load i18n prv %}<div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3"><div><h1 class="h4 fw-bold text-navy mb-0">{{ agreement.reference }}</h1><div class="small text-muted">{{ agreement.property.title }} · {{ agreement.unit.label }} · {% trans "Version" %} {{ agreement.current_version.version_number }}{% if agreement.renewal_of %} · {% trans "Renewal of" %} {{ agreement.renewal_of.reference }}{% endif %}</div></div>
+<div>{% status_badge agreement.status agreement.get_status_display %}</div></div>
+<ul class="nav nav-tabs mb-3 small">
+<li class="nav-item"><a class="nav-link {% if tab == 'overview' %}active{% endif %}" href="{% url 'agreements:detail' agreement.pk %}">{% trans "Overview" %}</a></li>
+<li class="nav-item"><a class="nav-link {% if tab == 'preview' %}active{% endif %}" href="{% url 'agreements:preview' agreement.pk %}">{% trans "Agreement text" %}</a></li>
+<li class="nav-item"><a class="nav-link {% if tab == 'tenants' %}active{% endif %}" href="{% url 'agreements:tenants' agreement.pk %}">{% trans "Parties" %}</a></li>
+<li class="nav-item"><a class="nav-link {% if tab == 'terms' %}active{% endif %}" href="{% url 'agreements:terms' agreement.pk %}">{% trans "Terms" %}</a></li>
+<li class="nav-item"><a class="nav-link {% if tab == 'documents' %}active{% endif %}" href="{% url 'agreements:documents' agreement.pk %}">{% trans "Documents" %}</a></li>
+<li class="nav-item"><a class="nav-link {% if tab == 'versions' %}active{% endif %}" href="{% url 'agreements:versions' agreement.pk %}">{% trans "Versions" %}</a></li>
+{% if agreement.status in "ACTIVE,RENEWAL_REQUESTED,TERMINATION_REQUESTED,EXPIRED,TERMINATED" %}<li class="nav-item"><a class="nav-link {% if tab == 'payments' %}active{% endif %}" href="{% url 'agreements:payments' agreement.pk %}">{% trans "Payments" %}</a></li>{% endif %}
+</ul>

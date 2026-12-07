@@ -1,0 +1,24 @@
+{% load static i18n %}<!DOCTYPE html>
+{% get_current_language as LANG %}{% get_current_language_bidi as RTL %}
+<html lang="{{ LANG }}" dir="{% if RTL %}rtl{% else %}ltr{% endif %}">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="csrf-token" content="{{ csrf_token }}">
+<meta name="htmx-config" content='{"includeIndicatorStyles": false, "allowScriptTags": false}'>
+<meta name="description" content="{{ PLATFORM_TAGLINE }}">
+<title>{% block title %}{{ PLATFORM_NAME }}{% endblock %} · {{ PLATFORM_NAME }}</title>
+<link rel="icon" href="{% static 'images/favicon.svg' %}" type="image/svg+xml">
+<link rel="stylesheet" href="{% if RTL %}{% static 'vendor/bootstrap/bootstrap.rtl.min.css' %}{% else %}{% static 'vendor/bootstrap/bootstrap.min.css' %}{% endif %}">
+<link rel="stylesheet" href="{% static 'vendor/bootstrap-icons/bootstrap-icons.min.css' %}">
+<link rel="stylesheet" href="{% static 'css/app.css' %}">
+</head>
+<body>
+<a class="skip-link" href="#main">{% trans "Skip to content" %}</a>
+{% if DEMO_MODE %}<div class="demo-banner text-center py-1 px-2"><i class="bi bi-exclamation-octagon"></i> {% trans "Demonstration mode: identity and police verification are SIMULATED. Use fictional data only. Not an official government service." %}</div>{% endif %}
+{% block body %}{% endblock %}
+<script src="{% static 'vendor/bootstrap/bootstrap.bundle.min.js' %}"></script>
+<script src="{% static 'vendor/htmx/htmx.min.js' %}"></script>
+{% block charts %}{% endblock %}
+<script src="{% static 'js/app.js' %}"></script>
+</body>
+</html>

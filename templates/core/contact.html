@@ -1,0 +1,7 @@
+{% extends "public_base.html" %}{% load i18n %}
+{% block title %}{% trans "Contact us" %}{% endblock %}
+{% block content %}<div class="container py-5"><div class="row g-4">
+<div class="col-lg-5"><h1 class="h2 fw-bold text-navy">{% trans "Contact us" %}</h1><p class="text-muted">{% trans "Questions about the platform, a pilot or an integration? Send us a message. Do not include CNIC numbers or other sensitive data." %}</p>
+<p class="small mb-1"><i class="bi bi-geo-alt"></i> {% trans "Abbottabad, Khyber Pakhtunkhwa (pilot)" %}</p></div>
+<div class="col-lg-7"><div class="card"><div class="card-body"><form method="post" novalidate>{% csrf_token %}{% include "partials/form.html" %}<button class="btn btn-primary" type="submit">{% trans "Send message" %}</button></form></div></div></div>
+</div></div>{% endblock %}

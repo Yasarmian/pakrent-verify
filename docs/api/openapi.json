@@ -1,0 +1,3438 @@
+{
+    "openapi": "3.0.3",
+    "info": {
+        "title": "PakRent Verify API",
+        "version": "1.0.0",
+        "description": "Versioned REST API for the PakRent Verify tenancy platform. Government integrations are simulated (mock providers) unless explicitly configured with authorised access."
+    },
+    "paths": {
+        "/api/v1/agreements/": {
+            "get": {
+                "operationId": "agreements_retrieve",
+                "tags": [
+                    "agreements"
+                ],
+                "security": [
+                    {
+                        "jwtAuth": []
+                    },
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "post": {
+                "operationId": "agreements_create",
+                "tags": [
+                    "agreements"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AgreementCreateRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AgreementCreateRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AgreementCreateRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "jwtAuth": []
+                    },
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AgreementDetail"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/v1/agreements/{id}/": {
+            "get": {
+                "operationId": "agreements_retrieve_2",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "agreements"
+                ],
+                "security": [
+                    {
+                        "jwtAuth": []
+                    },
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AgreementDetail"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "patch": {
+                "operationId": "agreements_partial_update",
+                "description": "Update draft terms (landlord/dealer, DRAFT or CORRECTION_REQUESTED only).",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "agreements"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PatchedTermsRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PatchedTermsRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PatchedTermsRequest"
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "jwtAuth": []
+                    },
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AgreementDetail"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/v1/agreements/{id}/accept/": {
+            "post": {
+                "operationId": "agreements_accept_create",
+                "description": "With invitation_token: join the agreement as the invited tenant. Without: accept the proposed terms.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "agreements"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AcceptRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AcceptRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AcceptRequest"
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "jwtAuth": []
+                    },
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AgreementDetail"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/v1/agreements/{id}/consent/": {
+            "post": {
+                "operationId": "agreements_consent_create",
+                "description": "Two steps: action=send_code issues an OTP bound to the current version hash; action=confirm with\nversion_id, content_hash, code and accept_statement=true records the consent. Send an Idempotency-Key.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "agreements"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ConsentRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ConsentRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ConsentRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "jwtAuth": []
+                    },
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/v1/agreements/{id}/document/": {
+            "get": {
+                "operationId": "agreements_document_list",
+                "description": "Generated PDFs with short-lived (5 minute), user-bound download URLs.",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "agreements"
+                ],
+                "security": [
+                    {
+                        "jwtAuth": []
+                    },
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/GeneratedDocument"
+                                    }
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/v1/agreements/{id}/invite/": {
+            "post": {
+                "operationId": "agreements_invite_create",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "agreements"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/InviteRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/InviteRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/InviteRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "jwtAuth": []
+                    },
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/v1/agreements/{id}/renew/": {
+            "post": {
+                "operationId": "agreements_renew_create",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "agreements"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/RenewRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/RenewRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/RenewRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "jwtAuth": []
+                    },
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/v1/agreements/{id}/request-correction/": {
+            "post": {
+                "operationId": "agreements_request_correction_create",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "agreements"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CorrectionRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CorrectionRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CorrectionRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "jwtAuth": []
+                    },
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/v1/agreements/{id}/submit/": {
+            "post": {
+                "operationId": "agreements_submit_create",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "agreements"
+                ],
+                "security": [
+                    {
+                        "jwtAuth": []
+                    },
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AgreementDetail"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/v1/agreements/{id}/terminate/": {
+            "post": {
+                "operationId": "agreements_terminate_create",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "agreements"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/TerminateRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/TerminateRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/TerminateRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "jwtAuth": []
+                    },
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/v1/agreements/{id}/versions/": {
+            "get": {
+                "operationId": "agreements_versions_list",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "agreements"
+                ],
+                "security": [
+                    {
+                        "jwtAuth": []
+                    },
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/Version"
+                                    }
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/v1/auth/login/": {
+            "post": {
+                "operationId": "auth_login_create",
+                "tags": [
+                    "auth"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/LoginRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/LoginRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/LoginRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {}
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/TokenPair"
+                                }
+                            }
+                        },
+                        "description": ""
+                    },
+                    "202": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/MFARequired"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/v1/auth/logout/": {
+            "post": {
+                "operationId": "auth_logout_create",
+                "tags": [
+                    "auth"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/LogoutRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/LogoutRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/LogoutRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "jwtAuth": []
+                    },
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "responses": {
+                    "204": {
+                        "description": "No response body"
+                    }
+                }
+            }
+        },
+        "/api/v1/auth/password-reset/": {
+            "post": {
+                "operationId": "auth_password_reset_create",
+                "description": "{email} sends a reset e-mail (always 202, never reveals whether the account exists).\n{uid, token, new_password} sets the new password and revokes every session and refresh token.",
+                "tags": [
+                    "auth"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PasswordResetRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PasswordResetRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PasswordResetRequest"
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {}
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/v1/auth/register/": {
+            "post": {
+                "operationId": "auth_register_create",
+                "tags": [
+                    "auth"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/RegisterRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/RegisterRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/RegisterRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {}
+                ],
+                "responses": {
+                    "201": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Profile"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/v1/auth/token/refresh/": {
+            "post": {
+                "operationId": "auth_token_refresh_create",
+                "description": "Rotating refresh tokens; the old refresh token is blacklisted. Suspended or locked users are refused.",
+                "tags": [
+                    "auth"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/TokenRefreshRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/TokenRefreshRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/TokenRefreshRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/v1/auth/verify-email/": {
+            "post": {
+                "operationId": "auth_verify_email_create",
+                "tags": [
+                    "auth"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/EmailVerifyRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/EmailVerifyRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/EmailVerifyRequest"
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "jwtAuth": []
+                    },
+                    {
+                        "cookieAuth": []
+                    },
+                    {}
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/v1/auth/verify-otp/": {
+            "post": {
+                "operationId": "auth_verify_otp_create",
+                "description": "purpose=login_mfa: exchange mfa_token + code for tokens (no auth).\npurpose=mobile: authenticated; omit `code` to send a code, include it to confirm the mobile number.",
+                "tags": [
+                    "auth"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/OTPVerifyRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/OTPVerifyRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/OTPVerifyRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "jwtAuth": []
+                    },
+                    {
+                        "cookieAuth": []
+                    },
+                    {}
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/v1/dashboard/statistics/": {
+            "get": {
+                "operationId": "dashboard_statistics_retrieve",
+                "tags": [
+                    "dashboard"
+                ],
+                "security": [
+                    {
+                        "jwtAuth": []
+                    },
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/v1/dashboard/summary/": {
+            "get": {
+                "operationId": "dashboard_summary_retrieve",
+                "tags": [
+                    "dashboard"
+                ],
+                "security": [
+                    {
+                        "jwtAuth": []
+                    },
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/v1/documents/download/{token}/": {
+            "get": {
+                "operationId": "documents_download_retrieve",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "token",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "agreements"
+                ],
+                "security": [
+                    {
+                        "jwtAuth": []
+                    },
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/pdf": {
+                                "schema": {
+                                    "type": "string",
+                                    "format": "binary"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/v1/notifications/": {
+            "get": {
+                "operationId": "notifications_retrieve",
+                "tags": [
+                    "notifications"
+                ],
+                "security": [
+                    {
+                        "jwtAuth": []
+                    },
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/v1/notifications/{id}/read/": {
+            "post": {
+                "operationId": "notifications_read_create",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "notifications"
+                ],
+                "security": [
+                    {
+                        "jwtAuth": []
+                    },
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Notification"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/v1/profile/": {
+            "get": {
+                "operationId": "profile_retrieve",
+                "tags": [
+                    "profile"
+                ],
+                "security": [
+                    {
+                        "jwtAuth": []
+                    },
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "patch": {
+                "operationId": "profile_partial_update",
+                "tags": [
+                    "profile"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PatchedProfileRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PatchedProfileRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PatchedProfileRequest"
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "jwtAuth": []
+                    },
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/v1/profile/identity-verification/": {
+            "post": {
+                "operationId": "profile_identity_verification_create",
+                "tags": [
+                    "profile"
+                ],
+                "requestBody": {
+                    "content": {
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/IdentitySubmitRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "jwtAuth": []
+                    },
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/v1/properties/": {
+            "get": {
+                "operationId": "properties_retrieve",
+                "tags": [
+                    "properties"
+                ],
+                "security": [
+                    {
+                        "jwtAuth": []
+                    },
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "post": {
+                "operationId": "properties_create",
+                "tags": [
+                    "properties"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PropertyRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PropertyRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PropertyRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "jwtAuth": []
+                    },
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/v1/properties/{id}/": {
+            "get": {
+                "operationId": "properties_retrieve_2",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "properties"
+                ],
+                "security": [
+                    {
+                        "jwtAuth": []
+                    },
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "patch": {
+                "operationId": "properties_partial_update",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "properties"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PatchedPropertyRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PatchedPropertyRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/PatchedPropertyRequest"
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "jwtAuth": []
+                    },
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/v1/properties/{id}/units/": {
+            "get": {
+                "operationId": "properties_units_list",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "properties"
+                ],
+                "security": [
+                    {
+                        "jwtAuth": []
+                    },
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/Unit"
+                                    }
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            },
+            "post": {
+                "operationId": "properties_units_create",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "properties"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/UnitRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/UnitRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/UnitRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "jwtAuth": []
+                    },
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Unit"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/v1/properties/{id}/verification/": {
+            "post": {
+                "operationId": "properties_verification_create",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "properties"
+                ],
+                "security": [
+                    {
+                        "jwtAuth": []
+                    },
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/v1/registrations/": {
+            "get": {
+                "operationId": "registrations_retrieve",
+                "tags": [
+                    "registrations"
+                ],
+                "security": [
+                    {
+                        "jwtAuth": []
+                    },
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/v1/registrations/{id}/": {
+            "get": {
+                "operationId": "registrations_retrieve_2",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "registrations"
+                ],
+                "security": [
+                    {
+                        "jwtAuth": []
+                    },
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Registration"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/v1/registrations/{id}/decision/": {
+            "post": {
+                "operationId": "registrations_decision_create",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "registrations"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/DecisionRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/DecisionRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/DecisionRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "jwtAuth": []
+                    },
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Registration"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/v1/registrations/{id}/request-correction/": {
+            "post": {
+                "operationId": "registrations_request_correction_create",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "registrations"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/DecisionRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/DecisionRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/DecisionRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "jwtAuth": []
+                    },
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Registration"
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/v1/verification/requests/": {
+            "get": {
+                "operationId": "verification_requests_list",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "kind",
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "identity",
+                                "legal",
+                                "property"
+                            ]
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "state",
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "all",
+                                "closed",
+                                "open"
+                            ]
+                        }
+                    }
+                ],
+                "tags": [
+                    "verification"
+                ],
+                "security": [
+                    {
+                        "jwtAuth": []
+                    },
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/VerificationRequest"
+                                    }
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/v1/verification/requests/{id}/": {
+            "get": {
+                "operationId": "verification_requests_retrieve",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "verification"
+                ],
+                "security": [
+                    {
+                        "jwtAuth": []
+                    },
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/v1/verification/requests/{id}/decision/": {
+            "post": {
+                "operationId": "verification_requests_decision_create",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "verification"
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/DecisionRequest"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/DecisionRequest"
+                            }
+                        },
+                        "multipart/form-data": {
+                            "schema": {
+                                "$ref": "#/components/schemas/DecisionRequest"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "security": [
+                    {
+                        "jwtAuth": []
+                    },
+                    {
+                        "cookieAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        },
+        "/api/v1/verify/{token}/": {
+            "get": {
+                "operationId": "verify_retrieve",
+                "description": "Public, rate-limited. Returns only non-sensitive facts (no names, CNICs, contact details or rent).",
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "token",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "required": true
+                    }
+                ],
+                "tags": [
+                    "verification"
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "additionalProperties": {}
+                                }
+                            }
+                        },
+                        "description": ""
+                    }
+                }
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "AcceptRequest": {
+                "type": "object",
+                "properties": {
+                    "invitation_token": {
+                        "type": "string",
+                        "description": "Join an agreement with the token from the invitation link. Omit to accept the proposed terms of the current version."
+                    }
+                }
+            },
+            "AccountTypeEnum": {
+                "enum": [
+                    "LANDLORD",
+                    "LEGAL_OFFICER",
+                    "POLICE_OFFICER",
+                    "PROPERTY_DEALER",
+                    "TENANT"
+                ],
+                "type": "string",
+                "description": "* `LANDLORD` - LANDLORD\n* `LEGAL_OFFICER` - LEGAL_OFFICER\n* `POLICE_OFFICER` - POLICE_OFFICER\n* `PROPERTY_DEALER` - PROPERTY_DEALER\n* `TENANT` - TENANT"
+            },
+            "ActionEnum": {
+                "enum": [
+                    "send_code",
+                    "confirm"
+                ],
+                "type": "string",
+                "description": "* `send_code` - send_code\n* `confirm` - confirm"
+            },
+            "AgreementCreateLanguageEnum": {
+                "enum": [
+                    "en",
+                    "ur"
+                ],
+                "type": "string",
+                "description": "* `en` - en\n* `ur` - ur"
+            },
+            "AgreementCreateRequest": {
+                "type": "object",
+                "properties": {
+                    "unit": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "language": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/AgreementCreateLanguageEnum"
+                            }
+                        ],
+                        "default": "en"
+                    },
+                    "landlord_email": {
+                        "type": "string",
+                        "format": "email",
+                        "minLength": 1,
+                        "description": "Dealers only: the landlord's registered e-mail."
+                    },
+                    "terms": {
+                        "$ref": "#/components/schemas/TermsRequest"
+                    }
+                },
+                "required": [
+                    "terms",
+                    "unit"
+                ]
+            },
+            "AgreementDetail": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "readOnly": true
+                    },
+                    "reference": {
+                        "type": "string",
+                        "readOnly": true
+                    },
+                    "status": {
+                        "$ref": "#/components/schemas/AgreementDetailStatusEnum"
+                    },
+                    "legal_status": {
+                        "$ref": "#/components/schemas/RegistrationStatusEnum"
+                    },
+                    "registration_status": {
+                        "$ref": "#/components/schemas/RegistrationStatusEnum"
+                    },
+                    "property_reference": {
+                        "type": "string",
+                        "readOnly": true
+                    },
+                    "location": {
+                        "type": "string",
+                        "readOnly": true
+                    },
+                    "unit_label": {
+                        "type": "string",
+                        "readOnly": true
+                    },
+                    "language": {
+                        "$ref": "#/components/schemas/Language796Enum"
+                    },
+                    "start_date": {
+                        "type": "string",
+                        "format": "date",
+                        "nullable": true
+                    },
+                    "end_date": {
+                        "type": "string",
+                        "format": "date",
+                        "nullable": true
+                    },
+                    "created_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "readOnly": true
+                    },
+                    "updated_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "readOnly": true
+                    },
+                    "current_version": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/Version"
+                            }
+                        ],
+                        "readOnly": true
+                    },
+                    "terms": {
+                        "type": "object",
+                        "additionalProperties": {},
+                        "readOnly": true
+                    },
+                    "parties": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "additionalProperties": {}
+                        },
+                        "readOnly": true
+                    },
+                    "police_station_name": {
+                        "type": "string",
+                        "readOnly": true
+                    },
+                    "renewal_of": {
+                        "type": "string",
+                        "format": "uuid",
+                        "nullable": true
+                    },
+                    "submitted_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "nullable": true
+                    },
+                    "activated_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "nullable": true
+                    },
+                    "closed_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "nullable": true
+                    },
+                    "status_reason": {
+                        "type": "string",
+                        "maxLength": 255
+                    },
+                    "your_relation": {
+                        "type": "string",
+                        "readOnly": true
+                    }
+                },
+                "required": [
+                    "created_at",
+                    "current_version",
+                    "id",
+                    "location",
+                    "parties",
+                    "police_station_name",
+                    "property_reference",
+                    "reference",
+                    "terms",
+                    "unit_label",
+                    "updated_at",
+                    "your_relation"
+                ]
+            },
+            "AgreementDetailStatusEnum": {
+                "enum": [
+                    "DRAFT",
+                    "INVITATION_SENT",
+                    "AWAITING_TENANT_REVIEW",
+                    "CORRECTION_REQUESTED",
+                    "AWAITING_PARTY_CONSENT",
+                    "PARTIES_CONFIRMED",
+                    "LEGAL_REVIEW_PENDING",
+                    "REGISTRATION_PENDING",
+                    "READY_FOR_ACTIVATION",
+                    "ACTIVE",
+                    "RENEWAL_REQUESTED",
+                    "TERMINATION_REQUESTED",
+                    "EXPIRED",
+                    "TERMINATED",
+                    "CANCELLED"
+                ],
+                "type": "string",
+                "description": "* `DRAFT` - Draft\n* `INVITATION_SENT` - Invitation sent\n* `AWAITING_TENANT_REVIEW` - Awaiting tenant review\n* `CORRECTION_REQUESTED` - Correction requested\n* `AWAITING_PARTY_CONSENT` - Awaiting party consent\n* `PARTIES_CONFIRMED` - Parties confirmed\n* `LEGAL_REVIEW_PENDING` - Legal review pending\n* `REGISTRATION_PENDING` - Registration pending\n* `READY_FOR_ACTIVATION` - Ready for activation\n* `ACTIVE` - Active\n* `RENEWAL_REQUESTED` - Renewal requested\n* `TERMINATION_REQUESTED` - Termination requested\n* `EXPIRED` - Expired\n* `TERMINATED` - Terminated\n* `CANCELLED` - Cancelled"
+            },
+            "CategoryEnum": {
+                "enum": [
+                    "HOUSE",
+                    "APARTMENT",
+                    "FLAT",
+                    "PORTION",
+                    "SHOP",
+                    "OFFICE",
+                    "COMMERCIAL_BUILDING",
+                    "HOSTEL",
+                    "WAREHOUSE",
+                    "OTHER"
+                ],
+                "type": "string",
+                "description": "* `HOUSE` - Residential house\n* `APARTMENT` - Apartment\n* `FLAT` - Flat\n* `PORTION` - Residential portion\n* `SHOP` - Shop\n* `OFFICE` - Commercial office\n* `COMMERCIAL_BUILDING` - Commercial building\n* `HOSTEL` - Hostel\n* `WAREHOUSE` - Warehouse\n* `OTHER` - Other"
+            },
+            "ConsentRequest": {
+                "type": "object",
+                "properties": {
+                    "action": {
+                        "$ref": "#/components/schemas/ActionEnum"
+                    },
+                    "version_id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "content_hash": {
+                        "type": "string",
+                        "minLength": 1,
+                        "pattern": "^[0-9a-f]{64}$"
+                    },
+                    "code": {
+                        "type": "string",
+                        "minLength": 1,
+                        "pattern": "^\\d{6}$"
+                    },
+                    "accept_statement": {
+                        "type": "boolean",
+                        "default": false
+                    },
+                    "typed_signature": {
+                        "type": "string",
+                        "maxLength": 150
+                    }
+                },
+                "required": [
+                    "action"
+                ]
+            },
+            "CorrectionRequest": {
+                "type": "object",
+                "properties": {
+                    "note": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 1500
+                    }
+                },
+                "required": [
+                    "note"
+                ]
+            },
+            "DecisionEnum": {
+                "enum": [
+                    "START_REVIEW",
+                    "APPROVE",
+                    "REJECT",
+                    "REQUEST_CORRECTION"
+                ],
+                "type": "string",
+                "description": "* `START_REVIEW` - START_REVIEW\n* `APPROVE` - APPROVE\n* `REJECT` - REJECT\n* `REQUEST_CORRECTION` - REQUEST_CORRECTION"
+            },
+            "DecisionRequest": {
+                "type": "object",
+                "properties": {
+                    "decision": {
+                        "$ref": "#/components/schemas/DecisionEnum"
+                    },
+                    "reason": {
+                        "type": "string",
+                        "default": "",
+                        "maxLength": 1500
+                    },
+                    "legal_reference": {
+                        "type": "string",
+                        "default": "",
+                        "maxLength": 80
+                    },
+                    "notary_attested": {
+                        "type": "boolean",
+                        "default": false
+                    },
+                    "official_reference": {
+                        "type": "string",
+                        "default": "",
+                        "maxLength": 80
+                    }
+                },
+                "required": [
+                    "decision"
+                ]
+            },
+            "DocumentTypeEnum": {
+                "enum": [
+                    "CNIC",
+                    "SNIC",
+                    "NICOP",
+                    "POC",
+                    "PASSPORT"
+                ],
+                "type": "string",
+                "description": "* `CNIC` - CNIC\n* `SNIC` - SNIC\n* `NICOP` - NICOP\n* `POC` - POC\n* `PASSPORT` - PASSPORT"
+            },
+            "EmailVerifyRequest": {
+                "type": "object",
+                "properties": {
+                    "token": {
+                        "type": "string",
+                        "description": "Token from the verification e-mail. Omit to resend the e-mail."
+                    }
+                }
+            },
+            "GeneratedDocument": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "doc_type": {
+                        "type": "string"
+                    },
+                    "language": {
+                        "type": "string"
+                    },
+                    "sha256": {
+                        "type": "string"
+                    },
+                    "status": {
+                        "type": "string"
+                    },
+                    "is_demonstration": {
+                        "type": "boolean"
+                    },
+                    "version_number": {
+                        "type": "integer"
+                    },
+                    "created_at": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "download_url": {
+                        "type": "string",
+                        "readOnly": true
+                    }
+                },
+                "required": [
+                    "created_at",
+                    "doc_type",
+                    "download_url",
+                    "id",
+                    "is_demonstration",
+                    "language",
+                    "sha256",
+                    "status",
+                    "version_number"
+                ]
+            },
+            "IdentitySubmitRequest": {
+                "type": "object",
+                "properties": {
+                    "document_type": {
+                        "$ref": "#/components/schemas/DocumentTypeEnum"
+                    },
+                    "identity_number": {
+                        "type": "string",
+                        "writeOnly": true,
+                        "minLength": 1,
+                        "maxLength": 30
+                    },
+                    "name_on_document": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 150
+                    },
+                    "date_of_birth": {
+                        "type": "string",
+                        "format": "date",
+                        "nullable": true
+                    },
+                    "cnic_front": {
+                        "type": "string",
+                        "format": "binary"
+                    },
+                    "cnic_back": {
+                        "type": "string",
+                        "format": "binary"
+                    },
+                    "alt_document": {
+                        "type": "string",
+                        "format": "binary",
+                        "description": "For passport / non-NIC documents."
+                    },
+                    "submit": {
+                        "type": "boolean",
+                        "default": true,
+                        "description": "Submit for verification after saving."
+                    }
+                },
+                "required": [
+                    "document_type",
+                    "identity_number",
+                    "name_on_document"
+                ]
+            },
+            "InviteRequest": {
+                "type": "object",
+                "properties": {
+                    "email": {
+                        "type": "string",
+                        "format": "email",
+                        "minLength": 1
+                    },
+                    "full_name": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 150
+                    },
+                    "role": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/RoleEnum"
+                            }
+                        ],
+                        "default": "TENANT"
+                    }
+                },
+                "required": [
+                    "email",
+                    "full_name"
+                ]
+            },
+            "Language796Enum": {
+                "enum": [
+                    "en",
+                    "ur"
+                ],
+                "type": "string",
+                "description": "* `en` - English\n* `ur` - Urdu"
+            },
+            "LevelEnum": {
+                "enum": [
+                    "info",
+                    "action",
+                    "success",
+                    "warning",
+                    "security"
+                ],
+                "type": "string",
+                "description": "* `info` - Information\n* `action` - Action required\n* `success` - Success\n* `warning` - Warning\n* `security` - Security"
+            },
+            "LoginRequest": {
+                "type": "object",
+                "properties": {
+                    "email": {
+                        "type": "string",
+                        "format": "email",
+                        "minLength": 1
+                    },
+                    "password": {
+                        "type": "string",
+                        "writeOnly": true,
+                        "minLength": 1
+                    }
+                },
+                "required": [
+                    "email",
+                    "password"
+                ]
+            },
+            "LogoutRequest": {
+                "type": "object",
+                "properties": {
+                    "refresh": {
+                        "type": "string",
+                        "minLength": 1
+                    }
+                },
+                "required": [
+                    "refresh"
+                ]
+            },
+            "MFARequired": {
+                "type": "object",
+                "properties": {
+                    "mfa_required": {
+                        "type": "boolean"
+                    },
+                    "mfa_token": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "mfa_required",
+                    "mfa_token"
+                ]
+            },
+            "Notification": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "readOnly": true
+                    },
+                    "code": {
+                        "type": "string",
+                        "maxLength": 60
+                    },
+                    "level": {
+                        "$ref": "#/components/schemas/LevelEnum"
+                    },
+                    "title": {
+                        "type": "string",
+                        "maxLength": 150
+                    },
+                    "body": {
+                        "type": "string"
+                    },
+                    "link": {
+                        "type": "string",
+                        "maxLength": 255
+                    },
+                    "is_read": {
+                        "type": "boolean"
+                    },
+                    "read_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "nullable": true
+                    },
+                    "created_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "readOnly": true
+                    }
+                },
+                "required": [
+                    "code",
+                    "created_at",
+                    "id",
+                    "title"
+                ]
+            },
+            "OTPVerifyPurposeEnum": {
+                "enum": [
+                    "login_mfa",
+                    "mobile"
+                ],
+                "type": "string",
+                "description": "* `login_mfa` - login_mfa\n* `mobile` - mobile"
+            },
+            "OTPVerifyRequest": {
+                "type": "object",
+                "properties": {
+                    "purpose": {
+                        "$ref": "#/components/schemas/OTPVerifyPurposeEnum"
+                    },
+                    "code": {
+                        "oneOf": [
+                            {
+                                "type": "string",
+                                "pattern": "^\\d{6}$"
+                            },
+                            {
+                                "type": "string",
+                                "maxLength": 0
+                            }
+                        ]
+                    },
+                    "mfa_token": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "purpose"
+                ]
+            },
+            "OccupancyEnum": {
+                "enum": [
+                    "AVAILABLE",
+                    "RESERVED",
+                    "OCCUPIED",
+                    "UNAVAILABLE"
+                ],
+                "type": "string",
+                "description": "* `AVAILABLE` - Available\n* `RESERVED` - Reserved (agreement in progress)\n* `OCCUPIED` - Occupied\n* `UNAVAILABLE` - Unavailable"
+            },
+            "OwnershipTypeEnum": {
+                "enum": [
+                    "SOLE",
+                    "JOINT",
+                    "INHERITED",
+                    "LEASEHOLD",
+                    "ATTORNEY",
+                    "MANAGER"
+                ],
+                "type": "string",
+                "description": "* `SOLE` - Sole owner\n* `JOINT` - Joint ownership\n* `INHERITED` - Inherited (undivided)\n* `LEASEHOLD` - Leaseholder / lessee\n* `ATTORNEY` - Managed under power of attorney\n* `MANAGER` - Manager on behalf of owner"
+            },
+            "PasswordResetRequest": {
+                "type": "object",
+                "properties": {
+                    "email": {
+                        "type": "string",
+                        "format": "email",
+                        "minLength": 1
+                    },
+                    "uid": {
+                        "type": "string",
+                        "minLength": 1
+                    },
+                    "token": {
+                        "type": "string",
+                        "minLength": 1
+                    },
+                    "new_password": {
+                        "type": "string",
+                        "writeOnly": true,
+                        "minLength": 1
+                    }
+                }
+            },
+            "PatchedProfileRequest": {
+                "type": "object",
+                "properties": {
+                    "full_name": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 150
+                    },
+                    "preferred_language": {
+                        "$ref": "#/components/schemas/PreferredLanguageEnum"
+                    },
+                    "city": {
+                        "type": "string"
+                    },
+                    "address": {
+                        "type": "string"
+                    },
+                    "receive_sms": {
+                        "type": "boolean"
+                    },
+                    "receive_email": {
+                        "type": "boolean"
+                    }
+                }
+            },
+            "PatchedPropertyRequest": {
+                "type": "object",
+                "properties": {
+                    "title": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 150
+                    },
+                    "category": {
+                        "$ref": "#/components/schemas/CategoryEnum"
+                    },
+                    "ownership_type": {
+                        "$ref": "#/components/schemas/OwnershipTypeEnum"
+                    },
+                    "province": {
+                        "type": "integer"
+                    },
+                    "district": {
+                        "type": "integer"
+                    },
+                    "tehsil": {
+                        "type": "integer"
+                    },
+                    "city": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 80
+                    },
+                    "area": {
+                        "type": "string",
+                        "minLength": 1,
+                        "description": "Locality / mohalla / sector",
+                        "maxLength": 120
+                    },
+                    "house_number": {
+                        "type": "string",
+                        "maxLength": 40
+                    },
+                    "street_number": {
+                        "type": "string",
+                        "maxLength": 40
+                    },
+                    "complete_address": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 255
+                    },
+                    "postal_code": {
+                        "type": "string",
+                        "maxLength": 10
+                    },
+                    "ownership_document_reference": {
+                        "type": "string",
+                        "description": "Fard / registry / allotment reference, if any",
+                        "maxLength": 80
+                    },
+                    "unit_labels": {
+                        "type": "array",
+                        "items": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 60
+                        },
+                        "writeOnly": true
+                    }
+                }
+            },
+            "PatchedTermsRequest": {
+                "type": "object",
+                "properties": {
+                    "purpose": {
+                        "$ref": "#/components/schemas/TermsPurposeEnum"
+                    },
+                    "monthly_rent": {
+                        "type": "string",
+                        "format": "decimal",
+                        "pattern": "^-?\\d{0,10}(?:\\.\\d{0,2})?$"
+                    },
+                    "security_deposit": {
+                        "type": "string",
+                        "format": "decimal",
+                        "pattern": "^-?\\d{0,10}(?:\\.\\d{0,2})?$"
+                    },
+                    "advance_rent": {
+                        "type": "string",
+                        "format": "decimal",
+                        "pattern": "^-?\\d{0,10}(?:\\.\\d{0,2})?$"
+                    },
+                    "start_date": {
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "end_date": {
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "possession_date": {
+                        "type": "string",
+                        "format": "date",
+                        "nullable": true
+                    },
+                    "payment_due_day": {
+                        "type": "integer",
+                        "maximum": 32767,
+                        "minimum": 0
+                    },
+                    "rent_increase_percent": {
+                        "type": "string",
+                        "format": "decimal",
+                        "pattern": "^-?\\d{0,3}(?:\\.\\d{0,2})?$"
+                    },
+                    "rent_increase_interval_months": {
+                        "type": "integer",
+                        "maximum": 32767,
+                        "minimum": 0
+                    },
+                    "notice_period_days": {
+                        "type": "integer",
+                        "maximum": 32767,
+                        "minimum": 0
+                    },
+                    "utilities_responsibility": {
+                        "type": "string",
+                        "maxLength": 1000
+                    },
+                    "maintenance_responsibility": {
+                        "type": "string",
+                        "maxLength": 1000
+                    },
+                    "usage_restrictions": {
+                        "type": "string",
+                        "maxLength": 1000
+                    },
+                    "subletting_allowed": {
+                        "type": "boolean"
+                    },
+                    "subletting_conditions": {
+                        "type": "string",
+                        "maxLength": 1000
+                    },
+                    "damage_responsibility": {
+                        "type": "string",
+                        "maxLength": 1000
+                    },
+                    "termination_conditions": {
+                        "type": "string",
+                        "maxLength": 1500
+                    },
+                    "additional_conditions": {
+                        "type": "string",
+                        "maxLength": 3000
+                    }
+                }
+            },
+            "PreferredLanguageEnum": {
+                "enum": [
+                    "en",
+                    "ur"
+                ],
+                "type": "string",
+                "description": "* `en` - English\n* `ur` - Urdu"
+            },
+            "Profile": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "readOnly": true
+                    },
+                    "email": {
+                        "type": "string",
+                        "format": "email",
+                        "readOnly": true
+                    },
+                    "full_name": {
+                        "type": "string",
+                        "maxLength": 150
+                    },
+                    "mobile_number": {
+                        "type": "string",
+                        "readOnly": true
+                    },
+                    "preferred_language": {
+                        "$ref": "#/components/schemas/PreferredLanguageEnum"
+                    },
+                    "roles": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "readOnly": true
+                    },
+                    "email_verified": {
+                        "type": "boolean",
+                        "readOnly": true
+                    },
+                    "mobile_verified": {
+                        "type": "boolean",
+                        "readOnly": true
+                    },
+                    "identity_status": {
+                        "type": "string",
+                        "readOnly": true
+                    },
+                    "mfa_required": {
+                        "type": "boolean",
+                        "readOnly": true,
+                        "description": "Forced on for privileged roles"
+                    },
+                    "is_demo_account": {
+                        "type": "boolean",
+                        "readOnly": true,
+                        "description": "Fictional demonstration account"
+                    },
+                    "city": {
+                        "type": "string"
+                    },
+                    "address": {
+                        "type": "string"
+                    },
+                    "receive_sms": {
+                        "type": "boolean"
+                    },
+                    "receive_email": {
+                        "type": "boolean"
+                    }
+                },
+                "required": [
+                    "email",
+                    "email_verified",
+                    "full_name",
+                    "id",
+                    "identity_status",
+                    "is_demo_account",
+                    "mfa_required",
+                    "mobile_number",
+                    "mobile_verified",
+                    "roles"
+                ]
+            },
+            "PropertyRequest": {
+                "type": "object",
+                "properties": {
+                    "title": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 150
+                    },
+                    "category": {
+                        "$ref": "#/components/schemas/CategoryEnum"
+                    },
+                    "ownership_type": {
+                        "$ref": "#/components/schemas/OwnershipTypeEnum"
+                    },
+                    "province": {
+                        "type": "integer"
+                    },
+                    "district": {
+                        "type": "integer"
+                    },
+                    "tehsil": {
+                        "type": "integer"
+                    },
+                    "city": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 80
+                    },
+                    "area": {
+                        "type": "string",
+                        "minLength": 1,
+                        "description": "Locality / mohalla / sector",
+                        "maxLength": 120
+                    },
+                    "house_number": {
+                        "type": "string",
+                        "maxLength": 40
+                    },
+                    "street_number": {
+                        "type": "string",
+                        "maxLength": 40
+                    },
+                    "complete_address": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 255
+                    },
+                    "postal_code": {
+                        "type": "string",
+                        "maxLength": 10
+                    },
+                    "ownership_document_reference": {
+                        "type": "string",
+                        "description": "Fard / registry / allotment reference, if any",
+                        "maxLength": 80
+                    },
+                    "unit_labels": {
+                        "type": "array",
+                        "items": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 60
+                        },
+                        "writeOnly": true
+                    }
+                },
+                "required": [
+                    "area",
+                    "category",
+                    "city",
+                    "complete_address",
+                    "district",
+                    "province",
+                    "tehsil",
+                    "title"
+                ]
+            },
+            "RegisterRequest": {
+                "type": "object",
+                "properties": {
+                    "full_name": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 150
+                    },
+                    "email": {
+                        "type": "string",
+                        "format": "email",
+                        "minLength": 1
+                    },
+                    "mobile_number": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 20
+                    },
+                    "password": {
+                        "type": "string",
+                        "writeOnly": true,
+                        "minLength": 10
+                    },
+                    "account_type": {
+                        "$ref": "#/components/schemas/AccountTypeEnum"
+                    },
+                    "accepted_terms": {
+                        "type": "boolean"
+                    }
+                },
+                "required": [
+                    "accepted_terms",
+                    "account_type",
+                    "email",
+                    "full_name",
+                    "mobile_number",
+                    "password"
+                ]
+            },
+            "Registration": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "readOnly": true
+                    },
+                    "agreement": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "agreement_reference": {
+                        "type": "string",
+                        "readOnly": true
+                    },
+                    "version_number": {
+                        "type": "integer",
+                        "readOnly": true
+                    },
+                    "content_hash": {
+                        "type": "string",
+                        "readOnly": true
+                    },
+                    "location": {
+                        "type": "string",
+                        "readOnly": true
+                    },
+                    "police_station_name": {
+                        "type": "string",
+                        "readOnly": true
+                    },
+                    "status": {
+                        "$ref": "#/components/schemas/RegistrationStatusEnum"
+                    },
+                    "provider": {
+                        "type": "string",
+                        "maxLength": 20
+                    },
+                    "is_simulated": {
+                        "type": "boolean"
+                    },
+                    "registration_reference": {
+                        "type": "string",
+                        "description": "SIMULATED-... for demo; official number only when authorised",
+                        "maxLength": 80
+                    },
+                    "submitted_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "readOnly": true
+                    },
+                    "deadline_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "nullable": true
+                    },
+                    "decided_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "nullable": true
+                    }
+                },
+                "required": [
+                    "agreement",
+                    "agreement_reference",
+                    "content_hash",
+                    "id",
+                    "location",
+                    "police_station_name",
+                    "provider",
+                    "submitted_at",
+                    "version_number"
+                ]
+            },
+            "RegistrationStatusEnum": {
+                "enum": [
+                    "NOT_SUBMITTED",
+                    "PENDING",
+                    "UNDER_REVIEW",
+                    "ADDITIONAL_INFORMATION_REQUIRED",
+                    "MANUALLY_REVIEWED",
+                    "SIMULATED_APPROVAL",
+                    "OFFICIALLY_CONFIRMED",
+                    "REJECTED",
+                    "REVOKED"
+                ],
+                "type": "string",
+                "description": "* `NOT_SUBMITTED` - Not submitted\n* `PENDING` - Pending\n* `UNDER_REVIEW` - Under review\n* `ADDITIONAL_INFORMATION_REQUIRED` - Additional information required\n* `MANUALLY_REVIEWED` - Manually reviewed (not official)\n* `SIMULATED_APPROVAL` - Simulated approval (demonstration)\n* `OFFICIALLY_CONFIRMED` - Officially confirmed\n* `REJECTED` - Rejected\n* `REVOKED` - Revoked"
+            },
+            "RenewRequest": {
+                "type": "object",
+                "properties": {
+                    "proposed_end_date": {
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "proposed_monthly_rent": {
+                        "type": "string",
+                        "format": "decimal",
+                        "pattern": "^-?\\d{0,10}(?:\\.\\d{0,2})?$"
+                    },
+                    "notes": {
+                        "type": "string",
+                        "maxLength": 1000
+                    }
+                },
+                "required": [
+                    "proposed_end_date",
+                    "proposed_monthly_rent"
+                ]
+            },
+            "RoleEnum": {
+                "enum": [
+                    "TENANT",
+                    "CO_TENANT"
+                ],
+                "type": "string",
+                "description": "* `TENANT` - TENANT\n* `CO_TENANT` - CO_TENANT"
+            },
+            "TerminateRequest": {
+                "type": "object",
+                "properties": {
+                    "reason": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 1500
+                    },
+                    "intended_vacation_date": {
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "notice_date": {
+                        "type": "string",
+                        "format": "date"
+                    }
+                },
+                "required": [
+                    "intended_vacation_date",
+                    "reason"
+                ]
+            },
+            "TermsPurposeEnum": {
+                "enum": [
+                    "RESIDENTIAL",
+                    "COMMERCIAL"
+                ],
+                "type": "string",
+                "description": "* `RESIDENTIAL` - Residential\n* `COMMERCIAL` - Commercial"
+            },
+            "TermsRequest": {
+                "type": "object",
+                "properties": {
+                    "purpose": {
+                        "$ref": "#/components/schemas/TermsPurposeEnum"
+                    },
+                    "monthly_rent": {
+                        "type": "string",
+                        "format": "decimal",
+                        "pattern": "^-?\\d{0,10}(?:\\.\\d{0,2})?$"
+                    },
+                    "security_deposit": {
+                        "type": "string",
+                        "format": "decimal",
+                        "pattern": "^-?\\d{0,10}(?:\\.\\d{0,2})?$"
+                    },
+                    "advance_rent": {
+                        "type": "string",
+                        "format": "decimal",
+                        "pattern": "^-?\\d{0,10}(?:\\.\\d{0,2})?$"
+                    },
+                    "start_date": {
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "end_date": {
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "possession_date": {
+                        "type": "string",
+                        "format": "date",
+                        "nullable": true
+                    },
+                    "payment_due_day": {
+                        "type": "integer",
+                        "maximum": 32767,
+                        "minimum": 0
+                    },
+                    "rent_increase_percent": {
+                        "type": "string",
+                        "format": "decimal",
+                        "pattern": "^-?\\d{0,3}(?:\\.\\d{0,2})?$"
+                    },
+                    "rent_increase_interval_months": {
+                        "type": "integer",
+                        "maximum": 32767,
+                        "minimum": 0
+                    },
+                    "notice_period_days": {
+                        "type": "integer",
+                        "maximum": 32767,
+                        "minimum": 0
+                    },
+                    "utilities_responsibility": {
+                        "type": "string",
+                        "maxLength": 1000
+                    },
+                    "maintenance_responsibility": {
+                        "type": "string",
+                        "maxLength": 1000
+                    },
+                    "usage_restrictions": {
+                        "type": "string",
+                        "maxLength": 1000
+                    },
+                    "subletting_allowed": {
+                        "type": "boolean"
+                    },
+                    "subletting_conditions": {
+                        "type": "string",
+                        "maxLength": 1000
+                    },
+                    "damage_responsibility": {
+                        "type": "string",
+                        "maxLength": 1000
+                    },
+                    "termination_conditions": {
+                        "type": "string",
+                        "maxLength": 1500
+                    },
+                    "additional_conditions": {
+                        "type": "string",
+                        "maxLength": 3000
+                    }
+                },
+                "required": [
+                    "end_date",
+                    "monthly_rent",
+                    "start_date"
+                ]
+            },
+            "TokenPair": {
+                "type": "object",
+                "properties": {
+                    "access": {
+                        "type": "string"
+                    },
+                    "refresh": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "access",
+                    "refresh"
+                ]
+            },
+            "TokenRefreshRequest": {
+                "type": "object",
+                "properties": {
+                    "refresh": {
+                        "type": "string",
+                        "minLength": 1
+                    }
+                },
+                "required": [
+                    "refresh"
+                ]
+            },
+            "Unit": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "readOnly": true
+                    },
+                    "label": {
+                        "type": "string",
+                        "description": "e.g. Ground floor, Apartment 101, Shop 2",
+                        "maxLength": 60
+                    },
+                    "floor": {
+                        "type": "string",
+                        "maxLength": 30
+                    },
+                    "description": {
+                        "type": "string",
+                        "maxLength": 255
+                    },
+                    "bedrooms": {
+                        "type": "integer",
+                        "maximum": 32767,
+                        "minimum": 0,
+                        "nullable": true
+                    },
+                    "occupancy": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/OccupancyEnum"
+                            }
+                        ],
+                        "readOnly": true
+                    },
+                    "allows_shared_tenancy": {
+                        "type": "boolean",
+                        "description": "e.g. hostel rooms let to several tenants"
+                    },
+                    "is_active": {
+                        "type": "boolean",
+                        "readOnly": true
+                    }
+                },
+                "required": [
+                    "id",
+                    "is_active",
+                    "label",
+                    "occupancy"
+                ]
+            },
+            "UnitRequest": {
+                "type": "object",
+                "properties": {
+                    "label": {
+                        "type": "string",
+                        "minLength": 1,
+                        "description": "e.g. Ground floor, Apartment 101, Shop 2",
+                        "maxLength": 60
+                    },
+                    "floor": {
+                        "type": "string",
+                        "maxLength": 30
+                    },
+                    "description": {
+                        "type": "string",
+                        "maxLength": 255
+                    },
+                    "bedrooms": {
+                        "type": "integer",
+                        "maximum": 32767,
+                        "minimum": 0,
+                        "nullable": true
+                    },
+                    "allows_shared_tenancy": {
+                        "type": "boolean",
+                        "description": "e.g. hostel rooms let to several tenants"
+                    }
+                },
+                "required": [
+                    "label"
+                ]
+            },
+            "VerificationRequest": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "kind": {
+                        "type": "string"
+                    },
+                    "status": {
+                        "type": "string"
+                    },
+                    "subject": {
+                        "type": "string"
+                    },
+                    "submitted_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "nullable": true
+                    },
+                    "assigned_to_you": {
+                        "type": "boolean"
+                    }
+                },
+                "required": [
+                    "assigned_to_you",
+                    "id",
+                    "kind",
+                    "status",
+                    "subject",
+                    "submitted_at"
+                ]
+            },
+            "Version": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "readOnly": true
+                    },
+                    "version_number": {
+                        "type": "integer",
+                        "maximum": 2147483647,
+                        "minimum": 0
+                    },
+                    "status": {
+                        "$ref": "#/components/schemas/VersionStatusEnum"
+                    },
+                    "content_hash": {
+                        "type": "string",
+                        "maxLength": 64
+                    },
+                    "change_summary": {
+                        "type": "string",
+                        "maxLength": 255
+                    },
+                    "locked_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "nullable": true
+                    },
+                    "superseded_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "nullable": true
+                    },
+                    "created_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "readOnly": true
+                    }
+                },
+                "required": [
+                    "created_at",
+                    "id",
+                    "version_number"
+                ]
+            },
+            "VersionStatusEnum": {
+                "enum": [
+                    "DRAFT",
+                    "LOCKED",
+                    "SUPERSEDED"
+                ],
+                "type": "string",
+                "description": "* `DRAFT` - Draft (editable)\n* `LOCKED` - Locked for review and consent\n* `SUPERSEDED` - Superseded"
+            }
+        },
+        "securitySchemes": {
+            "cookieAuth": {
+                "type": "apiKey",
+                "in": "cookie",
+                "name": "sessionid"
+            },
+            "jwtAuth": {
+                "type": "http",
+                "scheme": "bearer",
+                "bearerFormat": "JWT"
+            }
+        }
+    }
+}

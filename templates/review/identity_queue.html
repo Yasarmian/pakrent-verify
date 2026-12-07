@@ -1,0 +1,5 @@
+{% extends "app_base.html" %}{% load i18n prv %}{% block title %}{% trans "Identity reviews" %}{% endblock %}
+{% block content %}<h1 class="h4 fw-bold text-navy mb-3">{% trans "Identity document reviews" %}</h1>{% include "review/_state_filter.html" %}
+<div class="card">{% if requests %}<table class="table table-hover mb-0 align-middle"><thead><tr><th>{% trans "Applicant" %}</th><th>{% trans "Document" %}</th><th>{% trans "Submitted" %}</th><th>{% trans "Status" %}</th></tr></thead><tbody>
+{% for r in requests %}<tr><td><a href="{% url 'review:identity_detail' r.pk %}">{{ r.identity.user.full_name }}</a></td><td class="small">{{ r.identity.get_document_type_display }} {{ r.identity.masked_number }}</td><td class="small">{{ r.created_at|date:"Y-m-d" }}</td><td>{% status_badge r.status r.get_status_display %}</td></tr>{% endfor %}</tbody></table>
+{% else %}{% trans "No identity reviews in this view." as t %}{% include "partials/empty.html" with icon="bi-person-check" text=t %}{% endif %}</div>{% endblock %}

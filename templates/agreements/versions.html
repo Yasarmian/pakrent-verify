@@ -1,0 +1,8 @@
+{% extends "app_base.html" %}{% load i18n prv %}{% block title %}{% trans "Versions" %}{% endblock %}
+{% block content %}{% with tab='versions' %}{% include "agreements/_header.html" %}{% endwith %}
+{% for v in versions %}<div class="card mb-3"><div class="card-header d-flex justify-content-between"><span>{% trans "Version" %} {{ v.version_number }} · {{ v.created_at|date:"Y-m-d H:i" }} · {{ v.created_by.full_name }}</span>{% status_badge v.status v.get_status_display %}</div><div class="card-body small">
+<p class="mb-1">{{ v.change_summary }}</p>{% if v.content_hash %}<p class="hash mb-2">SHA-256 {{ v.content_hash }}</p>{% endif %}
+<a href="{% url 'agreements:preview' agreement.pk %}?version={{ v.version_number }}">{% trans "View text" %}</a>
+{% if v.consents.all %}<h3 class="h6 fw-bold mt-2">{% trans "Consent records" %}</h3><ul>{% for c in v.consents.all %}<li>{{ c.user.full_name }} · {{ c.consented_at|date:"Y-m-d H:i" }} · {{ c.receipt_number }} · {% if c.is_valid %}{% status_badge "VALID" _("Valid") %}{% else %}{% status_badge "REVOKED" _("Invalidated") %} <span class="text-muted">{{ c.invalidated_reason }}</span>{% endif %}</li>{% endfor %}</ul>{% endif %}
+{% if v.decisions.all %}<h3 class="h6 fw-bold mt-2">{% trans "Verification decisions" %}</h3><ul>{% for d in v.decisions.all %}<li>{{ d.get_kind_display }} · {{ d.get_decision_display }} · {{ d.created_at|date:"Y-m-d" }}{% if d.is_simulated %} <span class="badge status-sim">{% trans "simulated" %}</span>{% endif %}{% if d.reason %} — {{ d.reason }}{% endif %}</li>{% endfor %}</ul>{% endif %}
+</div></div>{% endfor %}{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "app_base.html" %}{% load i18n prv %}{% block title %}{% trans "Contact verification" %}{% endblock %}
+{% block content %}<h1 class="h4 fw-bold text-navy mb-3">{% trans "Verify your contact details" %}</h1>
+<p class="text-muted small">{% trans "Contact verification confirms you control this email and mobile number. It is not identity verification." %}</p>
+<div class="row g-3">
+<div class="col-md-6"><div class="card h-100"><div class="card-body"><h2 class="h6 fw-bold"><i class="bi bi-envelope"></i> {% trans "Email" %} {% if user.email_verified_at %}{% status_badge "APPROVED" _("Verified") %}{% else %}{% status_badge "PENDING" _("Not verified") %}{% endif %}</h2>
+<p class="small">{{ user.masked_email }}</p>{% if not user.email_verified_at %}<form method="post">{% csrf_token %}<button class="btn btn-outline-primary btn-sm" name="action" value="resend_email">{% trans "Resend verification link" %}</button></form>{% endif %}</div></div></div>
+<div class="col-md-6"><div class="card h-100"><div class="card-body"><h2 class="h6 fw-bold"><i class="bi bi-phone"></i> {% trans "Mobile" %} {% if user.mobile_verified_at %}{% status_badge "APPROVED" _("Verified") %}{% else %}{% status_badge "PENDING" _("Not verified") %}{% endif %}</h2>
+<p class="small">{{ user.masked_mobile }}</p>
+{% if not user.mobile_verified_at %}{% include "accounts/_demo_code.html" %}
+{% if otp_sent %}<form method="post" novalidate>{% csrf_token %}<input type="hidden" name="action" value="confirm_mobile">{% with form=otp_form %}{% include "partials/form.html" %}{% endwith %}<button class="btn btn-primary btn-sm" type="submit">{% trans "Verify code" %}</button></form>{% endif %}
+<form method="post" class="mt-2">{% csrf_token %}<button class="btn btn-outline-primary btn-sm" name="action" value="send_mobile_otp">{% if otp_sent %}{% trans "Send a new code" %}{% else %}{% trans "Send verification code" %}{% endif %}</button></form>{% endif %}</div></div></div>
+</div>
+<div class="mt-4"><a href="{% url 'accounts:identity' %}" class="btn btn-teal"><i class="bi bi-person-vcard"></i> {% trans "Continue to identity verification" %}</a> <a href="{% url 'dashboards:home' %}" class="btn btn-link">{% trans "Go to dashboard" %}</a></div>{% endblock %}

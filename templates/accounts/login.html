@@ -1,0 +1,6 @@
+{% extends "accounts/auth_base.html" %}{% load i18n %}{% block title %}{% trans "Sign in" %}{% endblock %}
+{% block card %}<h1 class="h4 fw-bold text-navy mb-3">{% trans "Sign in" %}</h1>
+<form method="post" novalidate>{% csrf_token %}<input type="hidden" name="next" value="{{ next }}">{% include "partials/form.html" %}
+<button class="btn btn-primary w-100" type="submit">{% trans "Sign in" %}</button></form>
+<div class="d-flex justify-content-between mt-3 small"><a href="{% url 'accounts:password_reset' %}">{% trans "Forgot password?" %}</a><a href="{% url 'accounts:register' %}">{% trans "Create an account" %}</a></div>
+<p class="small text-muted mt-3 mb-0"><i class="bi bi-shield-lock"></i> {% trans "Officers and administrators confirm every sign-in with a one-time code." %}</p>{% endblock %}

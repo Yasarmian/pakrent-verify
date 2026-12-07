@@ -1,0 +1,66 @@
+{% extends "app_base.html" %}{% load static i18n prv humanize %}{% block title %}{% trans "Dashboard" %}{% endblock %}
+{% block charts %}<script src="{% static 'vendor/chartjs/chart.umd.min.js' %}"></script>{% endblock %}
+{% block content %}
+<h1 class="h4 fw-bold text-navy mb-1">{% blocktrans with n=user.full_name %}Welcome, {{ n }}{% endblocktrans %}</h1>
+<p class="text-muted small mb-3">{% trans "All figures below are counted live from this platform's database." %}</p>
+{% if not user.contact_verified %}<div class="alert alert-warning d-flex justify-content-between align-items-center flex-wrap gap-2"><span><i class="bi bi-exclamation-triangle"></i> {% trans "Verify your e-mail and mobile number to take part in agreements." %}</span><a class="btn btn-sm btn-warning" href="{% url 'accounts:verify_contact' %}">{% trans "Verify now" %}</a></div>{% endif %}
+{% for pr in pending_roles %}<div class="alert alert-info small">{% blocktrans with r=pr.role.name %}Your request for the {{ r }} role is awaiting approval by an administrator.{% endblocktrans %}</div>{% endfor %}
+{% if not roles %}<div class="card"><div class="card-body"><p>{% trans "You do not have an approved role yet." %}</p><a class="btn btn-primary" href="{% url 'accounts:request_role' %}">{% trans "Request a role" %}</a></div></div>{% endif %}
+
+{% if landlord %}<section class="mb-4"><h2 class="h6 fw-bold text-uppercase text-muted">{% trans "Landlord" %}</h2><div class="row g-3 mb-3">
+{% trans "Properties" as l %}{% include "dashboards/_stat.html" with value=landlord.properties label=l %}
+{% trans "Units occupied / total" as l %}{% include "dashboards/_stat.html" with value=landlord.units_label label=l %}
+{% trans "Active agreements" as l %}{% include "dashboards/_stat.html" with value=landlord.active label=l %}
+{% trans "Outstanding rent (PKR)" as l %}{% with v=landlord.outstanding|floatformat:0|intcomma %}{% include "dashboards/_stat.html" with value=v label=l %}{% endwith %}</div>
+<div class="row g-3"><div class="col-lg-6"><div class="card h-100"><div class="card-header fw-semibold">{% trans "Agreements by status" %}</div><div class="card-body chart-box">{% if landlord.status_chart.values %}{{ landlord.status_chart|json_script:"chart-landlord" }}<canvas data-chart="chart-landlord" data-chart-type="doughnut" aria-label="{% trans 'Agreements by status' %}"></canvas>{% else %}<p class="text-muted small">{% trans "No agreements yet." %}</p>{% endif %}</div></div></div>
+<div class="col-lg-6"><div class="card h-100"><div class="card-header fw-semibold">{% trans "Expiring within 60 days" %}</div><ul class="list-group list-group-flush">{% for e in landlord.expiring %}<li class="list-group-item d-flex justify-content-between"><a href="{% url 'agreements:detail' e.pk %}">{{ e.reference }}</a><span class="small">{{ e.end_date|date:"Y-m-d" }}</span></li>{% empty %}<li class="list-group-item text-muted small">{% trans "None." %}</li>{% endfor %}</ul>
+<div class="card-body"><a class="btn btn-primary btn-sm" href="{% url 'agreements:create' %}"><i class="bi bi-plus"></i> {% trans "New agreement" %}</a> <a class="btn btn-outline-primary btn-sm" href="{% url 'properties:create' %}">{% trans "Add property" %}</a></div></div></div></div></section>{% endif %}
+
+{% if tenant %}<section class="mb-4"><h2 class="h6 fw-bold text-uppercase text-muted">{% trans "Tenant" %}</h2>
+{% if tenant.current %}{% with a=tenant.current t=tenant.current.current_version.terms %}<div class="card mb-3"><div class="card-body d-flex justify-content-between flex-wrap gap-2"><div><div class="small text-muted">{% trans "Current agreement" %}</div><a class="fw-bold" href="{% url 'agreements:detail' a.pk %}">{{ a.reference }}</a> &middot; {{ a.property.public_location }}<div class="small">{% blocktrans with r=t.monthly_rent|floatformat:0|intcomma s=a.start_date|date:"Y-m-d" e=a.end_date|date:"Y-m-d" %}PKR {{ r }}/month &middot; {{ s }} to {{ e }}{% endblocktrans %}</div></div><div>{% status_badge a.status a.get_status_display %} {% status_badge a.registration_status a.get_registration_status_display %}</div></div></div>{% endwith %}{% endif %}
+<div class="row g-3 mb-3">{% trans "Actions waiting for you" as l %}{% include "dashboards/_stat.html" with value=tenant.pending_actions label=l %}
+{% trans "Past agreements" as l %}{% include "dashboards/_stat.html" with value=tenant.history_count label=l %}
+{% trans "Outstanding (PKR)" as l %}{% with v=tenant.outstanding|floatformat:0|intcomma %}{% include "dashboards/_stat.html" with value=v label=l %}{% endwith %}</div>
+<div class="card"><ul class="list-group list-group-flush">{% for a in tenant.agreements %}<li class="list-group-item d-flex justify-content-between"><a href="{% url 'agreements:detail' a.pk %}">{{ a.reference }}</a>{% status_badge a.status a.get_status_display %}</li>{% empty %}<li class="list-group-item text-muted small">{% trans "No agreements yet. Your landlord will invite you." %}</li>{% endfor %}</ul></div></section>{% endif %}
+
+{% if dealer %}<section class="mb-4"><h2 class="h6 fw-bold text-uppercase text-muted">{% trans "Property dealer" %}</h2><div class="row g-3 mb-3">
+{% trans "Agreements prepared" as l %}{% include "dashboards/_stat.html" with value=dealer.prepared label=l %}
+{% trans "Pending" as l %}{% include "dashboards/_stat.html" with value=dealer.pending label=l %}
+{% trans "Completed" as l %}{% include "dashboards/_stat.html" with value=dealer.completed label=l %}
+{% trans "Landlords served" as l %}{% include "dashboards/_stat.html" with value=dealer.landlords label=l %}</div>
+<div class="card"><ul class="list-group list-group-flush">{% for a in dealer.recent %}<li class="list-group-item d-flex justify-content-between"><a href="{% url 'agreements:detail' a.pk %}">{{ a.reference }}</a>{% status_badge a.status a.get_status_display %}</li>{% empty %}<li class="list-group-item text-muted small">{% trans "None yet." %}</li>{% endfor %}</ul></div></section>{% endif %}
+
+{% if legal %}<section class="mb-4"><h2 class="h6 fw-bold text-uppercase text-muted">{% trans "Legal officer" %}</h2><div class="row g-3">
+{% trans "Pending applications" as l %}{% include "dashboards/_stat.html" with value=legal.pending label=l %}
+{% trans "Identity reviews pending" as l %}{% include "dashboards/_stat.html" with value=legal.identity_pending label=l %}
+{% trans "Ownership reviews pending" as l %}{% include "dashboards/_stat.html" with value=legal.property_pending label=l %}
+{% trans "Approved / rejected / corrections" as l %}{% include "dashboards/_stat.html" with value=legal.decisions_label label=l %}</div>
+<a class="btn btn-primary btn-sm mt-3" href="{% url 'review:legal_queue' %}">{% trans "Open review queue" %}</a></section>{% endif %}
+
+{% if police %}<section class="mb-4"><h2 class="h6 fw-bold text-uppercase text-muted">{% trans "Police registration" %}</h2>
+<div class="alert alert-warning small">{% trans "Approvals recorded while demonstration mode is on are SIMULATED and are not official police registrations." %}</div><div class="row g-3 mb-3">
+{% trans "New (unassigned)" as l %}{% include "dashboards/_stat.html" with value=police.new label=l %}
+{% trans "Under review" as l %}{% include "dashboards/_stat.html" with value=police.under_review label=l %}
+{% trans "Simulated approvals" as l %}{% include "dashboards/_stat.html" with value=police.simulated label=l %}
+{% trans "Overdue" as l %}{% include "dashboards/_stat.html" with value=police.overdue label=l %}</div>
+<div class="card"><ul class="list-group list-group-flush">{% for r in police.recent %}<li class="list-group-item d-flex justify-content-between"><a href="{% url 'review:registration_detail' r.pk %}">{{ r.agreement.reference }}</a>{% status_badge r.status r.get_status_display %}</li>{% empty %}<li class="list-group-item text-muted small">{% trans "No applications for your station." %}</li>{% endfor %}</ul></div></section>{% endif %}
+
+{% if district %}<section class="mb-4"><h2 class="h6 fw-bold text-uppercase text-muted">{% trans "District oversight" %}</h2><div class="row g-3 mb-3">
+{% trans "Properties" as l %}{% include "dashboards/_stat.html" with value=district.properties label=l %}
+{% trans "Agreements" as l %}{% include "dashboards/_stat.html" with value=district.agreements label=l %}
+{% trans "Active" as l %}{% include "dashboards/_stat.html" with value=district.active label=l %}
+{% trans "Pending verification" as l %}{% include "dashboards/_stat.html" with value=district.pending_verifications label=l %}</div>
+<div class="row g-3"><div class="col-lg-6"><div class="card"><div class="card-header fw-semibold">{% trans "Agreements by status" %}</div><div class="card-body chart-box">{% if district.status_chart.values %}{{ district.status_chart|json_script:"chart-district" }}<canvas data-chart="chart-district" data-chart-type="doughnut"></canvas>{% else %}<p class="text-muted small">{% trans "No data." %}</p>{% endif %}</div></div></div>
+<div class="col-lg-6"><div class="card"><div class="card-header fw-semibold">{% trans "Agreements by district" %}</div><div class="card-body chart-box">{% if district.by_district.values %}{{ district.by_district|json_script:"chart-district-bar" }}<canvas data-chart="chart-district-bar" data-chart-type="bar"></canvas>{% else %}<p class="text-muted small">{% trans "No data." %}</p>{% endif %}</div></div></div></div></section>{% endif %}
+
+{% if system %}<section class="mb-4"><h2 class="h6 fw-bold text-uppercase text-muted">{% trans "System" %}</h2><div class="row g-3 mb-3">
+{% trans "Users" as l %}{% include "dashboards/_stat.html" with value=system.users label=l %}
+{% trans "Pending role requests" as l %}{% include "dashboards/_stat.html" with value=system.pending_roles label=l %}
+{% trans "Security events (7 days)" as l %}{% include "dashboards/_stat.html" with value=system.security_events_7d label=l %}
+{% trans "Unresolved HIGH events" as l %}{% include "dashboards/_stat.html" with value=system.high_security_events label=l %}</div>
+<div class="row g-3"><div class="col-lg-6"><div class="card"><div class="card-header fw-semibold">{% trans "Agreements by status (all districts)" %}</div><div class="card-body chart-box">{% if system.status_chart.values %}{{ system.status_chart|json_script:"chart-system" }}<canvas data-chart="chart-system" data-chart-type="bar"></canvas>{% else %}<p class="text-muted small">{% trans "No data." %}</p>{% endif %}</div></div></div>
+<div class="col-lg-6"><div class="card"><div class="card-header fw-semibold">{% trans "Recent platform activity" %}</div><ul class="list-group list-group-flush small">{% for e in recent_activity %}<li class="list-group-item"><code>{{ e.action }}</code> {{ e.target_ref }} <span class="text-muted">{{ e.created_at|timesince }}</span></li>{% endfor %}</ul></div></div></div></section>{% endif %}
+
+<div class="row g-3"><div class="col-lg-6"><div class="card"><div class="card-header fw-semibold">{% trans "Notifications" %}</div><ul class="list-group list-group-flush small">{% for n in notifications %}<li class="list-group-item {% if not n.is_read %}fw-semibold{% endif %}">{{ n.title }} <span class="text-muted fw-normal">{{ n.created_at|timesince }}</span></li>{% empty %}<li class="list-group-item text-muted">{% trans "No notifications." %}</li>{% endfor %}</ul></div></div>
+<div class="col-lg-6"><div class="card"><div class="card-header fw-semibold">{% trans "Your recent activity" %}</div><ul class="list-group list-group-flush small">{% for e in activity %}<li class="list-group-item"><code>{{ e.action }}</code> {{ e.target_ref }} <span class="text-muted">{{ e.created_at|timesince }}</span></li>{% empty %}<li class="list-group-item text-muted">{% trans "No activity yet." %}</li>{% endfor %}</ul></div></div></div>
+{% endblock %}

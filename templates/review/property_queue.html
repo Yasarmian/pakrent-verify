@@ -1,0 +1,5 @@
+{% extends "app_base.html" %}{% load i18n prv %}{% block title %}{% trans "Ownership reviews" %}{% endblock %}
+{% block content %}<h1 class="h4 fw-bold text-navy mb-3">{% trans "Ownership evidence reviews" %}</h1>{% include "review/_state_filter.html" %}
+<div class="card">{% if requests %}<table class="table table-hover mb-0 align-middle"><thead><tr><th>{% trans "Property" %}</th><th>{% trans "District" %}</th><th>{% trans "Submitted" %}</th><th>{% trans "Status" %}</th></tr></thead><tbody>
+{% for r in requests %}<tr><td><a href="{% url 'review:property_detail' r.pk %}">{{ r.property.title }}</a> <span class="small text-muted">{{ r.property.reference }}</span></td><td class="small">{{ r.property.district }}</td><td class="small">{{ r.created_at|date:"Y-m-d" }}</td><td>{% status_badge r.status r.get_status_display %}</td></tr>{% endfor %}</tbody></table>
+{% else %}{% trans "No ownership reviews in this view." as t %}{% include "partials/empty.html" with icon="bi-house-check" text=t %}{% endif %}</div>{% endblock %}

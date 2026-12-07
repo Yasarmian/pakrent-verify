@@ -1,0 +1,11 @@
+{% extends "app_base.html" %}{% load i18n %}{% block title %}{% trans "Agreement text" %}{% endblock %}
+{% block content %}{% with tab='preview' %}{% include "agreements/_header.html" %}{% endwith %}{% include "agreements/_wizard.html" %}
+<div class="row g-3"><div class="col-lg-8">{% include "agreements/_document.html" %}</div><div class="col-lg-4">
+<div class="card mb-3"><div class="card-header">{% trans "Step 6 · Review" %}</div><div class="card-body small">
+{% if version.version_number != agreement.current_version.version_number %}<div class="alert alert-secondary">{% trans "You are viewing a previous version." %}</div>{% endif %}
+{% if rel == 'landlord' or rel == 'dealer' %}{% if agreement.status == 'DRAFT' %}<p>{% trans "When you send for review, this version is locked and hashed. Tenants then review it." %}</p><form method="post" action="{% url 'agreements:action' agreement.pk 'send' %}">{% csrf_token %}<button class="btn btn-primary w-100" data-confirm="{% trans 'Lock this version and send it for review?' %}"><i class="bi bi-lock"></i> {% trans "Lock and send for review" %}</button></form>{% endif %}{% endif %}
+{% if party and party.role != 'LANDLORD' and agreement.status == 'AWAITING_TENANT_REVIEW' and party.status == 'ACCEPTED' %}
+<form method="post" action="{% url 'agreements:action' agreement.pk 'accept_terms' %}" class="mb-3">{% csrf_token %}<button class="btn btn-teal w-100"><i class="bi bi-check2"></i> {% trans "I accept the proposed terms" %}</button></form>{% endif %}
+{% if party and agreement.status in "INVITATION_SENT,AWAITING_TENANT_REVIEW,AWAITING_PARTY_CONSENT" %}<form method="post" action="{% url 'agreements:action' agreement.pk 'correction' %}">{% csrf_token %}<label for="note" class="form-label fw-semibold">{% trans "Request a correction" %}</label><textarea id="note" name="note" class="form-control mb-2" rows="3" required></textarea><button class="btn btn-outline-warning w-100">{% trans "Send correction request" %}</button></form>{% endif %}
+{% if party and agreement.status == 'AWAITING_PARTY_CONSENT' %}<a class="btn btn-primary w-100 mt-2" href="{% url 'agreements:consent' agreement.pk %}">{% trans "Confirm electronically" %}</a>{% endif %}
+</div></div><a href="{% url 'agreements:detail' agreement.pk %}" class="btn btn-link">{% trans "Back to overview" %}</a></div></div>{% endblock %}

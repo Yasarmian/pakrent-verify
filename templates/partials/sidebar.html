@@ -1,0 +1,32 @@
+{% load i18n %}{% with r=user_role_codes p=request.path %}
+<a href="{% url 'dashboards:home' %}" class="{% if p == '/dashboard/' %}active{% endif %}"><i class="bi bi-speedometer2"></i>{% trans "Dashboard" %}</a>
+<a href="{% url 'notifications:list' %}"><i class="bi bi-bell"></i>{% trans "Notifications" %}</a>
+{% if 'LANDLORD' in r or 'TENANT' in r or 'PROPERTY_DEALER' in r %}<div class="section">{% trans "Tenancy" %}</div>
+<a href="{% url 'agreements:list' %}" class="{% if '/agreements/' in p %}active{% endif %}"><i class="bi bi-file-earmark-text"></i>{% trans "Agreements" %}</a>{% endif %}
+{% if 'LANDLORD' in r %}<a href="{% url 'properties:list' %}" class="{% if '/properties/' in p %}active{% endif %}"><i class="bi bi-buildings"></i>{% trans "Properties" %}</a>{% endif %}
+{% if 'LANDLORD' in r or 'PROPERTY_DEALER' in r %}<a href="{% url 'agreements:create' %}"><i class="bi bi-plus-circle"></i>{% trans "New agreement" %}</a>{% endif %}
+{% if 'LEGAL_OFFICER' in r %}<div class="section">{% trans "Legal review" %}</div>
+<a href="{% url 'review:legal_queue' %}"><i class="bi bi-bank"></i>{% trans "Legal applications" %}</a>
+<a href="{% url 'review:identity_queue' %}"><i class="bi bi-person-check"></i>{% trans "Identity reviews" %}</a>
+<a href="{% url 'review:property_queue' %}"><i class="bi bi-house-check"></i>{% trans "Ownership reviews" %}</a>
+<a href="{% url 'review:termination_queue' %}"><i class="bi bi-x-octagon"></i>{% trans "Disputed terminations" %}</a>{% endif %}
+{% if 'POLICE_OFFICER' in r %}<div class="section">{% trans "Police registration" %}</div>
+<a href="{% url 'review:registration_queue' %}"><i class="bi bi-shield-check"></i>{% trans "Registration applications" %}</a>{% endif %}
+{% if 'DISTRICT_ADMIN' in r or 'PROVINCIAL_ADMIN' in r %}<div class="section">{% trans "Administration" %}</div>
+<a href="{% url 'admin_panel:applications' %}"><i class="bi bi-clipboard-data"></i>{% trans "Applications monitor" %}</a>
+<a href="{% url 'admin_panel:stations' %}"><i class="bi bi-geo-alt"></i>{% trans "Stations and jurisdictions" %}</a>
+<a href="{% url 'admin_panel:assignments' %}"><i class="bi bi-person-badge"></i>{% trans "Officer assignments" %}</a>{% endif %}
+{% if 'PROVINCIAL_ADMIN' in r %}<a href="{% url 'admin_panel:policies' %}"><i class="bi bi-sliders"></i>{% trans "Registration policies" %}</a>
+<a href="{% url 'admin_panel:district_admins' %}"><i class="bi bi-people"></i>{% trans "District administrators" %}</a>{% endif %}
+{% if 'SYSTEM_ADMIN' in r %}<div class="section">{% trans "System" %}</div>
+<a href="{% url 'admin_panel:users' %}"><i class="bi bi-people"></i>{% trans "Users and roles" %}</a>
+<a href="{% url 'admin_panel:role_requests' %}"><i class="bi bi-person-plus"></i>{% trans "Professional approvals" %}</a>
+<a href="{% url 'admin_panel:templates' %}"><i class="bi bi-file-richtext"></i>{% trans "Templates" %}</a>
+<a href="{% url 'admin_panel:settings' %}"><i class="bi bi-gear"></i>{% trans "System settings" %}</a>
+<a href="{% url 'admin_panel:security' %}"><i class="bi bi-shield-exclamation"></i>{% trans "Security events" %}</a>{% endif %}
+{% if 'SYSTEM_ADMIN' in r or 'DISTRICT_ADMIN' in r %}<a href="{% url 'admin_panel:audit' %}"><i class="bi bi-journal-check"></i>{% trans "Audit trail" %}</a>{% endif %}
+<div class="section">{% trans "Account" %}</div>
+<a href="{% url 'accounts:profile' %}"><i class="bi bi-person"></i>{% trans "Profile" %}</a>
+<a href="{% url 'accounts:verify_contact' %}"><i class="bi bi-patch-check"></i>{% trans "Verification" %}</a>
+<a href="{% url 'verify:index' %}"><i class="bi bi-qr-code-scan"></i>{% trans "Verify a document" %}</a>
+{% endwith %}

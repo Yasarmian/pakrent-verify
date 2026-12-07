@@ -1,0 +1,5 @@
+{% extends "app_base.html" %}{% load i18n %}{% block title %}{% trans "Terms" %}{% endblock %}
+{% block content %}{% with tab='terms' %}{% include "agreements/_header.html" %}{% endwith %}{% include "agreements/_wizard.html" %}
+{% if locked %}<div class="alert alert-info">{% trans "This version is locked. To change agreed terms, start a revision from the overview; a new version will be created and earlier confirmations will become invalid." %}</div>{% endif %}
+<div class="card"><div class="card-body"><form method="post" novalidate>{% csrf_token %}<fieldset {% if locked %}disabled{% endif %}><div class="row"><div class="col-lg-9">{% include "partials/form.html" %}</div></div>
+<button class="btn btn-primary" type="submit">{% trans "Save and preview" %}</button> <button class="btn btn-outline-primary" type="submit" name="next" value="tenants">{% trans "Save and manage tenants" %}</button></fieldset></form></div></div>{% endblock %}

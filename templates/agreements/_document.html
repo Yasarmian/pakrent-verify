@@ -1,0 +1,16 @@
+{% load i18n %}<article class="agreement-preview" {% if content.language == 'ur' %}dir="rtl" lang="ur"{% endif %}>
+<h2>{% if content.renewal_of %}{% trans "Rental Agreement (Renewal)" %}{% else %}{% trans "Rental Agreement" %}{% endif %}</h2>
+<p class="text-center small text-muted">{{ content.agreement_reference }} · {% trans "Version" %} {{ content.version_number }}{% if content_hash %}<br><span class="hash">SHA-256 {{ content_hash }}</span>{% else %}<br><span class="badge text-bg-warning">{% trans "Draft - not locked" %}</span>{% endif %}</p>
+<h3>{% trans "Parties" %}</h3><ul>{% for p in content.parties %}<li><strong>{{ p.role|title }}</strong>: {{ p.name }} {% if p.masked_id %}({{ p.masked_id }}){% endif %}</li>{% empty %}<li>{% trans "Tenants have not joined yet." %}</li>{% endfor %}</ul>
+<h3>{% trans "Property" %}</h3><p>{{ content.property.title }} ({{ content.property.reference }}), {{ content.property.unit }}<br>{{ content.property.address }}, {{ content.property.area }}, {{ content.property.city }}, {{ content.property.district }}</p>
+<h3>{% trans "Rental terms" %}</h3><table class="table table-sm"><tbody>
+<tr><th>{% trans "Monthly rent" %}</th><td>{{ content.terms.currency }} {{ content.terms.monthly_rent }}</td></tr>
+<tr><th>{% trans "Security deposit" %}</th><td>{{ content.terms.currency }} {{ content.terms.security_deposit }}</td></tr>
+<tr><th>{% trans "Advance rent" %}</th><td>{{ content.terms.currency }} {{ content.terms.advance_rent }}</td></tr>
+<tr><th>{% trans "Period" %}</th><td>{{ content.terms.start_date }} – {{ content.terms.end_date }} ({{ content.terms.duration_months }} {% trans "months" %})</td></tr>
+<tr><th>{% trans "Rent due day" %}</th><td>{{ content.terms.payment_due_day }}</td></tr>
+<tr><th>{% trans "Rent increase" %}</th><td>{{ content.terms.rent_increase_percent }}% / {{ content.terms.rent_increase_interval_months }} {% trans "months" %}</td></tr>
+<tr><th>{% trans "Notice period" %}</th><td>{{ content.terms.notice_period_days }} {% trans "days" %}</td></tr></tbody></table>
+<h3>{% trans "Terms and conditions" %}</h3><ol>{% for c in clauses %}<li><strong>{{ c.title }}</strong><br>{{ c.text|linebreaksbr }}</li>{% endfor %}</ol>
+{% if content.witnesses %}<h3>{% trans "References, witnesses and occupants" %}</h3><ul>{% for w in content.witnesses %}<li>{{ w.kind|title }}: {{ w.name }}{% if w.relationship %} ({{ w.relationship }}){% endif %}{% if w.masked_id %} · {{ w.masked_id }}{% endif %}{% if w.age %} · {% trans "age" %} {{ w.age }}{% endif %}</li>{% endfor %}</ul>{% endif %}
+</article>

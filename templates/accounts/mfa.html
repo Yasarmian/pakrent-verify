@@ -1,0 +1,6 @@
+{% extends "accounts/auth_base.html" %}{% load i18n %}{% block title %}{% trans "Two-step verification" %}{% endblock %}
+{% block card %}<h1 class="h4 fw-bold text-navy mb-2">{% trans "Two-step verification" %}</h1>
+<p class="text-muted small">{% blocktrans %}Enter the 6-digit code sent to {{ masked }}. It expires in 5 minutes.{% endblocktrans %}</p>
+{% include "accounts/_demo_code.html" %}
+<form method="post" action="{% url 'accounts:mfa' %}" novalidate>{% csrf_token %}{% include "partials/form.html" %}<button class="btn btn-primary w-100" type="submit">{% trans "Verify and sign in" %}</button></form>
+<form method="post" action="{% url 'accounts:mfa' %}" class="mt-2">{% csrf_token %}<button class="btn btn-link btn-sm p-0" name="resend" value="1" type="submit">{% trans "Send a new code" %}</button></form>{% endblock %}

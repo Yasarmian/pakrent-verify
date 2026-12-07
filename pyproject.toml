@@ -1,0 +1,19 @@
+[project]
+name = "pakrent-verify"
+version = "0.1.0"
+description = "PakRent Verify - Digital tenancy registration and verification platform (demonstration build)"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings.testing"
+python_files = ["test_*.py"]
+testpaths = ["apps", "tests"]
+addopts = "-q --strict-markers"
+markers = ["slow: performance/load style tests"]
+
+[tool.coverage.run]
+source = ["apps", "integrations"]
+omit = ["*/migrations/*", "*/tests/*"]
+
+[tool.ruff]
+line-length = 110

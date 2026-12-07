@@ -1,0 +1,19 @@
+{% extends "public_base.html" %}{% load i18n %}{% block title %}{% trans "Verification result" %}{% endblock %}
+{% block content %}<div class="container py-5"><div class="row justify-content-center"><div class="col-lg-8">
+{% if throttled %}<div class="alert alert-warning">{% trans "Too many verification requests. Please wait a minute and try again." %}</div>
+{% elif not_found %}<div class="card verify-bad"><div class="card-body"><h1 class="h4 fw-bold text-danger"><i class="bi bi-x-octagon"></i> {% trans "No matching document" %}</h1><p class="mb-0">{% trans "This verification code does not match any document issued by this PakRent Verify installation. Treat the document with caution." %}</p></div></div>
+{% else %}
+<div class="card {% if info.revoked %}verify-bad{% elif info.superseded or info.registration_is_simulated %}verify-warn{% else %}verify-ok{% endif %} mb-3"><div class="card-body">
+<h1 class="h4 fw-bold"><i class="bi bi-patch-check text-success"></i> {% trans "Document found on PakRent Verify" %}</h1>
+{% if info.is_demonstration %}<div class="alert alert-danger small"><strong>{% trans "DEMONSTRATION DOCUMENT — NOT AN OFFICIAL GOVERNMENT REGISTRATION CERTIFICATE" %}</strong></div>{% endif %}
+<dl class="row mb-0"><dt class="col-sm-5">{% trans "Agreement reference" %}</dt><dd class="col-sm-7">{{ info.agreement_reference }}</dd>
+<dt class="col-sm-5">{% trans "Document" %}</dt><dd class="col-sm-7">{{ info.document_type }} · {% trans "version" %} {{ info.document_version }}</dd>
+<dt class="col-sm-5">{% trans "Issue date" %}</dt><dd class="col-sm-7">{{ info.issue_date }}</dd>
+<dt class="col-sm-5">{% trans "Document status" %}</dt><dd class="col-sm-7">{{ info.document_status }}{% if info.superseded %} — {% trans "a newer version exists" %}{% endif %}</dd>
+<dt class="col-sm-5">{% trans "Current validity" %}</dt><dd class="col-sm-7">{{ info.current_validity }}</dd>
+<dt class="col-sm-5">{% trans "Legal review" %}</dt><dd class="col-sm-7">{{ info.legal_review }}</dd>
+<dt class="col-sm-5">{% trans "Police registration" %}</dt><dd class="col-sm-7 {% if info.registration_is_simulated %}text-danger fw-semibold{% endif %}">{{ info.registration_status }}</dd></dl></div></div>
+<div class="card mb-3"><div class="card-body"><h2 class="h6 fw-bold">{% trans "Check that your copy is unmodified" %}</h2><p class="small text-muted">{% trans "Choose the PDF you received. Its SHA-256 fingerprint is computed in your browser and compared with the registered fingerprint below." %}</p>
+<p class="hash">{% trans "Registered SHA-256" %}: {{ info.registered_sha256 }}</p><input type="file" class="form-control" id="integrity-file" accept="application/pdf" data-expected="{{ info.registered_sha256 }}" aria-label="{% trans 'PDF file' %}"><div id="integrity-result" role="status" aria-live="polite"></div></div></div>
+<p class="small text-muted">{% trans "For privacy, names, CNIC numbers, phone numbers, addresses and rental amounts are never shown here. A QR code verifies the platform record; a hash comparison verifies the file. Neither independently establishes legal validity or official identity verification." %}</p>{% endif %}
+</div></div></div>{% endblock %}

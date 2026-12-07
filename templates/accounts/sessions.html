@@ -1,0 +1,7 @@
+{% extends "app_base.html" %}{% load i18n %}{% block title %}{% trans "Devices and sessions" %}{% endblock %}
+{% block content %}<h1 class="h4 fw-bold text-navy mb-3">{% trans "Devices and sessions" %}</h1>
+<div class="card mb-3"><div class="table-responsive"><table class="table mb-0 align-middle"><thead><tr><th>{% trans "Device" %}</th><th>{% trans "Network" %}</th><th>{% trans "Last active" %}</th><th></th></tr></thead><tbody>
+{% for s in records %}<tr><td class="small">{{ s.user_agent|truncatechars:70 }}{% if s.session_key_hash == current %} <span class="badge bg-success">{% trans "This device" %}</span>{% endif %}</td><td class="small">{{ s.ip_prefix }}</td><td class="small">{{ s.last_seen_at|timesince }}</td>
+<td>{% if s.session_key_hash != current %}<form method="post">{% csrf_token %}<button class="btn btn-sm btn-outline-danger" name="session" value="{{ s.pk }}">{% trans "Sign out" %}</button></form>{% endif %}</td></tr>{% endfor %}</tbody></table></div></div>
+<form method="post">{% csrf_token %}<button class="btn btn-outline-danger" name="action" value="revoke_others" data-confirm="{% trans 'Sign out all other devices?' %}">{% trans "Sign out all other sessions" %}</button></form>
+<h2 class="h6 fw-bold mt-4">{% trans "Recent security activity" %}</h2><ul class="small">{% for e in events %}<li>{{ e.created_at|date:"Y-m-d H:i" }} · {{ e.get_kind_display }} · {{ e.ip_prefix }}</li>{% empty %}<li class="text-muted">{% trans "No recent events." %}</li>{% endfor %}</ul>{% endblock %}

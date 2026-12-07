@@ -1,0 +1,20 @@
+# PakRent Verify runtime dependencies (pinned; verified together with `pip check` on Python 3.13, 2026-12-07)
+Django==5.2.20                      # Web framework (5.2 LTS, security-supported until April 2028)
+djangorestframework==3.18.3         # REST API layer
+djangorestframework-simplejwt==5.5.1 # JWT access/refresh tokens + blacklist for mobile clients
+drf-spectacular==0.30.0             # OpenAPI 3 schema + Swagger UI
+django-filter==26.2                 # Declarative API filtering
+psycopg[binary]==3.3.9              # PostgreSQL driver (psycopg 3)
+dj-database-url==3.1.2              # DATABASE_URL parsing
+python-dotenv==1.2.4                # .env loading for local development
+reportlab==5.1.3                    # PDF generation
+qrcode==8.2                         # QR codes embedded in PDFs and pages
+Pillow==13.0.0                      # Image validation and processing
+arabic-reshaper==3.1.0              # Urdu glyph shaping for ReportLab output
+python-bidi==0.6.12                 # Right-to-left reordering for Urdu PDF text
+cryptography==51.0.1                # Fernet field encryption
+argon2-cffi==25.1.0                 # Argon2 password hashing
+whitenoise==6.12.0                  # Static file serving in production
+django-storages==1.14.6             # Private S3-compatible document storage
+boto3==1.44.19                      # S3 client used by django-storages
+gunicorn==27.0.1                    # Production WSGI server

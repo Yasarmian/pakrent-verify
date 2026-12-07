@@ -1,0 +1,4739 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 00:38+0500\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: ur\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/accounts/forms.py:17 apps/accounts/forms.py:75
+#: apps/agreements/forms.py:94
+msgid "Full name"
+msgstr "پورا نام"
+
+#: apps/accounts/forms.py:18 apps/accounts/forms.py:64
+msgid "Email address"
+msgstr "ای میل ایڈریس"
+
+#: apps/accounts/forms.py:19 templates/accounts/profile.html:6
+msgid "Mobile number"
+msgstr "موبائل نمبر"
+
+#: apps/accounts/forms.py:19
+msgid "Pakistani mobile, e.g. 0300-1234567"
+msgstr ""
+
+#: apps/accounts/forms.py:21
+msgid "Account type"
+msgstr "اکاؤنٹ کی قسم"
+
+#: apps/accounts/forms.py:24
+msgid "Professional accounts (dealer, legal, police) require approval."
+msgstr ""
+
+#: apps/accounts/forms.py:25
+msgid "Organisation / office (professionals)"
+msgstr ""
+
+#: apps/accounts/forms.py:27
+msgid "Licence, enrolment or service number (professionals)"
+msgstr ""
+
+#: apps/accounts/forms.py:29
+msgid "District (professionals)"
+msgstr ""
+
+#: apps/accounts/forms.py:31 apps/accounts/forms.py:65
+msgid "Password"
+msgstr "پاس ورڈ"
+
+#: apps/accounts/forms.py:32
+msgid "At least 10 characters; avoid common passwords."
+msgstr ""
+
+#: apps/accounts/forms.py:33
+msgid "Confirm password"
+msgstr "پاس ورڈ کی تصدیق"
+
+#: apps/accounts/forms.py:34
+msgid "I accept the terms and conditions and the privacy policy"
+msgstr ""
+
+#: apps/accounts/forms.py:40 apps/accounts/services.py:46
+msgid "An account with this email already exists."
+msgstr ""
+
+#: apps/accounts/forms.py:50
+msgid "Passwords do not match."
+msgstr "پاس ورڈ مماثل نہیں ہیں۔"
+
+#: apps/accounts/forms.py:59
+msgid "Required for professional accounts."
+msgstr ""
+
+#: apps/accounts/forms.py:69 apps/agreements/forms.py:113
+msgid "One-time code"
+msgstr "یک بار استعمال کوڈ"
+
+#: apps/accounts/forms.py:76
+msgid "Preferred language"
+msgstr "ترجیحی زبان"
+
+#: apps/accounts/forms.py:92
+msgid "New mobile number"
+msgstr ""
+
+#: apps/accounts/forms.py:99 templates/agreements/documents.html:6
+#: templates/properties/detail.html:14
+msgid "Document type"
+msgstr "دستاویز کی قسم"
+
+#: apps/accounts/forms.py:100 apps/identities/models.py:16
+msgid "CNIC"
+msgstr "شناختی کارڈ"
+
+#: apps/accounts/forms.py:100 apps/identities/models.py:17
+msgid "Smart NIC"
+msgstr ""
+
+#: apps/accounts/forms.py:100 apps/identities/models.py:18
+msgid "NICOP"
+msgstr ""
+
+#: apps/accounts/forms.py:100 apps/identities/models.py:19
+msgid "Pakistan Origin Card"
+msgstr ""
+
+#: apps/accounts/forms.py:101 apps/identities/models.py:20
+msgid "Passport (foreign national)"
+msgstr ""
+
+#: apps/accounts/forms.py:102
+msgid "Identity number"
+msgstr "شناختی نمبر"
+
+#: apps/accounts/forms.py:102
+msgid "CNIC format XXXXX-XXXXXXX-X"
+msgstr ""
+
+#: apps/accounts/forms.py:104
+msgid "Name exactly as on the document"
+msgstr "نام بالکل دستاویز کے مطابق"
+
+#: apps/accounts/forms.py:105
+msgid "Date of birth (only if required)"
+msgstr ""
+
+#: apps/accounts/forms.py:110
+msgid "File (PDF, JPG or PNG, max 5 MB)"
+msgstr ""
+
+#: apps/accounts/models.py:119
+msgid "Pending approval"
+msgstr ""
+
+#: apps/accounts/models.py:120 apps/accounts/models.py:168
+msgid "Approved"
+msgstr "منظور شدہ"
+
+#: apps/accounts/models.py:121 apps/accounts/models.py:169
+#: apps/agreements/models.py:257 apps/core/models.py:40
+msgid "Rejected"
+msgstr "مسترد"
+
+#: apps/accounts/models.py:122 apps/agreements/models.py:259
+#: apps/core/models.py:41 apps/documents/models.py:108
+msgid "Revoked"
+msgstr "منسوخ شدہ"
+
+#: apps/accounts/models.py:146
+msgid "Male"
+msgstr ""
+
+#: apps/accounts/models.py:146
+msgid "Female"
+msgstr ""
+
+#: apps/accounts/models.py:147 apps/agreements/forms.py:138
+#: apps/payments/models.py:25 apps/properties/models.py:26
+msgid "Other"
+msgstr ""
+
+#: apps/accounts/models.py:162 templates/dashboards/home.html:26
+msgid "Property dealer"
+msgstr "پراپرٹی ڈیلر"
+
+#: apps/accounts/models.py:163
+msgid "Notary / legal officer"
+msgstr "نوٹری / قانونی افسر"
+
+#: apps/accounts/models.py:164
+msgid "Police officer"
+msgstr "پولیس افسر"
+
+#: apps/accounts/models.py:167 apps/agreements/models.py:255
+#: apps/core/models.py:34 apps/payments/models.py:14
+#: templates/dashboards/home.html:28
+msgid "Pending"
+msgstr "زیر التوا"
+
+#: apps/accounts/models.py:194
+msgid "Mobile verification"
+msgstr ""
+
+#: apps/accounts/models.py:195
+msgid "Email verification"
+msgstr ""
+
+#: apps/accounts/models.py:196
+msgid "Login second factor"
+msgstr ""
+
+#: apps/accounts/models.py:197
+msgid "Agreement consent"
+msgstr ""
+
+#: apps/accounts/roles.py:7 apps/agreements/models.py:122
+#: apps/agreements/views.py:31 templates/dashboards/home.html:10
+#: templates/review/property_detail.html:3
+msgid "Landlord"
+msgstr "مالک مکان"
+
+#: apps/accounts/roles.py:8 apps/agreements/forms.py:88
+#: apps/agreements/models.py:123 templates/dashboards/home.html:19
+msgid "Tenant"
+msgstr "کرایہ دار"
+
+#: apps/accounts/roles.py:9
+msgid "Property dealer / rental agent"
+msgstr "پراپرٹی ڈیلر / کرایہ ایجنٹ"
+
+#: apps/accounts/roles.py:10
+msgid "Notary / legal verification officer"
+msgstr ""
+
+#: apps/accounts/roles.py:11
+msgid "Police verification officer"
+msgstr "پولیس تصدیقی افسر"
+
+#: apps/accounts/roles.py:12 apps/jurisdictions/models.py:99
+msgid "District administrator"
+msgstr "ضلعی منتظم"
+
+#: apps/accounts/roles.py:13 apps/jurisdictions/models.py:100
+msgid "Provincial administrator"
+msgstr "صوبائی منتظم"
+
+#: apps/accounts/roles.py:14
+msgid "System administrator"
+msgstr "سسٹم منتظم"
+
+#: apps/accounts/services.py:39
+msgid "You must accept the terms and privacy policy."
+msgstr ""
+
+#: apps/accounts/services.py:43
+msgid "This account type cannot be selected during registration."
+msgstr ""
+
+#: apps/accounts/services.py:62
+msgid "This role can only be granted by an authorised administrator."
+msgstr ""
+
+#: apps/accounts/services.py:72
+msgid "This role request was previously declined. Contact support."
+msgstr ""
+
+#: apps/accounts/services.py:101
+msgid "You are not allowed to grant this role."
+msgstr ""
+
+#: apps/accounts/services.py:122
+msgid "You are not allowed to decide this role request."
+msgstr ""
+
+#: apps/accounts/services.py:124
+msgid "This request has already been decided."
+msgstr ""
+
+#: apps/accounts/services.py:144
+msgid "You are not allowed to revoke this role."
+msgstr ""
+
+#: apps/accounts/services.py:153
+msgid "Not allowed."
+msgstr ""
+
+#: apps/accounts/services.py:155
+msgid ""
+"Administrator accounts can only be suspended by a break-glass superuser."
+msgstr ""
+
+#: apps/accounts/services.py:182 apps/accounts/services.py:185
+msgid "This verification link is invalid or has expired."
+msgstr ""
+
+#: apps/accounts/services.py:208
+msgid "Please wait a minute before requesting another code."
+msgstr ""
+
+#: apps/accounts/services.py:210
+msgid "Too many codes requested. Try again later."
+msgstr ""
+
+#: apps/accounts/services.py:237
+msgid "No active code. Request a new one."
+msgstr ""
+
+#: apps/accounts/services.py:241
+msgid "This code has expired. Request a new one."
+msgstr ""
+
+#: apps/accounts/services.py:243
+msgid "Too many attempts. Request a new code."
+msgstr ""
+
+#: apps/accounts/services.py:245
+msgid "This code was issued for a different request."
+msgstr ""
+
+#: apps/accounts/services.py:255
+msgid "Incorrect code."
+msgstr "غلط کوڈ۔"
+
+#: apps/accounts/services.py:278
+msgid "Invalid email or password, or the account is locked."
+msgstr ""
+
+#: apps/accounts/services.py:282
+msgid "Too many login attempts. Please wait and try again."
+msgstr ""
+
+#: apps/accounts/services.py:319
+msgid "Sign-in session expired. Start again."
+msgstr ""
+
+#: apps/accounts/views.py:60
+msgid "Account created. Verify your email and mobile number to continue."
+msgstr ""
+
+#: apps/accounts/views.py:62
+msgid "Your professional account request is pending approval."
+msgstr ""
+
+#: apps/accounts/views.py:113
+msgid "Your sign-in session expired. Please sign in again."
+msgstr ""
+
+#: apps/accounts/views.py:138
+msgid "You have signed out."
+msgstr "آپ سائن آؤٹ ہو گئے ہیں۔"
+
+#: apps/accounts/views.py:151
+msgid "A new verification link was sent to your email."
+msgstr ""
+
+#: apps/accounts/views.py:157
+#, python-format
+msgid "A code was sent to %(m)s."
+msgstr ""
+
+#: apps/accounts/views.py:162
+msgid "Mobile number verified."
+msgstr "موبائل نمبر کی تصدیق ہو گئی۔"
+
+#: apps/accounts/views.py:174
+msgid "Your email address is verified."
+msgstr "آپ کی ای میل کی تصدیق ہو گئی ہے۔"
+
+#: apps/accounts/views.py:194
+msgid "Mobile number updated. Please verify it."
+msgstr ""
+
+#: apps/accounts/views.py:201
+msgid "Profile saved."
+msgstr "پروفائل محفوظ ہو گئی۔"
+
+#: apps/accounts/views.py:217
+msgid "Role request recorded."
+msgstr ""
+
+#: apps/accounts/views.py:219
+msgid "This role cannot be requested."
+msgstr ""
+
+#: apps/accounts/views.py:235
+msgid "Identity details saved. The number is stored encrypted."
+msgstr ""
+
+#: apps/accounts/views.py:241
+msgid "Save your identity details first."
+msgstr ""
+
+#: apps/accounts/views.py:244 apps/agreements/views.py:218
+#: apps/properties/views.py:86
+msgid "Choose a document type."
+msgstr ""
+
+#: apps/accounts/views.py:250 apps/agreements/views.py:213
+#: apps/properties/views.py:91
+msgid "The file failed security checks and was quarantined."
+msgstr ""
+
+#: apps/accounts/views.py:252 apps/agreements/views.py:212
+#: apps/properties/views.py:90
+msgid "Document uploaded."
+msgstr "دستاویز اپ لوڈ ہو گئی۔"
+
+#: apps/accounts/views.py:257
+msgid "Simulated verification completed (demonstration only - not NADRA)."
+msgstr ""
+
+#: apps/accounts/views.py:259
+msgid "Submitted for manual document review."
+msgstr ""
+
+#: apps/accounts/views.py:275
+msgid "All other sessions were signed out."
+msgstr ""
+
+#: apps/accounts/views.py:281
+msgid "Session signed out."
+msgstr ""
+
+#: apps/accounts/views.py:305
+msgid "Password changed. Other sessions were signed out."
+msgstr ""
+
+#: apps/accounts/views.py:327
+msgid "Too many requests. Try again later."
+msgstr ""
+
+#: apps/admin_panel/forms.py:47
+msgid "The tehsil does not belong to the selected district."
+msgstr ""
+
+#: apps/admin_panel/forms.py:52 templates/admin_panel/stations.html:4
+#: templates/admin_panel/stations.html:6 templates/properties/detail.html:5
+msgid "Tehsil"
+msgstr "تحصیل"
+
+#: apps/admin_panel/forms.py:53
+msgid "Area / locality"
+msgstr "علاقہ / محلہ"
+
+#: apps/admin_panel/forms.py:54 templates/admin_panel/stations.html:6
+msgid "Postal code"
+msgstr "پوسٹل کوڈ"
+
+#: apps/admin_panel/forms.py:55 apps/admin_panel/forms.py:69
+#: templates/admin_panel/applications.html:4
+#: templates/agreements/detail.html:40 templates/agreements/detail.html:46
+#: templates/properties/detail.html:6 templates/properties/list.html:3
+msgid "Police station"
+msgstr "تھانہ"
+
+#: apps/admin_panel/forms.py:65
+msgid "Officer e-mail (existing account)"
+msgstr ""
+
+#: apps/admin_panel/forms.py:66 apps/jurisdictions/models.py:97
+msgid "Police officer at station"
+msgstr ""
+
+#: apps/admin_panel/forms.py:67 apps/jurisdictions/models.py:98
+msgid "Legal reviewer for district"
+msgstr ""
+
+#: apps/admin_panel/forms.py:67 templates/admin_panel/assignments.html:3
+msgid "Assignment"
+msgstr ""
+
+#: apps/admin_panel/forms.py:70 apps/admin_panel/forms.py:98
+#: templates/admin_panel/applications.html:4
+#: templates/agreements/detail.html:46 templates/review/property_queue.html:3
+msgid "District"
+msgstr "ضلع"
+
+#: apps/admin_panel/forms.py:72
+msgid "Valid until (optional)"
+msgstr ""
+
+#: apps/admin_panel/forms.py:84 apps/admin_panel/forms.py:107
+msgid "No account with this e-mail."
+msgstr ""
+
+#: apps/admin_panel/forms.py:87
+#, python-format
+msgid "This account does not hold an approved %(role)s role."
+msgstr ""
+
+#: apps/admin_panel/forms.py:89
+msgid "Choose a police station."
+msgstr ""
+
+#: apps/admin_panel/forms.py:91
+msgid "Choose a district."
+msgstr ""
+
+#: apps/admin_panel/forms.py:97
+msgid "User e-mail (existing account)"
+msgstr ""
+
+#: apps/admin_panel/forms.py:114
+msgid "Required documents (category codes, comma separated)"
+msgstr ""
+
+#: apps/admin_panel/forms.py:115
+msgid "e.g. OWNERSHIP_PROOF, TENANT_PHOTO"
+msgstr ""
+
+#: apps/admin_panel/forms.py:133 apps/agreements/forms.py:88
+#: templates/agreements/detail.html:24
+msgid "Role"
+msgstr "کردار"
+
+#: apps/admin_panel/forms.py:134 templates/admin_panel/role_requests.html:4
+msgid "Note"
+msgstr "نوٹ"
+
+#: apps/admin_panel/forms.py:138 apps/agreements/forms.py:126
+msgid "Reason"
+msgstr "وجہ"
+
+#: apps/admin_panel/forms.py:142 templates/admin_panel/stations.html:4
+#: templates/admin_panel/templates.html:4 templates/admin_panel/users.html:4
+#: templates/agreements/detail.html:24
+msgid "Name"
+msgstr "نام"
+
+#: apps/admin_panel/forms.py:144
+msgid "Clauses (JSON list of {\"title\", \"text\"})"
+msgstr ""
+
+#: apps/admin_panel/forms.py:150 apps/admin_panel/forms.py:176
+#, python-format
+msgid "Invalid JSON: %(e)s"
+msgstr ""
+
+#: apps/admin_panel/forms.py:154
+msgid "Expected a non-empty list of objects with exactly 'title' and 'text'."
+msgstr ""
+
+#: apps/admin_panel/forms.py:159
+msgid "Template tags are not allowed in clauses; use {{ variables }} only."
+msgstr ""
+
+#: apps/admin_panel/forms.py:168
+msgid "Key"
+msgstr ""
+
+#: apps/admin_panel/forms.py:169
+msgid "Value (JSON)"
+msgstr ""
+
+#: apps/admin_panel/forms.py:170
+msgid "Description"
+msgstr ""
+
+#: apps/admin_panel/views.py:75
+msgid "Police station saved."
+msgstr ""
+
+#: apps/admin_panel/views.py:82
+msgid "The police station must be in the tehsil's district."
+msgstr ""
+
+#: apps/admin_panel/views.py:89
+msgid "Locality mapping saved."
+msgstr ""
+
+#: apps/admin_panel/views.py:111
+msgid "Assignment ended."
+msgstr ""
+
+#: apps/admin_panel/views.py:116
+msgid "You cannot assign yourself."
+msgstr ""
+
+#: apps/admin_panel/views.py:124
+msgid "This assignment already exists."
+msgstr ""
+
+#: apps/admin_panel/views.py:128
+msgid "Assignment created."
+msgstr ""
+
+#: apps/admin_panel/views.py:165
+#, python-format
+msgid "Policy version %(v)s is now active."
+msgstr ""
+
+#: apps/admin_panel/views.py:187
+msgid "District administrator assigned."
+msgstr ""
+
+#: apps/admin_panel/views.py:215
+msgid "Role granted."
+msgstr ""
+
+#: apps/admin_panel/views.py:220
+msgid "Role revoked."
+msgstr ""
+
+#: apps/admin_panel/views.py:227
+msgid "Account updated."
+msgstr ""
+
+#: apps/admin_panel/views.py:232
+msgid "All sessions revoked."
+msgstr ""
+
+#: apps/admin_panel/views.py:250 apps/verification/views.py:90
+#: apps/verification/views.py:132 apps/verification/views.py:162
+#: apps/verification/views.py:213
+msgid "Decision recorded."
+msgstr ""
+
+#: apps/admin_panel/views.py:279
+#, python-format
+msgid ""
+"Template version %(v)s created. Existing agreements keep their version."
+msgstr ""
+
+#: apps/admin_panel/views.py:294
+msgid "Setting saved."
+msgstr ""
+
+#: apps/agreements/forms.py:43 apps/agreements/services.py:127
+msgid "The end date must be after the start date."
+msgstr ""
+
+#: apps/agreements/forms.py:46
+msgid "Possession must be within the agreement period."
+msgstr ""
+
+#: apps/agreements/forms.py:56
+msgid "Property and rental unit"
+msgstr ""
+
+#: apps/agreements/forms.py:58
+msgid "Agreement language"
+msgstr ""
+
+#: apps/agreements/forms.py:70
+msgid "Landlord's registered email"
+msgstr ""
+
+#: apps/agreements/forms.py:71
+msgid "Property reference (PRV-PR-...)"
+msgstr ""
+
+#: apps/agreements/forms.py:80
+msgid "No property with this reference is registered to that landlord."
+msgstr ""
+
+#: apps/agreements/forms.py:86
+msgid "Tenant's full name"
+msgstr ""
+
+#: apps/agreements/forms.py:87
+msgid "Tenant's email"
+msgstr ""
+
+#: apps/agreements/forms.py:88 apps/agreements/models.py:124
+msgid "Joint tenant"
+msgstr ""
+
+#: apps/agreements/forms.py:93
+msgid "Type"
+msgstr "قسم"
+
+#: apps/agreements/forms.py:95
+msgid "Relationship"
+msgstr "رشتہ"
+
+#: apps/agreements/forms.py:96
+msgid "CNIC (required for references)"
+msgstr ""
+
+#: apps/agreements/forms.py:98 templates/accounts/verify_contact.html:7
+msgid "Mobile"
+msgstr "موبائل"
+
+#: apps/agreements/forms.py:99
+msgid "Age (occupants)"
+msgstr ""
+
+#: apps/agreements/forms.py:102
+msgid ""
+"I confirm this person was told their details will be shared with reviewers "
+"and police for tenancy registration"
+msgstr ""
+
+#: apps/agreements/forms.py:109
+msgid "I have read the agreement and accept the consent statement above"
+msgstr ""
+
+#: apps/agreements/forms.py:111
+msgid "Type your full name (optional, for presentation only)"
+msgstr ""
+
+#: apps/agreements/forms.py:119
+msgid "Proposed new end date"
+msgstr ""
+
+#: apps/agreements/forms.py:120
+msgid "Proposed monthly rent (PKR)"
+msgstr ""
+
+#: apps/agreements/forms.py:122
+msgid "Notes"
+msgstr "نوٹس"
+
+#: apps/agreements/forms.py:127
+msgid "Notice date"
+msgstr ""
+
+#: apps/agreements/forms.py:128
+msgid "Intended vacation date"
+msgstr ""
+
+#: apps/agreements/forms.py:132
+msgid "Amount received (PKR)"
+msgstr ""
+
+#: apps/agreements/forms.py:134
+msgid "Payment date"
+msgstr ""
+
+#: apps/agreements/forms.py:135
+msgid "Method"
+msgstr ""
+
+#: apps/agreements/forms.py:136 apps/payments/models.py:20
+msgid "Cash"
+msgstr "نقد"
+
+#: apps/agreements/forms.py:136 apps/payments/models.py:21
+msgid "Bank transfer"
+msgstr "بینک ٹرانسفر"
+
+#: apps/agreements/forms.py:136 apps/payments/models.py:22
+msgid "Cheque"
+msgstr "چیک"
+
+#: apps/agreements/forms.py:137 apps/payments/models.py:23
+msgid "JazzCash (recorded manually)"
+msgstr ""
+
+#: apps/agreements/forms.py:137 apps/payments/models.py:24
+msgid "Easypaisa (recorded manually)"
+msgstr ""
+
+#: apps/agreements/forms.py:139
+msgid "Receipt reference"
+msgstr ""
+
+#: apps/agreements/lifecycle.py:26
+msgid "Only agreement parties can do this."
+msgstr ""
+
+#: apps/agreements/lifecycle.py:36
+msgid "Only active agreements can be renewed."
+msgstr ""
+
+#: apps/agreements/lifecycle.py:38
+msgid "The new end date must be after the current end date."
+msgstr ""
+
+#: apps/agreements/lifecycle.py:40 apps/agreements/services.py:122
+msgid "Monthly rent must be greater than zero."
+msgstr ""
+
+#: apps/agreements/lifecycle.py:56
+msgid "This renewal request is closed."
+msgstr ""
+
+#: apps/agreements/lifecycle.py:60
+msgid "The other side of the agreement must respond to this renewal request."
+msgstr ""
+
+#: apps/agreements/lifecycle.py:99
+msgid "Only the requester can cancel a pending renewal request."
+msgstr ""
+
+#: apps/agreements/lifecycle.py:114
+msgid "Only active agreements can be terminated."
+msgstr ""
+
+#: apps/agreements/lifecycle.py:116
+msgid "A reason is required."
+msgstr ""
+
+#: apps/agreements/lifecycle.py:119
+msgid "The vacation date cannot be before the notice date."
+msgstr ""
+
+#: apps/agreements/lifecycle.py:137
+msgid "The other party must acknowledge the termination request."
+msgstr ""
+
+#: apps/agreements/lifecycle.py:139
+msgid "This termination request has already been answered."
+msgstr ""
+
+#: apps/agreements/lifecycle.py:185
+msgid "Only the landlord can confirm that the property was vacated."
+msgstr ""
+
+#: apps/agreements/lifecycle.py:187
+msgid ""
+"Only mutually agreed terminations can be completed. Disputed requests need a"
+" legal decision."
+msgstr ""
+
+#: apps/agreements/lifecycle.py:196
+msgid "Only the requester can withdraw an open termination request."
+msgstr ""
+
+#: apps/agreements/models.py:16
+msgid "Draft"
+msgstr "مسودہ"
+
+#: apps/agreements/models.py:17
+msgid "Invitation sent"
+msgstr "دعوت نامہ بھیج دیا گیا"
+
+#: apps/agreements/models.py:18
+msgid "Awaiting tenant review"
+msgstr "کرایہ دار کے جائزے کا منتظر"
+
+#: apps/agreements/models.py:19
+msgid "Correction requested"
+msgstr "درستگی کی درخواست"
+
+#: apps/agreements/models.py:20
+msgid "Awaiting party consent"
+msgstr "فریقین کی رضامندی کا منتظر"
+
+#: apps/agreements/models.py:21
+msgid "Parties confirmed"
+msgstr "فریقین نے تصدیق کر دی"
+
+#: apps/agreements/models.py:22
+msgid "Legal review pending"
+msgstr "قانونی جائزہ زیر التوا"
+
+#: apps/agreements/models.py:23
+msgid "Registration pending"
+msgstr "رجسٹریشن زیر التوا"
+
+#: apps/agreements/models.py:24
+msgid "Ready for activation"
+msgstr "فعال کرنے کے لیے تیار"
+
+#: apps/agreements/models.py:25 templates/admin_panel/stations.html:4
+#: templates/admin_panel/users.html:5 templates/dashboards/home.html:51
+msgid "Active"
+msgstr "فعال"
+
+#: apps/agreements/models.py:26
+msgid "Renewal requested"
+msgstr "تجدید کی درخواست"
+
+#: apps/agreements/models.py:27
+msgid "Termination requested"
+msgstr "اختتام کی درخواست"
+
+#: apps/agreements/models.py:28 apps/agreements/models.py:258
+msgid "Expired"
+msgstr "میعاد ختم"
+
+#: apps/agreements/models.py:29
+msgid "Terminated"
+msgstr "ختم شدہ"
+
+#: apps/agreements/models.py:30 apps/agreements/models.py:312
+#: apps/agreements/models.py:342
+msgid "Cancelled"
+msgstr "منسوخ"
+
+#: apps/agreements/models.py:54 apps/agreements/models.py:198
+msgid "Residential"
+msgstr "رہائشی"
+
+#: apps/agreements/models.py:54 apps/agreements/models.py:199
+msgid "Commercial"
+msgstr "تجارتی"
+
+#: apps/agreements/models.py:127
+msgid "Invited"
+msgstr "مدعو"
+
+#: apps/agreements/models.py:128 apps/agreements/models.py:256
+msgid "Accepted"
+msgstr "قبول"
+
+#: apps/agreements/models.py:129 apps/agreements/models.py:311
+msgid "Declined"
+msgstr "انکار"
+
+#: apps/agreements/models.py:130
+msgid "Removed"
+msgstr "ہٹا دیا گیا"
+
+#: apps/agreements/models.py:160
+msgid "Draft (editable)"
+msgstr ""
+
+#: apps/agreements/models.py:161
+msgid "Locked for review and consent"
+msgstr ""
+
+#: apps/agreements/models.py:162 apps/documents/models.py:107
+msgid "Superseded"
+msgstr "منسوخ (نیا ورژن موجود)"
+
+#: apps/agreements/models.py:286 templates/admin_panel/applications.html:4
+#: templates/admin_panel/audit.html:6 templates/agreements/detail.html:41
+#: templates/agreements/list.html:5
+msgid "Reference"
+msgstr "حوالہ"
+
+#: apps/agreements/models.py:287
+msgid "Witness"
+msgstr "گواہ"
+
+#: apps/agreements/models.py:288
+msgid "Occupant"
+msgstr "مکین"
+
+#: apps/agreements/models.py:309
+msgid "Pending other party"
+msgstr ""
+
+#: apps/agreements/models.py:310
+msgid "Accepted - renewal draft created"
+msgstr ""
+
+#: apps/agreements/models.py:313 apps/agreements/models.py:341
+#: templates/dashboards/home.html:29
+msgid "Completed"
+msgstr "مکمل"
+
+#: apps/agreements/models.py:338
+msgid "Pending acknowledgment"
+msgstr ""
+
+#: apps/agreements/models.py:339
+msgid "Mutually agreed"
+msgstr ""
+
+#: apps/agreements/models.py:340
+msgid "Disputed"
+msgstr ""
+
+#: apps/agreements/services.py:65
+#, python-format
+msgid "This action is not allowed while the agreement is '%(s)s'."
+msgstr ""
+
+#: apps/agreements/services.py:82
+msgid "You are not allowed to perform this action on this agreement."
+msgstr ""
+
+#: apps/agreements/services.py:125
+msgid "Amounts cannot be negative."
+msgstr ""
+
+#: apps/agreements/services.py:129
+msgid "Agreements longer than ten years are not supported."
+msgstr ""
+
+#: apps/agreements/services.py:131
+msgid "Possession date must fall within the agreement period."
+msgstr ""
+
+#: apps/agreements/services.py:134
+msgid "Payment due day must be between 1 and 28."
+msgstr ""
+
+#: apps/agreements/services.py:137
+msgid "Rent increase must be between 0 and 100 percent."
+msgstr ""
+
+#: apps/agreements/services.py:150
+msgid ""
+"This unit already has an active exclusive tenancy overlapping these dates."
+msgstr ""
+
+#: apps/agreements/services.py:162
+msgid "The landlord must be the registered owner of this property."
+msgstr ""
+
+#: apps/agreements/services.py:166
+msgid ""
+"Only the landlord or an approved property dealer can create agreements."
+msgstr ""
+
+#: apps/agreements/services.py:169
+msgid "Only landlords can create agreements."
+msgstr ""
+
+#: apps/agreements/services.py:171
+msgid "This unit is not available."
+msgstr ""
+
+#: apps/agreements/services.py:198
+msgid ""
+"Only draft agreements can be edited. Start a revision to change agreed "
+"terms."
+msgstr ""
+
+#: apps/agreements/services.py:232
+msgid "This agreement can no longer be revised."
+msgstr ""
+
+#: apps/agreements/services.py:265
+msgid "Invalid party role."
+msgstr ""
+
+#: apps/agreements/services.py:267
+msgid "The landlord cannot also be the tenant."
+msgstr ""
+
+#: apps/agreements/services.py:271
+msgid "This person is already a party to the agreement."
+msgstr ""
+
+#: apps/agreements/services.py:296
+msgid "This invitation link is invalid."
+msgstr ""
+
+#: apps/agreements/services.py:301
+#, python-format
+msgid "This invitation is no longer available (%(s)s)."
+msgstr ""
+
+#: apps/agreements/services.py:318 apps/agreements/services.py:346
+msgid "This invitation was sent to a different email address."
+msgstr ""
+
+#: apps/agreements/services.py:320
+msgid "The landlord cannot accept a tenant invitation."
+msgstr ""
+
+#: apps/agreements/services.py:330
+msgid "You are already a party to this agreement."
+msgstr ""
+
+#: apps/agreements/services.py:366
+msgid "This party cannot be removed."
+msgstr ""
+
+#: apps/agreements/services.py:379
+msgid ""
+"Confirm that this person has been informed that their details will be "
+"shared."
+msgstr ""
+
+#: apps/agreements/services.py:381
+msgid "Invalid type."
+msgstr ""
+
+#: apps/agreements/services.py:384
+msgid "References require a CNIC number."
+msgstr ""
+
+#: apps/agreements/services.py:459
+msgid "Start a revision before sending the agreement again."
+msgstr ""
+
+#: apps/agreements/services.py:462
+msgid "Invite at least one tenant first."
+msgstr ""
+
+#: apps/agreements/services.py:467 templates/agreements/tenants.html:7
+#, python-format
+msgid "This jurisdiction requires %(n)s references with CNIC details."
+msgstr ""
+
+#: apps/agreements/services.py:488
+msgid "Only a tenant party can accept the proposed terms."
+msgstr ""
+
+#: apps/agreements/services.py:490
+msgid "The agreement is not awaiting tenant review."
+msgstr ""
+
+#: apps/agreements/services.py:510
+msgid "Describe the correction you need."
+msgstr ""
+
+#: apps/agreements/services.py:513
+msgid "Only agreement parties can request corrections."
+msgstr ""
+
+#: apps/agreements/services.py:515
+msgid "Corrections cannot be requested at this stage."
+msgstr ""
+
+#: apps/agreements/services.py:556
+msgid "This application has already been submitted."
+msgstr ""
+
+#: apps/agreements/services.py:557
+msgid "Both parties must confirm the agreement before submission."
+msgstr ""
+
+#: apps/agreements/services.py:560
+#, python-format
+msgid "Identity verification is incomplete for %(name)s."
+msgstr ""
+
+#: apps/agreements/services.py:563
+msgid "The property's ownership evidence must be reviewed before submission."
+msgstr ""
+
+#: apps/agreements/services.py:569
+#, python-format
+msgid "Required supporting documents are missing: %(d)s"
+msgstr ""
+
+#: apps/agreements/services.py:607
+msgid "Only agreements ready for activation can be activated."
+msgstr ""
+
+#: apps/agreements/services.py:621
+msgid "This unit already has an active exclusive tenancy."
+msgstr ""
+
+#: apps/agreements/services.py:635
+msgid "Applications under official review cannot be cancelled here."
+msgstr ""
+
+#: apps/agreements/views.py:31 templates/agreements/_document.html:5
+#: templates/properties/list.html:3 templates/review/property_queue.html:3
+msgid "Property"
+msgstr "جائیداد"
+
+#: apps/agreements/views.py:31 templates/core/home.html:38
+msgid "Tenants"
+msgstr "کرایہ دار"
+
+#: apps/agreements/views.py:31 templates/agreements/_header.html:7
+#: templates/agreements/terms.html:1
+msgid "Terms"
+msgstr "شرائط"
+
+#: apps/agreements/views.py:32 templates/agreements/_header.html:8
+#: templates/agreements/documents.html:1
+#: templates/review/identity_detail.html:4
+msgid "Documents"
+msgstr "دستاویزات"
+
+#: apps/agreements/views.py:32
+msgid "Preview"
+msgstr "پیش نظارہ"
+
+#: apps/agreements/views.py:32
+msgid "Consent"
+msgstr "رضامندی"
+
+#: apps/agreements/views.py:33 apps/verification/models.py:41
+#: templates/admin_panel/policies.html:5 templates/agreements/detail.html:8
+#: templates/agreements/detail.html:42 templates/partials/sidebar.html:8
+#: templates/review/application.html:2 templates/verify/result.html:14
+msgid "Legal review"
+msgstr "قانونی جائزہ"
+
+#: apps/agreements/views.py:33 templates/admin_panel/applications.html:4
+#: templates/agreements/detail.html:41 templates/agreements/list.html:5
+msgid "Registration"
+msgstr "رجسٹریشن"
+
+#: apps/agreements/views.py:33
+msgid "Final agreement"
+msgstr "حتمی کرایہ نامہ"
+
+#: apps/agreements/views.py:109
+msgid "Draft agreement created."
+msgstr ""
+
+#: apps/agreements/views.py:155
+msgid "Terms saved."
+msgstr ""
+
+#: apps/agreements/views.py:174
+msgid "Invitation sent."
+msgstr ""
+
+#: apps/agreements/views.py:181
+msgid "Added."
+msgstr ""
+
+#: apps/agreements/views.py:187
+msgid "Party removed."
+msgstr ""
+
+#: apps/agreements/views.py:191
+msgid "Removed."
+msgstr ""
+
+#: apps/agreements/views.py:258
+msgid "Version locked and sent to the tenant(s) for review."
+msgstr ""
+
+#: apps/agreements/views.py:259
+msgid ""
+"You accepted the proposed terms. Each party now confirms electronically."
+msgstr ""
+
+#: apps/agreements/views.py:260
+msgid "Application submitted."
+msgstr ""
+
+#: apps/agreements/views.py:261
+msgid "Agreement activated."
+msgstr ""
+
+#: apps/agreements/views.py:274
+msgid ""
+"A new draft version was created. Earlier confirmations are no longer valid."
+msgstr ""
+
+#: apps/agreements/views.py:278
+msgid "Correction request sent."
+msgstr ""
+
+#: apps/agreements/views.py:281
+msgid "Agreement cancelled."
+msgstr ""
+
+#: apps/agreements/views.py:286
+msgid "Renewal requested."
+msgstr ""
+
+#: apps/agreements/views.py:288
+msgid "Check the renewal details."
+msgstr ""
+
+#: apps/agreements/views.py:292
+msgid "Termination request submitted."
+msgstr ""
+
+#: apps/agreements/views.py:295
+msgid "Check the termination details."
+msgstr ""
+
+#: apps/agreements/views.py:299
+msgid "Renewal request cancelled."
+msgstr ""
+
+#: apps/agreements/views.py:301 apps/agreements/views.py:312
+msgid "Response recorded."
+msgstr ""
+
+#: apps/agreements/views.py:308
+msgid "Termination completed."
+msgstr ""
+
+#: apps/agreements/views.py:310
+msgid "Termination request withdrawn."
+msgstr ""
+
+#: apps/agreements/views.py:348
+#, python-format
+msgid "Confirmed. Your consent receipt number is %(r)s."
+msgstr ""
+
+#: apps/agreements/views.py:367
+msgid "You joined the agreement. Review the terms next."
+msgstr ""
+
+#: apps/agreements/views.py:372
+msgid "Invitation declined."
+msgstr ""
+
+#: apps/agreements/views.py:387
+msgid "Payment acknowledged."
+msgstr ""
+
+#: apps/agreements/views.py:391
+msgid "Payment recorded."
+msgstr "ادائیگی درج ہو گئی۔"
+
+#: apps/audit/models.py:18 apps/notifications/models.py:31
+msgid "Success"
+msgstr ""
+
+#: apps/audit/models.py:19
+msgid "Failure"
+msgstr ""
+
+#: apps/audit/models.py:20
+msgid "Denied"
+msgstr ""
+
+#: apps/audit/models.py:66
+msgid "Info"
+msgstr ""
+
+#: apps/audit/models.py:67 apps/notifications/models.py:32
+msgid "Warning"
+msgstr ""
+
+#: apps/audit/models.py:68
+msgid "High"
+msgstr ""
+
+#: apps/audit/models.py:71
+msgid "Failed login"
+msgstr ""
+
+#: apps/audit/models.py:72
+msgid "Account locked"
+msgstr ""
+
+#: apps/audit/models.py:73
+msgid "MFA failure"
+msgstr ""
+
+#: apps/audit/models.py:74
+msgid "OTP attempts exhausted"
+msgstr ""
+
+#: apps/audit/models.py:75
+msgid "Rate limited"
+msgstr ""
+
+#: apps/audit/models.py:76 templates/errors/403.html:2
+#: templates/errors/403.html:3
+msgid "Access denied"
+msgstr ""
+
+#: apps/audit/models.py:77
+msgid "Upload rejected or quarantined"
+msgstr ""
+
+#: apps/audit/models.py:78
+msgid "Password changed"
+msgstr ""
+
+#: apps/audit/models.py:79
+msgid "Session revoked"
+msgstr ""
+
+#: apps/audit/models.py:80
+msgid "Privilege escalation attempt"
+msgstr ""
+
+#: apps/audit/models.py:81
+msgid "Account suspended"
+msgstr ""
+
+#: apps/audit/models.py:82
+msgid "New sign-in"
+msgstr ""
+
+#: apps/consents/models.py:28
+msgid "Explicit acceptance + one-time code"
+msgstr ""
+
+#: apps/consents/models.py:29
+msgid "Explicit acceptance + password re-authentication"
+msgstr ""
+
+#: apps/consents/models.py:32
+msgid "No signature image"
+msgstr ""
+
+#: apps/consents/models.py:33
+msgid "Typed name (presentation only)"
+msgstr ""
+
+#: apps/consents/models.py:34
+msgid "Drawn image (presentation only)"
+msgstr ""
+
+#: apps/consents/services.py:40
+msgid "Only signatory parties can confirm this agreement."
+msgstr ""
+
+#: apps/consents/services.py:42
+msgid "The agreement is not awaiting confirmation."
+msgstr ""
+
+#: apps/consents/services.py:45
+msgid "There is no locked version to confirm."
+msgstr ""
+
+#: apps/consents/services.py:47
+msgid "Review and accept the proposed terms first."
+msgstr ""
+
+#: apps/consents/services.py:49
+msgid "Open and read the full agreement before confirming."
+msgstr ""
+
+#: apps/consents/services.py:57 apps/consents/services.py:100
+msgid "You have already confirmed this version."
+msgstr ""
+
+#: apps/consents/services.py:76
+msgid ""
+"The agreement changed while you were reviewing it. Reload and review it "
+"again."
+msgstr ""
+
+#: apps/consents/services.py:79
+msgid "You must explicitly accept the consent statement."
+msgstr ""
+
+#: apps/core/models.py:33
+msgid "Not submitted"
+msgstr "جمع نہیں کرایا گیا"
+
+#: apps/core/models.py:35 templates/dashboards/home.html:43
+msgid "Under review"
+msgstr "زیر جائزہ"
+
+#: apps/core/models.py:36
+msgid "Additional information required"
+msgstr "مزید معلومات درکار"
+
+#: apps/core/models.py:37
+msgid "Manually reviewed (not official)"
+msgstr "دستی جائزہ شدہ (غیر سرکاری)"
+
+#: apps/core/models.py:38
+msgid "Simulated approval (demonstration)"
+msgstr "فرضی منظوری (مظاہرہ)"
+
+#: apps/core/models.py:39
+msgid "Officially confirmed"
+msgstr "سرکاری طور پر تصدیق شدہ"
+
+#: apps/core/validators.py:14
+msgid "CNIC must contain 13 digits in the format XXXXX-XXXXXXX-X."
+msgstr ""
+
+#: apps/core/validators.py:20
+msgid "Enter a CNIC in the format XXXXX-XXXXXXX-X."
+msgstr ""
+
+#: apps/core/validators.py:48
+msgid "Enter a valid Pakistani mobile number, e.g. 0300-1234567."
+msgstr ""
+
+#: apps/core/views.py:51
+msgid "Too many messages. Please try again later."
+msgstr ""
+
+#: apps/core/views.py:54
+msgid "Thank you. Your message has been received."
+msgstr ""
+
+#: apps/documents/models.py:35 templates/accounts/identity.html:12
+msgid "CNIC front"
+msgstr "شناختی کارڈ (سامنے)"
+
+#: apps/documents/models.py:36 templates/accounts/identity.html:12
+msgid "CNIC back"
+msgstr "شناختی کارڈ (پیچھے)"
+
+#: apps/documents/models.py:37 templates/accounts/identity.html:12
+msgid "Alternative identity document"
+msgstr ""
+
+#: apps/documents/models.py:38
+msgid "Property ownership document"
+msgstr ""
+
+#: apps/documents/models.py:39
+msgid "Property photograph"
+msgstr ""
+
+#: apps/documents/models.py:40 templates/properties/detail.html:14
+msgid "Authorisation letter"
+msgstr ""
+
+#: apps/documents/models.py:41
+msgid "Previous rental agreement"
+msgstr ""
+
+#: apps/documents/models.py:42
+msgid "Stamp paper / e-stamp evidence"
+msgstr ""
+
+#: apps/documents/models.py:43
+msgid "Witness / reference document"
+msgstr ""
+
+#: apps/documents/models.py:44
+msgid "Legally attested document"
+msgstr ""
+
+#: apps/documents/models.py:45
+msgid "Professional authorisation"
+msgstr ""
+
+#: apps/documents/models.py:46
+msgid "Termination evidence"
+msgstr ""
+
+#: apps/documents/models.py:47
+msgid "Signature image"
+msgstr ""
+
+#: apps/documents/models.py:48
+msgid "Other supporting document"
+msgstr ""
+
+#: apps/documents/models.py:56
+msgid "Pending scan"
+msgstr ""
+
+#: apps/documents/models.py:57
+msgid "Passed checks"
+msgstr ""
+
+#: apps/documents/models.py:58
+msgid "Quarantined"
+msgstr ""
+
+#: apps/documents/models.py:100
+msgid "Rental agreement"
+msgstr "کرایہ نامہ"
+
+#: apps/documents/models.py:101
+msgid "Registration acknowledgment"
+msgstr ""
+
+#: apps/documents/models.py:102
+msgid "Termination acknowledgment"
+msgstr ""
+
+#: apps/documents/models.py:103
+msgid "Renewal acknowledgment"
+msgstr ""
+
+#: apps/documents/models.py:106 templates/admin_panel/assignments.html:3
+#: templates/agreements/versions.html:6
+msgid "Valid"
+msgstr "درست"
+
+#: apps/documents/services.py:46
+msgid "Only PDF, JPG, JPEG and PNG files are accepted."
+msgstr ""
+
+#: apps/documents/services.py:49
+#, python-format
+msgid "File is too large (maximum %(mb)s MB)."
+msgstr ""
+
+#: apps/documents/services.py:53
+msgid "File is too large."
+msgstr ""
+
+#: apps/documents/services.py:55
+msgid "The file is empty."
+msgstr ""
+
+#: apps/documents/services.py:59
+msgid "The file content does not match its extension."
+msgstr ""
+
+#: apps/documents/services.py:62
+msgid "The file type is not allowed."
+msgstr ""
+
+#: apps/documents/services.py:66
+msgid "The PDF appears to be damaged or incomplete."
+msgstr ""
+
+#: apps/documents/services.py:77
+msgid "Image dimensions are too large."
+msgstr ""
+
+#: apps/documents/services.py:83
+msgid "The image file is invalid or damaged."
+msgstr ""
+
+#: apps/documents/services.py:119
+msgid "This download link has expired."
+msgstr ""
+
+#: apps/documents/services.py:121
+msgid "This download link belongs to another user."
+msgstr ""
+
+#: apps/documents/services.py:128
+msgid "This file is quarantined or unavailable."
+msgstr ""
+
+#: apps/identities/models.py:64 templates/accounts/verify_contact.html:1
+msgid "Contact verification"
+msgstr ""
+
+#: apps/identities/models.py:65
+msgid "Manual document review"
+msgstr ""
+
+#: apps/identities/models.py:66
+msgid "Simulated verification"
+msgstr ""
+
+#: apps/identities/models.py:67
+msgid "Authorised NADRA verification"
+msgstr ""
+
+#: apps/identities/services.py:24
+msgid "Enter a valid document number."
+msgstr ""
+
+#: apps/identities/services.py:27
+msgid "Your identity is under review and cannot be changed now."
+msgstr ""
+
+#: apps/identities/services.py:41
+msgid "This identity number is already registered to another account."
+msgstr ""
+
+#: apps/identities/services.py:53
+msgid "Enter your identity details first."
+msgstr ""
+
+#: apps/identities/services.py:55
+msgid ""
+"Verify your email address and mobile number before identity verification."
+msgstr ""
+
+#: apps/identities/services.py:57
+msgid "Identity verification has already been submitted."
+msgstr ""
+
+#: apps/identities/services.py:62
+msgid "Upload the required identity document images first."
+msgstr ""
+
+#: apps/notifications/models.py:29
+msgid "Information"
+msgstr ""
+
+#: apps/notifications/models.py:30
+msgid "Action required"
+msgstr ""
+
+#: apps/notifications/models.py:33
+msgid "Security"
+msgstr ""
+
+#: apps/payments/models.py:15
+msgid "Paid"
+msgstr "ادا شدہ"
+
+#: apps/payments/models.py:16
+msgid "Partially paid"
+msgstr "جزوی ادائیگی"
+
+#: apps/payments/models.py:17 templates/agreements/payments.html:4
+#: templates/dashboards/home.html:45
+msgid "Overdue"
+msgstr "واجب الادا (تاخیر)"
+
+#: apps/payments/services.py:46
+msgid "Only the landlord records payments received."
+msgstr ""
+
+#: apps/payments/services.py:49
+msgid "Enter a valid amount."
+msgstr ""
+
+#: apps/payments/services.py:51
+msgid "Payment date cannot be in the future."
+msgstr ""
+
+#: apps/payments/services.py:53
+msgid "Select a payment method."
+msgstr ""
+
+#: apps/payments/services.py:71
+msgid "Only a tenant of this agreement can acknowledge payments."
+msgstr ""
+
+#: apps/payments/services.py:73
+msgid "Nothing has been recorded for this period yet."
+msgstr ""
+
+#: apps/properties/forms.py:12
+msgid "Rental units (one per line)"
+msgstr ""
+
+#: apps/properties/forms.py:14
+msgid "Leave empty for a single unit covering the entire property."
+msgstr ""
+
+#: apps/properties/forms.py:38
+msgid "District is not in the selected province."
+msgstr ""
+
+#: apps/properties/forms.py:40
+msgid "Tehsil is not in the selected district."
+msgstr ""
+
+#: apps/properties/models.py:17
+msgid "Residential house"
+msgstr "رہائشی مکان"
+
+#: apps/properties/models.py:18
+msgid "Apartment"
+msgstr "اپارٹمنٹ"
+
+#: apps/properties/models.py:19
+msgid "Flat"
+msgstr ""
+
+#: apps/properties/models.py:20
+msgid "Residential portion"
+msgstr ""
+
+#: apps/properties/models.py:21
+msgid "Shop"
+msgstr "دکان"
+
+#: apps/properties/models.py:22
+msgid "Commercial office"
+msgstr ""
+
+#: apps/properties/models.py:23
+msgid "Commercial building"
+msgstr ""
+
+#: apps/properties/models.py:24
+msgid "Hostel"
+msgstr ""
+
+#: apps/properties/models.py:25
+msgid "Warehouse"
+msgstr ""
+
+#: apps/properties/models.py:29
+msgid "Sole owner"
+msgstr ""
+
+#: apps/properties/models.py:30
+msgid "Joint ownership"
+msgstr ""
+
+#: apps/properties/models.py:31
+msgid "Inherited (undivided)"
+msgstr ""
+
+#: apps/properties/models.py:32
+msgid "Leaseholder / lessee"
+msgstr ""
+
+#: apps/properties/models.py:33
+msgid "Managed under power of attorney"
+msgstr ""
+
+#: apps/properties/models.py:34
+msgid "Manager on behalf of owner"
+msgstr ""
+
+#: apps/properties/models.py:91
+msgid "Available"
+msgstr "دستیاب"
+
+#: apps/properties/models.py:92
+msgid "Reserved (agreement in progress)"
+msgstr ""
+
+#: apps/properties/models.py:93
+msgid "Occupied"
+msgstr "زیر قبضہ"
+
+#: apps/properties/models.py:94
+msgid "Unavailable"
+msgstr ""
+
+#: apps/properties/services.py:21
+msgid "Tehsil, district and province do not match."
+msgstr ""
+
+#: apps/properties/services.py:27
+msgid "Only landlords can register properties."
+msgstr ""
+
+#: apps/properties/services.py:48 apps/properties/services.py:68
+msgid "You cannot edit this property."
+msgstr ""
+
+#: apps/properties/services.py:55
+msgid "The address cannot change while agreements are in progress or active."
+msgstr ""
+
+#: apps/properties/services.py:75
+msgid "A unit with this label already exists."
+msgstr ""
+
+#: apps/properties/services.py:86
+msgid "You cannot submit this property."
+msgstr ""
+
+#: apps/properties/services.py:88
+msgid "Ownership review has already been submitted."
+msgstr ""
+
+#: apps/properties/services.py:90
+msgid "Upload at least one ownership document first."
+msgstr ""
+
+#: apps/properties/services.py:103
+msgid "Only the district administrator for this district can change routing."
+msgstr ""
+
+#: apps/properties/services.py:105
+msgid "The police station must be in the property's district."
+msgstr ""
+
+#: apps/properties/views.py:47
+msgid ""
+"No police station could be matched automatically. The district administrator"
+" will correct the jurisdiction."
+msgstr ""
+
+#: apps/properties/views.py:49
+msgid "Property registered."
+msgstr ""
+
+#: apps/properties/views.py:51 templates/agreements/create.html:6
+msgid "Register a property"
+msgstr "جائیداد رجسٹر کریں"
+
+#: apps/properties/views.py:61
+msgid "Property updated."
+msgstr ""
+
+#: apps/properties/views.py:65
+msgid "Edit property"
+msgstr ""
+
+#: apps/properties/views.py:79
+msgid "Unit added."
+msgstr ""
+
+#: apps/properties/views.py:95
+msgid "Ownership evidence submitted for manual review."
+msgstr ""
+
+#: apps/registrations/services.py:28
+msgid ""
+"No police station is mapped for this property. The district administrator "
+"must correct the jurisdiction first."
+msgstr ""
+
+#: apps/registrations/services.py:66
+msgid "This application is outside your authorised jurisdiction."
+msgstr ""
+
+#: apps/registrations/services.py:68
+msgid "Another officer is reviewing this application."
+msgstr ""
+
+#: apps/registrations/services.py:71
+msgid "This registration application is already closed."
+msgstr ""
+
+#: apps/registrations/services.py:73
+msgid "The agreement version changed; this application is stale."
+msgstr ""
+
+#: apps/registrations/services.py:85
+msgid "A registration reference can only be recorded with an approval."
+msgstr ""
+
+#: apps/verification/legal.py:43
+msgid "Only approved legal verification officers can decide legal reviews."
+msgstr ""
+
+#: apps/verification/legal.py:45
+msgid "This review is not assigned to you."
+msgstr ""
+
+#: apps/verification/legal.py:48
+msgid "You cannot review an agreement you are party to."
+msgstr ""
+
+#: apps/verification/legal.py:50
+msgid "This legal review is already closed."
+msgstr ""
+
+#: apps/verification/legal.py:52
+msgid "The agreement version changed; this request is stale."
+msgstr ""
+
+#: apps/verification/legal.py:56
+msgid ""
+"This jurisdiction requires notary attestation. Confirm it was obtained and "
+"enter the attestation reference."
+msgstr ""
+
+#: apps/verification/legal.py:98
+msgid "Only legal officers can decide disputed terminations."
+msgstr ""
+
+#: apps/verification/legal.py:104
+msgid "This agreement is outside your assignment."
+msgstr ""
+
+#: apps/verification/legal.py:106
+msgid "You cannot decide on an agreement you are party to."
+msgstr ""
+
+#: apps/verification/legal.py:108
+msgid "Only disputed terminations need a legal decision."
+msgstr ""
+
+#: apps/verification/legal.py:110
+msgid "Record the reasons for the decision."
+msgstr ""
+
+#: apps/verification/models.py:39 templates/agreements/create.html:7
+#: templates/agreements/detail.html:24
+msgid "Identity"
+msgstr ""
+
+#: apps/verification/models.py:40 templates/agreements/detail.html:7
+msgid "Property ownership"
+msgstr ""
+
+#: apps/verification/models.py:42 templates/agreements/detail.html:9
+#: templates/dashboards/home.html:40 templates/partials/sidebar.html:13
+#: templates/verify/result.html:15
+msgid "Police registration"
+msgstr "پولیس رجسٹریشن"
+
+#: apps/verification/models.py:45
+msgid "Start review"
+msgstr "جائزہ شروع کریں"
+
+#: apps/verification/models.py:46 templates/admin_panel/role_requests.html:4
+msgid "Approve"
+msgstr "منظور کریں"
+
+#: apps/verification/models.py:47 templates/admin_panel/role_requests.html:4
+msgid "Reject"
+msgstr "مسترد کریں"
+
+#: apps/verification/models.py:48
+msgid "Request correction / more information"
+msgstr ""
+
+#: apps/verification/services.py:48
+msgid "Unknown decision."
+msgstr ""
+
+#: apps/verification/services.py:50
+msgid "A reason is required for rejections and correction requests."
+msgstr ""
+
+#: apps/verification/services.py:55
+msgid "Only approved legal verification officers can review this."
+msgstr ""
+
+#: apps/verification/services.py:57
+msgid "You cannot review your own records."
+msgstr ""
+
+#: apps/verification/services.py:59
+msgid "This request is assigned to another reviewer."
+msgstr ""
+
+#: apps/verification/services.py:70 apps/verification/services.py:103
+msgid "This request is already closed."
+msgstr ""
+
+#: apps/verification/services.py:72
+msgid "Start the review before recording a decision."
+msgstr ""
+
+#: apps/verification/views.py:182
+msgid "Legal decision recorded."
+msgstr ""
+
+#: config/settings/base.py:138
+msgid "English"
+msgstr "انگریزی"
+
+#: config/settings/base.py:138
+msgid "Urdu"
+msgstr "اردو"
+
+#: templates/accounts/_demo_code.html:1
+msgid "Demonstration mode"
+msgstr "مظاہرہ موڈ"
+
+#: templates/accounts/_demo_code.html:1
+msgid "no SMS is sent for fictional demo accounts. Your code is"
+msgstr ""
+
+#: templates/accounts/identity.html:1 templates/accounts/identity.html:2
+#: templates/app_base.html:19
+msgid "Identity verification"
+msgstr "شناخت کی تصدیق"
+
+#: templates/accounts/identity.html:3
+msgid ""
+"Your identity number is encrypted and shown only as its last digit. A valid "
+"CNIC format is not proof of identity. Official NADRA verification is not "
+"enabled on this platform."
+msgstr ""
+
+#: templates/accounts/identity.html:5
+msgid "Identity details"
+msgstr "شناختی تفصیلات"
+
+#: templates/accounts/identity.html:6
+msgid "On file"
+msgstr ""
+
+#: templates/accounts/identity.html:7
+msgid "Save details"
+msgstr ""
+
+#: templates/accounts/identity.html:9
+msgid "Document images"
+msgstr "دستاویز کی تصاویر"
+
+#: templates/accounts/identity.html:10 templates/agreements/documents.html:5
+#: templates/properties/detail.html:13
+msgid "View"
+msgstr "دیکھیں"
+
+#: templates/accounts/identity.html:10
+msgid "No documents uploaded yet."
+msgstr ""
+
+#: templates/accounts/identity.html:12 templates/review/identity_detail.html:3
+#: templates/review/identity_queue.html:3 templates/verify/result.html:10
+msgid "Document"
+msgstr "دستاویز"
+
+#: templates/accounts/identity.html:13 templates/agreements/documents.html:6
+#: templates/properties/detail.html:14
+msgid "Upload"
+msgstr "اپ لوڈ"
+
+#: templates/accounts/identity.html:15
+msgid "Submit your identity documents for review?"
+msgstr ""
+
+#: templates/accounts/identity.html:15
+msgid "Submit for verification"
+msgstr "تصدیق کے لیے جمع کریں"
+
+#: templates/accounts/identity.html:16
+msgid "History"
+msgstr "تاریخ"
+
+#: templates/accounts/identity.html:16 templates/agreements/versions.html:7
+#: templates/review/_decision_form.html:2
+msgid "simulated"
+msgstr ""
+
+#: templates/accounts/login.html:1 templates/accounts/login.html:2
+#: templates/accounts/login.html:4
+#: templates/accounts/password_reset_complete.html:1
+#: templates/accounts/register.html:5 templates/public_base.html:18
+msgid "Sign in"
+msgstr "سائن ان"
+
+#: templates/accounts/login.html:5
+msgid "Forgot password?"
+msgstr "پاس ورڈ بھول گئے؟"
+
+#: templates/accounts/login.html:5
+msgid "Create an account"
+msgstr "اکاؤنٹ بنائیں"
+
+#: templates/accounts/login.html:6
+msgid ""
+"Officers and administrators confirm every sign-in with a one-time code."
+msgstr ""
+
+#: templates/accounts/mfa.html:1 templates/accounts/mfa.html:2
+msgid "Two-step verification"
+msgstr "دو مرحلہ تصدیق"
+
+#: templates/accounts/mfa.html:3
+#, python-format
+msgid "Enter the 6-digit code sent to %(masked)s. It expires in 5 minutes."
+msgstr ""
+
+#: templates/accounts/mfa.html:5
+msgid "Verify and sign in"
+msgstr "تصدیق کریں اور سائن ان کریں"
+
+#: templates/accounts/mfa.html:6 templates/accounts/verify_contact.html:11
+#: templates/agreements/consent.html:9
+msgid "Send a new code"
+msgstr "نیا کوڈ بھیجیں"
+
+#: templates/accounts/password_change.html:1
+#: templates/accounts/password_change.html:2 templates/app_base.html:21
+msgid "Change password"
+msgstr "پاس ورڈ تبدیل کریں"
+
+#: templates/accounts/password_reset.html:1
+#: templates/accounts/password_reset.html:2
+msgid "Reset password"
+msgstr "پاس ورڈ دوبارہ ترتیب دیں"
+
+#: templates/accounts/password_reset.html:2
+msgid ""
+"If an account exists for this email, we will send a reset link valid for one"
+" hour."
+msgstr ""
+
+#: templates/accounts/password_reset.html:2
+msgid "Send reset link"
+msgstr "ری سیٹ لنک بھیجیں"
+
+#: templates/accounts/password_reset_complete.html:1
+msgid "Password updated"
+msgstr "پاس ورڈ اپڈیٹ ہو گیا"
+
+#: templates/accounts/password_reset_complete.html:1
+msgid "All previous sessions were signed out."
+msgstr ""
+
+#: templates/accounts/password_reset_confirm.html:1
+msgid "Choose a new password"
+msgstr "نیا پاس ورڈ منتخب کریں"
+
+#: templates/accounts/password_reset_confirm.html:1
+msgid "Set password"
+msgstr "پاس ورڈ مقرر کریں"
+
+#: templates/accounts/password_reset_confirm.html:1
+msgid "This reset link is invalid or has expired."
+msgstr ""
+
+#: templates/accounts/password_reset_confirm.html:1
+msgid "Request a new link"
+msgstr ""
+
+#: templates/accounts/password_reset_done.html:1
+msgid "Check your email"
+msgstr "اپنی ای میل دیکھیں"
+
+#: templates/accounts/password_reset_done.html:1
+msgid ""
+"If an account exists for that address, a password reset link has been sent."
+msgstr ""
+
+#: templates/accounts/profile.html:1 templates/accounts/profile.html:2
+#: templates/app_base.html:18 templates/partials/sidebar.html:29
+msgid "Profile"
+msgstr "پروفائل"
+
+#: templates/accounts/profile.html:3
+msgid "Personal details"
+msgstr "ذاتی تفصیلات"
+
+#: templates/accounts/profile.html:4
+msgid "Save profile"
+msgstr "پروفائل محفوظ کریں"
+
+#: templates/accounts/profile.html:6
+msgid "Current"
+msgstr ""
+
+#: templates/accounts/profile.html:7
+msgid "Changing your number requires verifying it again. Continue?"
+msgstr ""
+
+#: templates/accounts/profile.html:7
+msgid "Change number"
+msgstr ""
+
+#: templates/accounts/profile.html:8 templates/admin_panel/user_detail.html:5
+#: templates/admin_panel/users.html:4
+msgid "Roles"
+msgstr "کردار"
+
+#: templates/accounts/profile.html:9
+msgid "Request an additional role"
+msgstr "اضافی کردار کی درخواست"
+
+#: templates/accounts/profile.html:11
+msgid "Licence / service number (professional roles)"
+msgstr ""
+
+#: templates/accounts/profile.html:11
+msgid "Request"
+msgstr ""
+
+#: templates/accounts/profile.html:12
+msgid ""
+"Administrative roles cannot be requested; they are granted only by "
+"authorised administrators."
+msgstr ""
+
+#: templates/accounts/register.html:1 templates/public_base.html:18
+msgid "Register"
+msgstr "رجسٹر کریں"
+
+#: templates/accounts/register.html:2
+msgid "Create your account"
+msgstr "اپنا اکاؤنٹ بنائیں"
+
+#: templates/accounts/register.html:3
+msgid "Use your own details. Do not register on behalf of another person."
+msgstr ""
+
+#: templates/accounts/register.html:4
+msgid "Create account"
+msgstr "اکاؤنٹ بنائیں"
+
+#: templates/accounts/register.html:5
+msgid "Already registered?"
+msgstr "پہلے سے رجسٹرڈ ہیں؟"
+
+#: templates/accounts/sessions.html:1 templates/accounts/sessions.html:2
+#: templates/app_base.html:20
+msgid "Devices and sessions"
+msgstr "آلات اور سیشن"
+
+#: templates/accounts/sessions.html:3
+msgid "Device"
+msgstr ""
+
+#: templates/accounts/sessions.html:3
+msgid "Network"
+msgstr ""
+
+#: templates/accounts/sessions.html:3
+msgid "Last active"
+msgstr "آخری سرگرمی"
+
+#: templates/accounts/sessions.html:4
+msgid "This device"
+msgstr "یہ آلہ"
+
+#: templates/accounts/sessions.html:5 templates/app_base.html:23
+msgid "Sign out"
+msgstr "سائن آؤٹ"
+
+#: templates/accounts/sessions.html:6
+msgid "Sign out all other devices?"
+msgstr ""
+
+#: templates/accounts/sessions.html:6
+msgid "Sign out all other sessions"
+msgstr ""
+
+#: templates/accounts/sessions.html:7
+msgid "Recent security activity"
+msgstr ""
+
+#: templates/accounts/sessions.html:7
+msgid "No recent events."
+msgstr ""
+
+#: templates/accounts/verify_contact.html:2
+msgid "Verify your contact details"
+msgstr "اپنے رابطے کی تفصیلات کی تصدیق کریں"
+
+#: templates/accounts/verify_contact.html:3
+msgid ""
+"Contact verification confirms you control this email and mobile number. It "
+"is not identity verification."
+msgstr ""
+
+#: templates/accounts/verify_contact.html:5
+msgid "Email"
+msgstr "ای میل"
+
+#: templates/accounts/verify_contact.html:5
+#: templates/accounts/verify_contact.html:7
+msgid "Verified"
+msgstr "تصدیق شدہ"
+
+#: templates/accounts/verify_contact.html:5
+#: templates/accounts/verify_contact.html:7
+msgid "Not verified"
+msgstr "غیر تصدیق شدہ"
+
+#: templates/accounts/verify_contact.html:6
+msgid "Resend verification link"
+msgstr ""
+
+#: templates/accounts/verify_contact.html:10
+msgid "Verify code"
+msgstr "کوڈ کی تصدیق کریں"
+
+#: templates/accounts/verify_contact.html:11
+msgid "Send verification code"
+msgstr "تصدیقی کوڈ بھیجیں"
+
+#: templates/accounts/verify_contact.html:13
+msgid "Continue to identity verification"
+msgstr ""
+
+#: templates/accounts/verify_contact.html:13
+msgid "Go to dashboard"
+msgstr "ڈیش بورڈ پر جائیں"
+
+#: templates/admin_panel/applications.html:1
+#: templates/admin_panel/applications.html:2
+#: templates/partials/sidebar.html:16
+msgid "Applications monitor"
+msgstr "درخواستوں کی نگرانی"
+
+#: templates/admin_panel/applications.html:3 templates/verify/result.html:9
+msgid "Agreement reference"
+msgstr "کرایہ نامے کا حوالہ"
+
+#: templates/admin_panel/applications.html:3 templates/agreements/list.html:4
+msgid "All statuses"
+msgstr ""
+
+#: templates/admin_panel/applications.html:3
+#: templates/admin_panel/audit.html:6 templates/admin_panel/security.html:3
+#: templates/agreements/list.html:4 templates/review/_state_filter.html:1
+msgid "Filter"
+msgstr "فلٹر"
+
+#: templates/admin_panel/applications.html:4
+#: templates/agreements/detail.html:24 templates/agreements/list.html:4
+#: templates/agreements/list.html:5 templates/agreements/payments.html:5
+#: templates/review/identity_detail.html:3
+#: templates/review/identity_queue.html:3 templates/review/legal_queue.html:3
+#: templates/review/property_queue.html:3
+#: templates/review/registration_queue.html:3
+msgid "Status"
+msgstr "حیثیت"
+
+#: templates/admin_panel/applications.html:4
+msgid "Updated"
+msgstr "اپڈیٹ"
+
+#: templates/admin_panel/applications.html:5
+msgid "No applications."
+msgstr ""
+
+#: templates/admin_panel/assignments.html:1
+#: templates/admin_panel/assignments.html:2 templates/partials/sidebar.html:18
+msgid "Officer assignments"
+msgstr "افسران کی تعیناتی"
+
+#: templates/admin_panel/assignments.html:3
+msgid "Officer"
+msgstr ""
+
+#: templates/admin_panel/assignments.html:3
+#: templates/admin_panel/policies.html:5
+msgid "Scope"
+msgstr ""
+
+#: templates/admin_panel/assignments.html:4
+msgid "End this assignment?"
+msgstr ""
+
+#: templates/admin_panel/assignments.html:4
+msgid "End"
+msgstr ""
+
+#: templates/admin_panel/assignments.html:4
+msgid "No assignments."
+msgstr ""
+
+#: templates/admin_panel/assignments.html:5
+msgid "New assignment"
+msgstr ""
+
+#: templates/admin_panel/assignments.html:5
+msgid ""
+"The officer must already hold an approved role. You cannot assign yourself."
+msgstr ""
+
+#: templates/admin_panel/assignments.html:5
+#: templates/admin_panel/district_admins.html:4
+msgid "Assign"
+msgstr ""
+
+#: templates/admin_panel/audit.html:1 templates/admin_panel/audit.html:2
+#: templates/partials/sidebar.html:27
+msgid "Audit trail"
+msgstr "آڈٹ ریکارڈ"
+
+#: templates/admin_panel/audit.html:3
+msgid "Verify hash chain"
+msgstr ""
+
+#: templates/admin_panel/audit.html:4
+#, python-format
+msgid "Hash chain intact: %(n)s entries checked."
+msgstr ""
+
+#: templates/admin_panel/audit.html:4
+#, python-format
+msgid "Hash chain BROKEN at entry %(b)s."
+msgstr ""
+
+#: templates/admin_panel/audit.html:5
+#, python-format
+msgid "Last signed checkpoint: %(n)s entries at %(d)s."
+msgstr ""
+
+#: templates/admin_panel/audit.html:6
+msgid "Action prefix, e.g. agreement."
+msgstr ""
+
+#: templates/admin_panel/audit.html:7 templates/admin_panel/security.html:4
+msgid "Time"
+msgstr "وقت"
+
+#: templates/admin_panel/audit.html:7
+msgid "Actor"
+msgstr ""
+
+#: templates/admin_panel/audit.html:7
+msgid "Action"
+msgstr ""
+
+#: templates/admin_panel/audit.html:7
+msgid "Target"
+msgstr ""
+
+#: templates/admin_panel/audit.html:7
+msgid "Outcome"
+msgstr ""
+
+#: templates/admin_panel/audit.html:7
+msgid "Hash"
+msgstr ""
+
+#: templates/admin_panel/audit.html:8 templates/admin_panel/security.html:5
+msgid "No events."
+msgstr ""
+
+#: templates/admin_panel/district_admins.html:1
+#: templates/admin_panel/district_admins.html:2
+#: templates/partials/sidebar.html:20
+msgid "District administrators"
+msgstr "ضلعی منتظمین"
+
+#: templates/admin_panel/district_admins.html:3
+#: templates/admin_panel/user_detail.html:6
+msgid "inactive"
+msgstr ""
+
+#: templates/admin_panel/district_admins.html:3
+msgid "No district administrators."
+msgstr ""
+
+#: templates/admin_panel/district_admins.html:4
+msgid "Assign district administrator"
+msgstr ""
+
+#: templates/admin_panel/policies.html:1 templates/admin_panel/policies.html:2
+#: templates/partials/sidebar.html:19
+msgid "Registration policies"
+msgstr "رجسٹریشن پالیسیاں"
+
+#: templates/admin_panel/policies.html:3
+msgid ""
+"Policies are versioned. Saving creates a new version; earlier applications "
+"remain linked to the version they were checked against."
+msgstr ""
+
+#: templates/admin_panel/policies.html:4
+#, python-format
+msgid "New version of %(n)s (currently v%(v)s)"
+msgstr ""
+
+#: templates/admin_panel/policies.html:4
+msgid "Publish new version"
+msgstr ""
+
+#: templates/admin_panel/policies.html:4
+#: templates/admin_panel/templates.html:3 templates/agreements/detail.html:31
+#: templates/properties/form.html:4
+msgid "Cancel"
+msgstr "منسوخ کریں"
+
+#: templates/admin_panel/policies.html:5
+msgid "Policy"
+msgstr ""
+
+#: templates/admin_panel/policies.html:5
+#: templates/admin_panel/templates.html:4
+#: templates/agreements/_document.html:3 templates/agreements/_header.html:1
+#: templates/agreements/versions.html:3 templates/review/legal_queue.html:3
+msgid "Version"
+msgstr "ورژن"
+
+#: templates/admin_panel/policies.html:5
+msgid "Notary"
+msgstr ""
+
+#: templates/admin_panel/policies.html:5
+msgid "Police"
+msgstr ""
+
+#: templates/admin_panel/policies.html:5
+#: templates/review/registration_queue.html:3
+msgid "Deadline"
+msgstr ""
+
+#: templates/admin_panel/policies.html:5
+msgid "Refs"
+msgstr ""
+
+#: templates/admin_panel/policies.html:6
+#: templates/admin_panel/templates.html:5
+msgid "active"
+msgstr ""
+
+#: templates/admin_panel/policies.html:6
+#: templates/agreements/_document.html:13 templates/agreements/detail.html:39
+msgid "days"
+msgstr ""
+
+#: templates/admin_panel/policies.html:6
+#: templates/admin_panel/templates.html:5
+msgid "New version"
+msgstr ""
+
+#: templates/admin_panel/policies.html:6
+msgid "No policies."
+msgstr ""
+
+#: templates/admin_panel/role_requests.html:1
+#: templates/partials/sidebar.html:23
+msgid "Professional approvals"
+msgstr "پیشہ ورانہ منظوریاں"
+
+#: templates/admin_panel/role_requests.html:2
+#: templates/dashboards/home.html:58
+msgid "Pending role requests"
+msgstr ""
+
+#: templates/admin_panel/role_requests.html:3
+msgid "requested"
+msgstr ""
+
+#: templates/admin_panel/role_requests.html:3
+msgid ""
+"Check credentials offline with the issuing body before approving. The "
+"platform does not verify professional licences."
+msgstr ""
+
+#: templates/admin_panel/role_requests.html:4
+msgid "No pending requests."
+msgstr ""
+
+#: templates/admin_panel/security.html:1 templates/admin_panel/security.html:2
+#: templates/partials/sidebar.html:26
+msgid "Security events"
+msgstr "سیکیورٹی واقعات"
+
+#: templates/admin_panel/security.html:3
+msgid "All kinds"
+msgstr ""
+
+#: templates/admin_panel/security.html:4
+msgid "Kind"
+msgstr ""
+
+#: templates/admin_panel/security.html:4
+msgid "Severity"
+msgstr ""
+
+#: templates/admin_panel/security.html:4
+msgid "User"
+msgstr "صارف"
+
+#: templates/admin_panel/security.html:4
+msgid "IP prefix"
+msgstr ""
+
+#: templates/admin_panel/security.html:4
+msgid "Details"
+msgstr "تفصیلات"
+
+#: templates/admin_panel/security.html:5
+msgid "Resolve"
+msgstr ""
+
+#: templates/admin_panel/settings.html:1 templates/admin_panel/settings.html:2
+#: templates/partials/sidebar.html:25
+msgid "System settings"
+msgstr "سسٹم کی ترتیبات"
+
+#: templates/admin_panel/settings.html:3
+msgid "Runtime configuration (read-only, from environment)"
+msgstr ""
+
+#: templates/admin_panel/settings.html:4
+msgid "Stored settings"
+msgstr ""
+
+#: templates/admin_panel/settings.html:4
+msgid "No stored settings."
+msgstr ""
+
+#: templates/admin_panel/settings.html:5
+msgid "Add or update setting"
+msgstr ""
+
+#: templates/admin_panel/settings.html:5
+msgid ""
+"Secrets must never be stored here; they belong in environment variables."
+msgstr ""
+
+#: templates/admin_panel/settings.html:5 templates/agreements/payments.html:7
+#: templates/properties/form.html:4
+msgid "Save"
+msgstr "محفوظ کریں"
+
+#: templates/admin_panel/stations.html:1 templates/partials/sidebar.html:17
+msgid "Stations and jurisdictions"
+msgstr "تھانے اور دائرہ اختیار"
+
+#: templates/admin_panel/stations.html:2
+msgid "Police stations and locality routing"
+msgstr ""
+
+#: templates/admin_panel/stations.html:3
+msgid ""
+"Stations marked DEMO are fictional demonstration records, not real police "
+"stations."
+msgstr ""
+
+#: templates/admin_panel/stations.html:4
+msgid "Police stations"
+msgstr ""
+
+#: templates/admin_panel/stations.html:4
+#: templates/admin_panel/templates.html:4
+msgid "Code"
+msgstr ""
+
+#: templates/admin_panel/stations.html:5
+msgid "No stations."
+msgstr ""
+
+#: templates/admin_panel/stations.html:6
+msgid "Locality to station mapping"
+msgstr ""
+
+#: templates/admin_panel/stations.html:6
+msgid "Area"
+msgstr ""
+
+#: templates/admin_panel/stations.html:6
+#: templates/review/registration_queue.html:3
+msgid "Station"
+msgstr ""
+
+#: templates/admin_panel/stations.html:7
+msgid "No mappings."
+msgstr ""
+
+#: templates/admin_panel/stations.html:8
+msgid "Add police station"
+msgstr ""
+
+#: templates/admin_panel/stations.html:8
+msgid "Save station"
+msgstr ""
+
+#: templates/admin_panel/stations.html:9
+msgid "Map a locality"
+msgstr ""
+
+#: templates/admin_panel/stations.html:9
+msgid "Save mapping"
+msgstr ""
+
+#: templates/admin_panel/templates.html:1
+#: templates/admin_panel/templates.html:2
+msgid "Agreement templates"
+msgstr ""
+
+#: templates/admin_panel/templates.html:2
+msgid ""
+"Templates are versioned. The template version is part of every agreement's "
+"hashed content, so editing creates a new version and never changes an agreed"
+" document."
+msgstr ""
+
+#: templates/admin_panel/templates.html:3
+#, python-format
+msgid "New version of %(c)s [%(l)s]"
+msgstr ""
+
+#: templates/admin_panel/templates.html:3
+msgid "Create version"
+msgstr ""
+
+#: templates/admin_panel/templates.html:4
+msgid "Language"
+msgstr "زبان"
+
+#: templates/admin_panel/templates.html:4
+msgid "Clauses"
+msgstr ""
+
+#: templates/admin_panel/user_detail.html:2 templates/dashboards/home.html:57
+msgid "Users"
+msgstr "صارفین"
+
+#: templates/admin_panel/user_detail.html:4 templates/admin_panel/users.html:4
+msgid "E-mail"
+msgstr "ای میل"
+
+#: templates/admin_panel/user_detail.html:4
+msgid "Mobile verified"
+msgstr ""
+
+#: templates/admin_panel/user_detail.html:4
+msgid "MFA required"
+msgstr ""
+
+#: templates/admin_panel/user_detail.html:4 templates/admin_panel/users.html:5
+msgid "Suspended"
+msgstr ""
+
+#: templates/admin_panel/user_detail.html:4
+msgid "Failed logins"
+msgstr ""
+
+#: templates/admin_panel/user_detail.html:5
+msgid "by"
+msgstr ""
+
+#: templates/admin_panel/user_detail.html:5
+msgid "Revoke this role?"
+msgstr ""
+
+#: templates/admin_panel/user_detail.html:5
+msgid "Revoke"
+msgstr ""
+
+#: templates/admin_panel/user_detail.html:5
+msgid "No roles."
+msgstr ""
+
+#: templates/admin_panel/user_detail.html:6
+msgid "Assignments"
+msgstr ""
+
+#: templates/admin_panel/user_detail.html:6
+#: templates/admin_panel/user_detail.html:7 templates/dashboards/home.html:16
+msgid "None."
+msgstr "کوئی نہیں۔"
+
+#: templates/admin_panel/user_detail.html:7
+msgid "Recent audit events"
+msgstr ""
+
+#: templates/admin_panel/user_detail.html:8
+msgid "Grant role"
+msgstr ""
+
+#: templates/admin_panel/user_detail.html:8
+msgid "Grant"
+msgstr ""
+
+#: templates/admin_panel/user_detail.html:9
+msgid "Account state"
+msgstr ""
+
+#: templates/admin_panel/user_detail.html:9
+msgid "Change account state?"
+msgstr ""
+
+#: templates/admin_panel/user_detail.html:9
+msgid "Reinstate"
+msgstr ""
+
+#: templates/admin_panel/user_detail.html:9
+msgid "Suspend"
+msgstr ""
+
+#: templates/admin_panel/user_detail.html:10
+msgid "Sign this user out everywhere?"
+msgstr ""
+
+#: templates/admin_panel/user_detail.html:10
+msgid "Revoke all sessions"
+msgstr ""
+
+#: templates/admin_panel/users.html:1 templates/admin_panel/users.html:2
+#: templates/partials/sidebar.html:22
+msgid "Users and roles"
+msgstr "صارفین اور کردار"
+
+#: templates/admin_panel/users.html:3
+msgid "Name or e-mail"
+msgstr ""
+
+#: templates/admin_panel/users.html:3 templates/agreements/list.html:4
+msgid "Search"
+msgstr "تلاش"
+
+#: templates/admin_panel/users.html:4
+msgid "State"
+msgstr ""
+
+#: templates/admin_panel/users.html:4
+msgid "Joined"
+msgstr ""
+
+#: templates/admin_panel/users.html:5
+msgid "Locked"
+msgstr ""
+
+#: templates/agreements/_document.html:2
+msgid "Rental Agreement (Renewal)"
+msgstr "کرایہ نامہ (تجدید)"
+
+#: templates/agreements/_document.html:2
+msgid "Rental Agreement"
+msgstr "کرایہ نامہ"
+
+#: templates/agreements/_document.html:3
+msgid "Draft - not locked"
+msgstr ""
+
+#: templates/agreements/_document.html:4 templates/agreements/_header.html:6
+#: templates/agreements/detail.html:24 templates/agreements/tenants.html:1
+#: templates/review/application.html:9
+msgid "Parties"
+msgstr "فریقین"
+
+#: templates/agreements/_document.html:4
+msgid "Tenants have not joined yet."
+msgstr ""
+
+#: templates/agreements/_document.html:6
+msgid "Rental terms"
+msgstr "کرایہ کی شرائط"
+
+#: templates/agreements/_document.html:7 templates/agreements/detail.html:39
+msgid "Monthly rent"
+msgstr "ماہانہ کرایہ"
+
+#: templates/agreements/_document.html:8 templates/agreements/detail.html:39
+msgid "Security deposit"
+msgstr "زر ضمانت"
+
+#: templates/agreements/_document.html:9
+msgid "Advance rent"
+msgstr "پیشگی کرایہ"
+
+#: templates/agreements/_document.html:10 templates/agreements/detail.html:39
+#: templates/agreements/list.html:5 templates/agreements/payments.html:5
+msgid "Period"
+msgstr "مدت"
+
+#: templates/agreements/_document.html:10
+#: templates/agreements/_document.html:12
+msgid "months"
+msgstr "ماہ"
+
+#: templates/agreements/_document.html:11
+msgid "Rent due day"
+msgstr "کرایہ کی ادائیگی کا دن"
+
+#: templates/agreements/_document.html:12
+msgid "Rent increase"
+msgstr "کرایہ میں اضافہ"
+
+#: templates/agreements/_document.html:13
+msgid "Notice period"
+msgstr "نوٹس کی مدت"
+
+#: templates/agreements/_document.html:14 templates/core/terms.html:2
+#: templates/core/terms.html:4 templates/public_base.html:36
+msgid "Terms and conditions"
+msgstr "شرائط و ضوابط"
+
+#: templates/agreements/_document.html:15 templates/agreements/tenants.html:6
+msgid "References, witnesses and occupants"
+msgstr ""
+
+#: templates/agreements/_document.html:15
+msgid "age"
+msgstr ""
+
+#: templates/agreements/_header.html:1
+msgid "Renewal of"
+msgstr ""
+
+#: templates/agreements/_header.html:4
+msgid "Overview"
+msgstr "جائزہ"
+
+#: templates/agreements/_header.html:5 templates/agreements/preview.html:1
+msgid "Agreement text"
+msgstr "کرایہ نامے کا متن"
+
+#: templates/agreements/_header.html:9 templates/agreements/versions.html:1
+msgid "Versions"
+msgstr "ورژن"
+
+#: templates/agreements/_header.html:10 templates/agreements/payments.html:1
+msgid "Payments"
+msgstr "ادائیگیاں"
+
+#: templates/agreements/_wizard.html:1
+msgid "Progress"
+msgstr "پیش رفت"
+
+#: templates/agreements/consent.html:1
+msgid "Electronic consent"
+msgstr "الیکٹرانک رضامندی"
+
+#: templates/agreements/consent.html:3
+msgid "Step 7 · Electronic consent"
+msgstr "مرحلہ 7 · الیکٹرانک رضامندی"
+
+#: templates/agreements/consent.html:4
+#, python-format
+msgid "You confirmed this version. Receipt %(r)s."
+msgstr ""
+
+#: templates/agreements/consent.html:4
+msgid "This agreement is not awaiting confirmation."
+msgstr ""
+
+#: templates/agreements/consent.html:6
+msgid ""
+"Electronic consent is different from a scanned or drawn signature, a "
+"cryptographic digital signature, a legally recognised electronic signature, "
+"or notarisation."
+msgstr ""
+
+#: templates/agreements/consent.html:8
+msgid "Confirm this exact version"
+msgstr "اسی ورژن کی تصدیق کریں"
+
+#: templates/agreements/consent.html:9
+msgid "Send one-time code"
+msgstr "یک بار کوڈ بھیجیں"
+
+#: templates/agreements/create.html:1 templates/agreements/list.html:2
+#: templates/dashboards/home.html:17 templates/partials/sidebar.html:7
+#: templates/properties/detail.html:3
+msgid "New agreement"
+msgstr "نیا کرایہ نامہ"
+
+#: templates/agreements/create.html:2
+msgid "New rental agreement"
+msgstr "نیا کرایہ نامہ"
+
+#: templates/agreements/create.html:4
+msgid "Landlord (dealer preparing on behalf)"
+msgstr ""
+
+#: templates/agreements/create.html:4
+msgid ""
+"As a dealer you can prepare the draft, but only the landlord and tenants can"
+" give consent."
+msgstr ""
+
+#: templates/agreements/create.html:5
+msgid "Step 1 · Property and unit"
+msgstr "مرحلہ 1 · جائیداد اور یونٹ"
+
+#: templates/agreements/create.html:6
+msgid "You have no rental units yet."
+msgstr ""
+
+#: templates/agreements/create.html:7
+msgid "Step 2 · Landlord information"
+msgstr "مرحلہ 2 · مالک مکان کی معلومات"
+
+#: templates/agreements/create.html:7
+msgid "Taken automatically from the landlord's verified profile."
+msgstr ""
+
+#: templates/agreements/create.html:7
+msgid "not submitted"
+msgstr ""
+
+#: templates/agreements/create.html:8
+msgid "Step 4 · Rental terms"
+msgstr "مرحلہ 4 · کرایہ کی شرائط"
+
+#: templates/agreements/create.html:9
+msgid "Create draft and continue"
+msgstr "مسودہ بنائیں اور آگے بڑھیں"
+
+#: templates/agreements/detail.html:6 templates/review/legal_queue.html:3
+#: templates/review/registration_queue.html:3
+msgid "Agreement"
+msgstr "کرایہ نامہ"
+
+#: templates/agreements/detail.html:9
+msgid "Simulated - not official"
+msgstr "فرضی - سرکاری نہیں"
+
+#: templates/agreements/detail.html:12
+msgid "Next steps"
+msgstr "اگلے مراحل"
+
+#: templates/agreements/detail.html:14
+msgid ""
+"Complete parties, references and terms, then preview and lock the version."
+msgstr ""
+
+#: templates/agreements/detail.html:14
+msgid "Preview and send for review"
+msgstr "پیش نظارہ اور جائزے کے لیے بھیجیں"
+
+#: templates/agreements/detail.html:14
+msgid "Parties and references"
+msgstr "فریقین اور حوالہ جات"
+
+#: templates/agreements/detail.html:15
+msgid "What will change?"
+msgstr ""
+
+#: templates/agreements/detail.html:15
+msgid "Change summary"
+msgstr ""
+
+#: templates/agreements/detail.html:15
+msgid "Create a new version? All existing confirmations will become invalid."
+msgstr ""
+
+#: templates/agreements/detail.html:15
+msgid "Start revision"
+msgstr ""
+
+#: templates/agreements/detail.html:16
+msgid "Submit for legal review and registration?"
+msgstr ""
+
+#: templates/agreements/detail.html:16
+msgid "Submit application"
+msgstr "درخواست جمع کریں"
+
+#: templates/agreements/detail.html:17
+msgid "Activate agreement"
+msgstr "کرایہ نامہ فعال کریں"
+
+#: templates/agreements/detail.html:17
+msgid "Activation happens automatically on the start date."
+msgstr ""
+
+#: templates/agreements/detail.html:19
+msgid "Review the proposed terms"
+msgstr "مجوزہ شرائط کا جائزہ لیں"
+
+#: templates/agreements/detail.html:20 templates/agreements/preview.html:10
+msgid "Confirm electronically"
+msgstr "الیکٹرانک تصدیق کریں"
+
+#: templates/agreements/detail.html:21
+msgid ""
+"The application is with reviewers. You will be notified of every decision."
+msgstr ""
+
+#: templates/agreements/detail.html:22
+msgid "Download documents"
+msgstr "دستاویزات ڈاؤن لوڈ کریں"
+
+#: templates/agreements/detail.html:24
+msgid "Consent (current version)"
+msgstr ""
+
+#: templates/agreements/detail.html:28
+msgid "Request renewal"
+msgstr "تجدید کی درخواست کریں"
+
+#: templates/agreements/detail.html:29
+msgid "Request termination"
+msgstr "اختتام کی درخواست کریں"
+
+#: templates/agreements/detail.html:29
+msgid "Submit a termination request? The other party must acknowledge it."
+msgstr ""
+
+#: templates/agreements/detail.html:29
+msgid "Submit request"
+msgstr "درخواست جمع کریں"
+
+#: templates/agreements/detail.html:30
+msgid "Renewal"
+msgstr "تجدید"
+
+#: templates/agreements/detail.html:30
+msgid "to"
+msgstr "تا"
+
+#: templates/agreements/detail.html:31
+msgid "Accept and create renewal draft"
+msgstr ""
+
+#: templates/agreements/detail.html:31 templates/agreements/invitation.html:7
+msgid "Decline"
+msgstr "انکار کریں"
+
+#: templates/agreements/detail.html:32
+msgid "Termination"
+msgstr "اختتام"
+
+#: templates/agreements/detail.html:32
+msgid "notice"
+msgstr ""
+
+#: templates/agreements/detail.html:32
+msgid "vacate by"
+msgstr ""
+
+#: templates/agreements/detail.html:34
+msgid "Agree"
+msgstr "متفق"
+
+#: templates/agreements/detail.html:34
+msgid "Dispute"
+msgstr "اعتراض"
+
+#: templates/agreements/detail.html:35
+msgid "Confirm the property has been vacated?"
+msgstr ""
+
+#: templates/agreements/detail.html:35
+msgid "Confirm vacated and complete"
+msgstr ""
+
+#: templates/agreements/detail.html:36
+msgid "Withdraw"
+msgstr "واپس لیں"
+
+#: templates/agreements/detail.html:37
+msgid ""
+"Disputed requests are not treated as completed terminations. An authorised "
+"legal reviewer must record a decision."
+msgstr ""
+
+#: templates/agreements/detail.html:37
+msgid "Legal decision"
+msgstr "قانونی فیصلہ"
+
+#: templates/agreements/detail.html:39
+msgid "Key terms"
+msgstr ""
+
+#: templates/agreements/detail.html:39
+msgid "Notice"
+msgstr ""
+
+#: templates/agreements/detail.html:41
+msgid "Simulated provider - not official."
+msgstr ""
+
+#: templates/agreements/detail.html:41
+msgid "Information due by"
+msgstr ""
+
+#: templates/agreements/detail.html:42
+msgid "Attestation reference"
+msgstr "تصدیق کا حوالہ"
+
+#: templates/agreements/detail.html:43
+msgid "Activity"
+msgstr "سرگرمی"
+
+#: templates/agreements/detail.html:44
+msgid "Cancel this agreement? This cannot be undone."
+msgstr ""
+
+#: templates/agreements/detail.html:44
+msgid "Cancel agreement"
+msgstr "کرایہ نامہ منسوخ کریں"
+
+#: templates/agreements/detail.html:46
+msgid ""
+"Oversight view: personal details and documents are not shown to "
+"administrators."
+msgstr ""
+
+#: templates/agreements/detail.html:46 templates/review/identity_queue.html:3
+#: templates/review/legal_queue.html:3 templates/review/property_queue.html:3
+#: templates/review/registration_queue.html:3
+msgid "Submitted"
+msgstr "جمع شدہ"
+
+#: templates/agreements/documents.html:3
+msgid "Final documents"
+msgstr "حتمی دستاویزات"
+
+#: templates/agreements/documents.html:4
+msgid "Demonstration"
+msgstr "مظاہرہ"
+
+#: templates/agreements/documents.html:4
+msgid "Download"
+msgstr "ڈاؤن لوڈ"
+
+#: templates/agreements/documents.html:4
+msgid ""
+"Final documents are generated once registration (or the last required "
+"review) is recorded."
+msgstr ""
+
+#: templates/agreements/documents.html:5
+msgid "Step 5 · Supporting documents"
+msgstr "مرحلہ 5 · معاون دستاویزات"
+
+#: templates/agreements/documents.html:5
+msgid "No supporting documents yet."
+msgstr ""
+
+#: templates/agreements/documents.html:7
+msgid ""
+"Files are checked for type, signature and active content, stored privately "
+"and only shown to authorised parties."
+msgstr ""
+
+#: templates/agreements/documents.html:7
+msgid "Required here"
+msgstr ""
+
+#: templates/agreements/invitation.html:1
+msgid "Invitation"
+msgstr "دعوت نامہ"
+
+#: templates/agreements/invitation.html:2
+msgid "Rental agreement invitation"
+msgstr ""
+
+#: templates/agreements/invitation.html:3
+#, python-format
+msgid "%(who)s invited you to agreement %(ref)s."
+msgstr ""
+
+#: templates/agreements/invitation.html:5
+msgid ""
+"This invitation was sent to a different email address. Sign in with the "
+"invited email to respond."
+msgstr ""
+
+#: templates/agreements/invitation.html:6
+msgid "Accept invitation"
+msgstr "دعوت قبول کریں"
+
+#: templates/agreements/invitation.html:7
+msgid "Or decline (optional reason)"
+msgstr ""
+
+#: templates/agreements/invitation.html:7
+msgid "Decline this invitation?"
+msgstr ""
+
+#: templates/agreements/list.html:1 templates/agreements/list.html:2
+#: templates/dashboards/home.html:50 templates/partials/sidebar.html:5
+#: templates/properties/detail.html:9
+msgid "Agreements"
+msgstr "کرایہ نامے"
+
+#: templates/agreements/list.html:3
+msgid "Pending invitations"
+msgstr "زیر التوا دعوت نامے"
+
+#: templates/agreements/list.html:3
+msgid "open the secure link sent to your email to respond"
+msgstr ""
+
+#: templates/agreements/list.html:4
+msgid "Search by reference or property"
+msgstr ""
+
+#: templates/agreements/list.html:5
+msgid "Property / unit"
+msgstr ""
+
+#: templates/agreements/list.html:5
+msgid "Legal"
+msgstr ""
+
+#: templates/agreements/list.html:7
+msgid "No agreements match."
+msgstr "کوئی کرایہ نامہ نہیں ملا۔"
+
+#: templates/agreements/payments.html:3
+msgid ""
+"Optional record-keeping only. No money is transferred through PakRent Verify"
+" and no card details are stored."
+msgstr ""
+
+#: templates/agreements/payments.html:4
+msgid "Periods due"
+msgstr ""
+
+#: templates/agreements/payments.html:4
+msgid "Received (PKR)"
+msgstr "وصول شدہ (روپے)"
+
+#: templates/agreements/payments.html:4 templates/dashboards/home.html:23
+msgid "Outstanding (PKR)"
+msgstr "بقایا (روپے)"
+
+#: templates/agreements/payments.html:5
+msgid "Due"
+msgstr "واجب"
+
+#: templates/agreements/payments.html:5
+msgid "Amount due"
+msgstr "واجب رقم"
+
+#: templates/agreements/payments.html:5
+msgid "Received"
+msgstr "وصول شدہ"
+
+#: templates/agreements/payments.html:5
+msgid "Receipt"
+msgstr "رسید"
+
+#: templates/agreements/payments.html:6
+msgid "Acknowledged by tenant"
+msgstr ""
+
+#: templates/agreements/payments.html:7
+msgid "Record"
+msgstr "درج کریں"
+
+#: templates/agreements/payments.html:7
+msgid "Acknowledge"
+msgstr "تسلیم کریں"
+
+#: templates/agreements/payments.html:7
+msgid "The schedule is created when the agreement becomes active."
+msgstr ""
+
+#: templates/agreements/preview.html:4
+msgid "Step 6 · Review"
+msgstr "مرحلہ 6 · جائزہ"
+
+#: templates/agreements/preview.html:5
+msgid "You are viewing a previous version."
+msgstr ""
+
+#: templates/agreements/preview.html:6
+msgid ""
+"When you send for review, this version is locked and hashed. Tenants then "
+"review it."
+msgstr ""
+
+#: templates/agreements/preview.html:6
+msgid "Lock this version and send it for review?"
+msgstr ""
+
+#: templates/agreements/preview.html:6
+msgid "Lock and send for review"
+msgstr "مقفل کریں اور جائزے کے لیے بھیجیں"
+
+#: templates/agreements/preview.html:8
+msgid "I accept the proposed terms"
+msgstr "میں مجوزہ شرائط قبول کرتا/کرتی ہوں"
+
+#: templates/agreements/preview.html:9
+msgid "Request a correction"
+msgstr "درستگی کی درخواست کریں"
+
+#: templates/agreements/preview.html:9
+msgid "Send correction request"
+msgstr "درستگی کی درخواست بھیجیں"
+
+#: templates/agreements/preview.html:11
+msgid "Back to overview"
+msgstr "جائزے پر واپس"
+
+#: templates/agreements/tenants.html:3
+msgid "Step 3 · Parties"
+msgstr "مرحلہ 3 · فریقین"
+
+#: templates/agreements/tenants.html:4
+msgid "Remove this party?"
+msgstr ""
+
+#: templates/agreements/tenants.html:4 templates/agreements/tenants.html:8
+msgid "Remove"
+msgstr "ہٹائیں"
+
+#: templates/agreements/tenants.html:5
+msgid "Invite a tenant"
+msgstr "کرایہ دار کو مدعو کریں"
+
+#: templates/agreements/tenants.html:5
+msgid "Send secure invitation"
+msgstr "محفوظ دعوت نامہ بھیجیں"
+
+#: templates/agreements/tenants.html:5
+msgid ""
+"The tenant receives a single-use link valid for 7 days and must sign in with"
+" the invited email address."
+msgstr ""
+
+#: templates/agreements/tenants.html:8
+msgid "None added."
+msgstr ""
+
+#: templates/agreements/tenants.html:9
+msgid "Add"
+msgstr "شامل کریں"
+
+#: templates/agreements/tenants.html:10
+msgid "Next: documents"
+msgstr ""
+
+#: templates/agreements/tenants.html:10
+msgid "Preview agreement"
+msgstr "کرایہ نامے کا پیش نظارہ"
+
+#: templates/agreements/terms.html:3
+msgid ""
+"This version is locked. To change agreed terms, start a revision from the "
+"overview; a new version will be created and earlier confirmations will "
+"become invalid."
+msgstr ""
+
+#: templates/agreements/terms.html:5
+msgid "Save and preview"
+msgstr "محفوظ کریں اور پیش نظارہ"
+
+#: templates/agreements/terms.html:5
+msgid "Save and manage tenants"
+msgstr ""
+
+#: templates/agreements/versions.html:5
+msgid "View text"
+msgstr ""
+
+#: templates/agreements/versions.html:6
+msgid "Consent records"
+msgstr "رضامندی کا ریکارڈ"
+
+#: templates/agreements/versions.html:6
+msgid "Invalidated"
+msgstr "کالعدم"
+
+#: templates/agreements/versions.html:7
+msgid "Verification decisions"
+msgstr ""
+
+#: templates/app_base.html:4 templates/public_base.html:6
+msgid "Menu"
+msgstr "مینو"
+
+#: templates/app_base.html:9 templates/dashboards/home.html:64
+#: templates/notifications/_dropdown.html:1
+#: templates/notifications/list.html:1 templates/notifications/list.html:2
+#: templates/partials/sidebar.html:3
+msgid "Notifications"
+msgstr "اطلاعات"
+
+#: templates/app_base.html:12
+msgid "Loading..."
+msgstr "لوڈ ہو رہا ہے..."
+
+#: templates/base.html:16
+msgid "Skip to content"
+msgstr "مواد پر جائیں"
+
+#: templates/base.html:17
+msgid ""
+"Demonstration mode: identity and police verification are SIMULATED. Use "
+"fictional data only. Not an official government service."
+msgstr ""
+
+#: templates/core/_about_body.html:1
+msgid ""
+"PakRent Verify is a digital tenancy registration and verification platform "
+"piloted for Abbottabad, Khyber Pakhtunkhwa. It connects landlords, tenants, "
+"property dealers, legal reviewers and police registration officers through "
+"one secure workflow, replacing photocopies, repeated visits and unverifiable"
+" paper agreements with versioned, hash-protected records."
+msgstr ""
+
+#: templates/core/_about_body.html:2
+msgid ""
+"The platform is built so that provincial rules can be configured rather than"
+" hard-coded, allowing expansion to other districts and provinces with "
+"different registration requirements."
+msgstr ""
+
+#: templates/core/_about_body.html:3
+msgid ""
+"PakRent Verify is an independent platform. It is not operated by, endorsed "
+"by or affiliated with any government department, police force or NADRA. No "
+"government logos, seals or insignia are used."
+msgstr ""
+
+#: templates/core/_faq_items.html:1 templates/core/faq.html:2
+#: templates/core/faq.html:4
+msgid "Frequently asked questions"
+msgstr "اکثر پوچھے جانے والے سوالات"
+
+#: templates/core/_faq_items.html:3
+msgid "Is a PakRent Verify agreement an official registration?"
+msgstr ""
+
+#: templates/core/_faq_items.html:3
+msgid ""
+"No. The platform prepares and records agreements and routes them to "
+"reviewers. Police registration is only official when an authorised officer "
+"records an official reference through an authorised integration. In "
+"demonstration mode all registrations are simulated and clearly labelled."
+msgstr ""
+
+#: templates/core/_faq_items.html:4
+msgid "Does electronic consent replace notarisation or stamp paper?"
+msgstr ""
+
+#: templates/core/_faq_items.html:4
+msgid ""
+"No. Electronic consent proves that each party viewed and confirmed the same "
+"version. Where the law requires notary attestation, stamp duty or signatures"
+" (for example under the KP Restriction of Rented Buildings (Security) Act "
+"2014), those steps must still be completed."
+msgstr ""
+
+#: templates/core/_faq_items.html:5
+msgid "What does the QR code show?"
+msgstr ""
+
+#: templates/core/_faq_items.html:5
+msgid ""
+"The agreement reference, version, issue date, whether the document is "
+"current, superseded or revoked, and whether registration is simulated or "
+"officially confirmed. It never shows names, CNIC numbers, phone numbers, "
+"addresses or rent."
+msgstr ""
+
+#: templates/core/_faq_items.html:6
+msgid "Is my CNIC verified with NADRA?"
+msgstr ""
+
+#: templates/core/_faq_items.html:6
+msgid ""
+"Not in this version. Identity documents are reviewed manually or, in "
+"demonstration mode, by a simulator. NADRA verification will only be enabled "
+"after official authorisation. A valid CNIC format is not proof of identity."
+msgstr ""
+
+#: templates/core/_faq_items.html:7
+msgid "What happens if the agreement changes?"
+msgstr ""
+
+#: templates/core/_faq_items.html:7
+msgid ""
+"Any change to agreed terms creates a new version with a new hash. Earlier "
+"confirmations become invalid and both parties must confirm again. Previous "
+"versions stay available to authorised users."
+msgstr ""
+
+#: templates/core/_features_body.html:2
+msgid "Multi-unit properties"
+msgstr ""
+
+#: templates/core/_features_body.html:2
+msgid "Register buildings with independently rented floors, flats or shops."
+msgstr ""
+
+#: templates/core/_features_body.html:3
+msgid "Version control"
+msgstr ""
+
+#: templates/core/_features_body.html:3
+msgid ""
+"Locked versions with SHA-256 hashes; edits create new versions and "
+"invalidate earlier consent."
+msgstr ""
+
+#: templates/core/_features_body.html:4
+msgid "OTP-confirmed consent"
+msgstr ""
+
+#: templates/core/_features_body.html:4
+msgid ""
+"Each party confirms the same version separately and receives a consent "
+"receipt."
+msgstr ""
+
+#: templates/core/_features_body.html:5
+msgid "Jurisdiction routing"
+msgstr ""
+
+#: templates/core/_features_body.html:5
+msgid ""
+"Localities map to police stations; provincial policies configure deadlines, "
+"references and documents."
+msgstr ""
+
+#: templates/core/_features_body.html:6
+msgid "QR verification"
+msgstr ""
+
+#: templates/core/_features_body.html:6
+msgid "Public check of document status without revealing personal data."
+msgstr ""
+
+#: templates/core/_features_body.html:7
+msgid "Security by design"
+msgstr ""
+
+#: templates/core/_features_body.html:7
+msgid ""
+"Encrypted identity numbers, private storage, rate limiting, MFA for officers"
+" and a hash-chained audit trail."
+msgstr ""
+
+#: templates/core/_features_body.html:8
+msgid "Renewal and termination"
+msgstr ""
+
+#: templates/core/_features_body.html:8
+msgid "Linked renewal agreements and acknowledged termination requests."
+msgstr ""
+
+#: templates/core/_features_body.html:9
+msgid "English and Urdu"
+msgstr ""
+
+#: templates/core/_features_body.html:9
+msgid ""
+"Right-to-left interface and Urdu PDF agreements. Optional rent payment "
+"records (no money is processed)."
+msgstr ""
+
+#: templates/core/_help_body.html:2
+msgid "Getting started"
+msgstr ""
+
+#: templates/core/_help_body.html:2
+msgid "Register and verify your email and mobile number."
+msgstr ""
+
+#: templates/core/_help_body.html:2
+msgid "Enter identity details and upload CNIC images."
+msgstr ""
+
+#: templates/core/_help_body.html:2
+msgid "Landlords: register a property, its units and ownership evidence."
+msgstr ""
+
+#: templates/core/_help_body.html:3
+msgid "Creating an agreement"
+msgstr ""
+
+#: templates/core/_help_body.html:3
+msgid "Choose the property and unit, then enter the rental terms."
+msgstr ""
+
+#: templates/core/_help_body.html:3
+msgid "Invite tenants by email and add the required references."
+msgstr ""
+
+#: templates/core/_help_body.html:3
+msgid "Preview and send for review. Confirm with the one-time code."
+msgstr ""
+
+#: templates/core/_help_body.html:4
+msgid "Checking a document"
+msgstr ""
+
+#: templates/core/_help_body.html:4
+msgid ""
+"Scan the QR code on a PDF, or open Verify Agreement and choose the PDF file."
+" The file is hashed in your browser and is never uploaded."
+msgstr ""
+
+#: templates/core/_help_body.html:5
+msgid "Account security"
+msgstr ""
+
+#: templates/core/_help_body.html:5
+msgid ""
+"Review signed-in devices under Devices and sessions. Never share one-time "
+"codes. Officers must use a second factor at every sign-in."
+msgstr ""
+
+#: templates/core/_help_body.html:6
+msgid "Need more help?"
+msgstr ""
+
+#: templates/core/_help_body.html:6 templates/core/contact.html:2
+#: templates/core/contact.html:4 templates/core/home.html:51
+#: templates/public_base.html:35
+msgid "Contact us"
+msgstr "رابطہ کریں"
+
+#: templates/core/_how_body.html:2
+msgid "Agreement lifecycle"
+msgstr ""
+
+#: templates/core/_how_body.html:3
+msgid ""
+"Draft: the landlord or an authorised dealer prepares terms, tenants, "
+"references and documents."
+msgstr ""
+
+#: templates/core/_how_body.html:4
+msgid ""
+"Review: the version is locked and hashed; tenants accept the invitation and "
+"review the terms, or request corrections."
+msgstr ""
+
+#: templates/core/_how_body.html:5
+msgid ""
+"Consent: each party separately confirms the exact version with a one-time "
+"code and receives a receipt."
+msgstr ""
+
+#: templates/core/_how_body.html:6
+msgid ""
+"Legal review: an approved legal reviewer checks the application and records "
+"any notary attestation reference."
+msgstr ""
+
+#: templates/core/_how_body.html:7
+msgid ""
+"Registration: the application is routed to the police station for the "
+"property's locality; the officer records a decision."
+msgstr ""
+
+#: templates/core/_how_body.html:8
+msgid ""
+"Final documents: a PDF with QR code is generated once and never modified; "
+"the agreement becomes active on its start date."
+msgstr ""
+
+#: templates/core/_how_body.html:9
+msgid ""
+"Renewal or termination: handled as new linked records, so history is never "
+"overwritten."
+msgstr ""
+
+#: templates/core/_privacy_body.html:1
+msgid ""
+"Demonstration privacy notice. A production deployment must be reviewed "
+"against applicable Pakistani law, institutional authorisation and data-"
+"residency requirements."
+msgstr ""
+
+#: templates/core/_privacy_body.html:2
+msgid "What we collect and why"
+msgstr ""
+
+#: templates/core/_privacy_body.html:2
+msgid ""
+"Account data (name, email, mobile) to operate your account and send "
+"notifications."
+msgstr ""
+
+#: templates/core/_privacy_body.html:2
+msgid ""
+"Identity number and document images, only to support tenancy verification. "
+"Identity numbers are encrypted; only the last digit is displayed."
+msgstr ""
+
+#: templates/core/_privacy_body.html:2
+msgid ""
+"Property details and agreement terms, to prepare and verify agreements."
+msgstr ""
+
+#: templates/core/_privacy_body.html:2
+msgid ""
+"References, witnesses and occupants, only where the applicable law requires "
+"them and after you confirm they were informed."
+msgstr ""
+
+#: templates/core/_privacy_body.html:2
+msgid ""
+"Minimal security metadata (truncated IP address, browser type, timestamps) "
+"to protect accounts and keep audit records."
+msgstr ""
+
+#: templates/core/_privacy_body.html:3
+msgid "Who can see it"
+msgstr ""
+
+#: templates/core/_privacy_body.html:3
+msgid ""
+"Parties to an agreement; the legal reviewer assigned to it; police officers "
+"of the station it is routed to; and administrators only in aggregate or "
+"masked form. There is no public search of people or CNIC numbers."
+msgstr ""
+
+#: templates/core/_privacy_body.html:4
+msgid "Your choices"
+msgstr ""
+
+#: templates/core/_privacy_body.html:4
+msgid ""
+"You can correct your profile, request correction of agreement data through "
+"the correction workflow, manage notifications and sessions, and request "
+"deletion of your account where records are not subject to a legal retention "
+"obligation."
+msgstr ""
+
+#: templates/core/_privacy_body.html:5
+msgid "Retention"
+msgstr ""
+
+#: templates/core/_privacy_body.html:5
+msgid ""
+"Finalised agreements and audit records are kept for the configured retention"
+" period. Uploaded documents may be deleted after that period."
+msgstr ""
+
+#: templates/core/_steps.html:2
+msgid "Register and verify contact details and identity"
+msgstr ""
+
+#: templates/core/_steps.html:2
+msgid "Register the property and its rental units"
+msgstr ""
+
+#: templates/core/_steps.html:2
+msgid "Create the agreement and invite the tenant"
+msgstr ""
+
+#: templates/core/_steps.html:2
+msgid "Both parties review and confirm the same version"
+msgstr ""
+
+#: templates/core/_steps.html:2
+msgid "Legal review, police registration and a verifiable PDF"
+msgstr ""
+
+#: templates/core/_terms_body.html:1
+msgid ""
+"PakRent Verify provides tools to prepare, confirm, review and verify rental "
+"agreement records. It does not provide legal advice."
+msgstr ""
+
+#: templates/core/_terms_body.html:1
+msgid ""
+"You must provide accurate information and may only submit documents you are "
+"entitled to share."
+msgstr ""
+
+#: templates/core/_terms_body.html:1
+msgid ""
+"Electronic consent records your confirmation of a specific version. It does "
+"not by itself satisfy legal requirements for signatures, stamp duty, notary "
+"attestation or police registration."
+msgstr ""
+
+#: templates/core/_terms_body.html:1
+msgid "Simulated verification in demonstration mode has no legal effect."
+msgstr ""
+
+#: templates/core/_terms_body.html:1
+msgid ""
+"Property dealers may prepare drafts but may not consent on behalf of a "
+"landlord or tenant."
+msgstr ""
+
+#: templates/core/_terms_body.html:1
+msgid ""
+"Misuse, including uploading forged documents or attempting to access other "
+"people's records, leads to suspension and may be reported to the competent "
+"authorities."
+msgstr ""
+
+#: templates/core/about.html:2 templates/core/about.html:4
+#: templates/public_base.html:32
+msgid "About us"
+msgstr "ہمارے بارے میں"
+
+#: templates/core/contact.html:4
+msgid ""
+"Questions about the platform, a pilot or an integration? Send us a message. "
+"Do not include CNIC numbers or other sensitive data."
+msgstr ""
+
+#: templates/core/contact.html:5
+msgid "Abbottabad, Khyber Pakhtunkhwa (pilot)"
+msgstr ""
+
+#: templates/core/contact.html:6
+msgid "Send message"
+msgstr "پیغام بھیجیں"
+
+#: templates/core/features.html:2 templates/core/features.html:4
+#: templates/public_base.html:10 templates/public_base.html:33
+msgid "Features"
+msgstr "خصوصیات"
+
+#: templates/core/help.html:2 templates/core/help.html:4
+#: templates/public_base.html:35
+msgid "Help center"
+msgstr "مددگار مرکز"
+
+#: templates/core/home.html:2
+msgid "Home"
+msgstr "صفحہ اول"
+
+#: templates/core/home.html:7
+msgid "Pilot: Abbottabad, Khyber Pakhtunkhwa"
+msgstr ""
+
+#: templates/core/home.html:8
+msgid "One Platform. Every Rental Agreement."
+msgstr ""
+
+#: templates/core/home.html:9
+msgid ""
+"Prepare rental agreements online, confirm them electronically, route them "
+"for legal review and police registration, and give every finalised document "
+"a verifiable QR code."
+msgstr ""
+
+#: templates/core/home.html:11
+msgid "Register as Landlord"
+msgstr "بطور مالک مکان رجسٹر کریں"
+
+#: templates/core/home.html:12
+msgid "Register as Tenant"
+msgstr "بطور کرایہ دار رجسٹر کریں"
+
+#: templates/core/home.html:13
+msgid "Verify Agreement"
+msgstr "کرایہ نامے کی تصدیق"
+
+#: templates/core/home.html:17
+msgid "Secure, Transparent and Verifiable"
+msgstr ""
+
+#: templates/core/home.html:19
+msgid "Both parties confirm the same immutable agreement version"
+msgstr ""
+
+#: templates/core/home.html:20
+msgid "Every change creates a new version and invalidates old consent"
+msgstr ""
+
+#: templates/core/home.html:21
+msgid ""
+"Private documents, encrypted identity numbers and a tamper-evident audit "
+"trail"
+msgstr ""
+
+#: templates/core/home.html:22
+msgid "Simulated and official verification are always shown separately"
+msgstr ""
+
+#: templates/core/home.html:24
+msgid "Properties on the platform"
+msgstr "پلیٹ فارم پر جائیدادیں"
+
+#: templates/core/home.html:25 templates/dashboards/home.html:13
+msgid "Active agreements"
+msgstr "فعال کرایہ نامے"
+
+#: templates/core/home.html:26
+msgid "Live counts from this installation's database."
+msgstr ""
+
+#: templates/core/home.html:31
+msgid "How the system works"
+msgstr "نظام کیسے کام کرتا ہے"
+
+#: templates/core/home.html:35
+msgid "Benefits for every stakeholder"
+msgstr "ہر فریق کے لیے فوائد"
+
+#: templates/core/home.html:37
+msgid "Landlords"
+msgstr "مالکان مکان"
+
+#: templates/core/home.html:37
+msgid ""
+"Register properties and units, invite tenants, track every application and "
+"receive expiry reminders."
+msgstr ""
+
+#: templates/core/home.html:38
+msgid ""
+"Review proposed terms, request corrections and keep authorised copies of "
+"your agreements in one place."
+msgstr ""
+
+#: templates/core/home.html:39
+msgid "Reviewers and police"
+msgstr "جائزہ کار اور پولیس"
+
+#: templates/core/home.html:39
+msgid ""
+"Jurisdiction-based queues show only applications routed to you, with "
+"complete version history."
+msgstr ""
+
+#: templates/core/home.html:44
+msgid "Security and transparency"
+msgstr "سیکیورٹی اور شفافیت"
+
+#: templates/core/home.html:45
+msgid ""
+"PakRent Verify is designed around least privilege: parties see their own "
+"records, reviewers see only what is assigned to them, and administrators see"
+" aggregate statistics rather than citizens' documents."
+msgstr ""
+
+#: templates/core/home.html:46
+msgid "SHA-256 content hashes for every locked agreement version"
+msgstr ""
+
+#: templates/core/home.html:46
+msgid "QR verification that never reveals names, CNICs, addresses or rent"
+msgstr ""
+
+#: templates/core/home.html:46
+msgid "One-time codes for consent and for privileged sign-ins"
+msgstr ""
+
+#: templates/core/home.html:46
+msgid "Hash-chained, append-only audit records"
+msgstr ""
+
+#: templates/core/home.html:47
+msgid "What this platform is not"
+msgstr "یہ پلیٹ فارم کیا نہیں ہے"
+
+#: templates/core/home.html:48
+msgid ""
+"PakRent Verify is not a government service. Electronic consent on this "
+"platform is not notarisation and does not replace stamp paper, notary "
+"attestation or police registration where the law requires them. Government "
+"integrations remain disabled until officially authorised."
+msgstr ""
+
+#: templates/core/how.html:2 templates/core/how.html:4
+#: templates/public_base.html:9 templates/public_base.html:32
+msgid "How it works"
+msgstr "طریقہ کار"
+
+#: templates/core/privacy.html:2 templates/core/privacy.html:4
+#: templates/public_base.html:36
+msgid "Privacy policy"
+msgstr "رازداری کی پالیسی"
+
+#: templates/dashboards/home.html:1 templates/partials/sidebar.html:2
+#: templates/public_base.html:17
+msgid "Dashboard"
+msgstr "ڈیش بورڈ"
+
+#: templates/dashboards/home.html:4
+#, python-format
+msgid "Welcome, %(n)s"
+msgstr "خوش آمدید، %(n)s"
+
+#: templates/dashboards/home.html:5
+msgid "All figures below are counted live from this platform's database."
+msgstr ""
+
+#: templates/dashboards/home.html:6
+msgid "Verify your e-mail and mobile number to take part in agreements."
+msgstr ""
+
+#: templates/dashboards/home.html:6
+msgid "Verify now"
+msgstr "ابھی تصدیق کریں"
+
+#: templates/dashboards/home.html:7
+#, python-format
+msgid ""
+"Your request for the %(r)s role is awaiting approval by an administrator."
+msgstr ""
+
+#: templates/dashboards/home.html:8
+msgid "You do not have an approved role yet."
+msgstr ""
+
+#: templates/dashboards/home.html:8
+msgid "Request a role"
+msgstr "کردار کی درخواست کریں"
+
+#: templates/dashboards/home.html:11 templates/dashboards/home.html:49
+#: templates/partials/sidebar.html:6 templates/properties/list.html:1
+msgid "Properties"
+msgstr "جائیدادیں"
+
+#: templates/dashboards/home.html:12
+msgid "Units occupied / total"
+msgstr "زیر قبضہ / کل یونٹ"
+
+#: templates/dashboards/home.html:14
+msgid "Outstanding rent (PKR)"
+msgstr "بقایا کرایہ (روپے)"
+
+#: templates/dashboards/home.html:15 templates/dashboards/home.html:53
+msgid "Agreements by status"
+msgstr "حیثیت کے لحاظ سے کرایہ نامے"
+
+#: templates/dashboards/home.html:15 templates/properties/detail.html:9
+msgid "No agreements yet."
+msgstr "ابھی کوئی کرایہ نامہ نہیں۔"
+
+#: templates/dashboards/home.html:16
+msgid "Expiring within 60 days"
+msgstr "60 دن میں ختم ہونے والے"
+
+#: templates/dashboards/home.html:17
+msgid "Add property"
+msgstr "جائیداد شامل کریں"
+
+#: templates/dashboards/home.html:20
+msgid "Current agreement"
+msgstr "موجودہ کرایہ نامہ"
+
+#: templates/dashboards/home.html:20
+#, python-format
+msgid "PKR %(r)s/month &middot; %(s)s to %(e)s"
+msgstr ""
+
+#: templates/dashboards/home.html:21
+msgid "Actions waiting for you"
+msgstr "آپ کے منتظر اقدامات"
+
+#: templates/dashboards/home.html:22
+msgid "Past agreements"
+msgstr "سابقہ کرایہ نامے"
+
+#: templates/dashboards/home.html:24
+msgid "No agreements yet. Your landlord will invite you."
+msgstr ""
+
+#: templates/dashboards/home.html:27
+msgid "Agreements prepared"
+msgstr ""
+
+#: templates/dashboards/home.html:30
+msgid "Landlords served"
+msgstr ""
+
+#: templates/dashboards/home.html:31
+msgid "None yet."
+msgstr ""
+
+#: templates/dashboards/home.html:33
+msgid "Legal officer"
+msgstr "قانونی افسر"
+
+#: templates/dashboards/home.html:34
+msgid "Pending applications"
+msgstr "زیر التوا درخواستیں"
+
+#: templates/dashboards/home.html:35
+msgid "Identity reviews pending"
+msgstr ""
+
+#: templates/dashboards/home.html:36
+msgid "Ownership reviews pending"
+msgstr ""
+
+#: templates/dashboards/home.html:37
+msgid "Approved / rejected / corrections"
+msgstr ""
+
+#: templates/dashboards/home.html:38
+msgid "Open review queue"
+msgstr "جائزے کی فہرست کھولیں"
+
+#: templates/dashboards/home.html:41
+msgid ""
+"Approvals recorded while demonstration mode is on are SIMULATED and are not "
+"official police registrations."
+msgstr ""
+
+#: templates/dashboards/home.html:42
+msgid "New (unassigned)"
+msgstr ""
+
+#: templates/dashboards/home.html:44
+msgid "Simulated approvals"
+msgstr "فرضی منظوریاں"
+
+#: templates/dashboards/home.html:46
+msgid "No applications for your station."
+msgstr ""
+
+#: templates/dashboards/home.html:48
+msgid "District oversight"
+msgstr ""
+
+#: templates/dashboards/home.html:52
+msgid "Pending verification"
+msgstr ""
+
+#: templates/dashboards/home.html:53 templates/dashboards/home.html:54
+#: templates/dashboards/home.html:61
+msgid "No data."
+msgstr ""
+
+#: templates/dashboards/home.html:54
+msgid "Agreements by district"
+msgstr ""
+
+#: templates/dashboards/home.html:56 templates/partials/sidebar.html:21
+msgid "System"
+msgstr "سسٹم"
+
+#: templates/dashboards/home.html:59
+msgid "Security events (7 days)"
+msgstr ""
+
+#: templates/dashboards/home.html:60
+msgid "Unresolved HIGH events"
+msgstr ""
+
+#: templates/dashboards/home.html:61
+msgid "Agreements by status (all districts)"
+msgstr ""
+
+#: templates/dashboards/home.html:62
+msgid "Recent platform activity"
+msgstr ""
+
+#: templates/dashboards/home.html:64 templates/notifications/_dropdown.html:2
+#: templates/notifications/list.html:3
+msgid "No notifications."
+msgstr "کوئی اطلاع نہیں۔"
+
+#: templates/dashboards/home.html:65
+msgid "Your recent activity"
+msgstr "آپ کی حالیہ سرگرمی"
+
+#: templates/dashboards/home.html:65
+msgid "No activity yet."
+msgstr ""
+
+#: templates/errors/403.html:3
+msgid "You do not have permission to view this page."
+msgstr ""
+
+#: templates/errors/403.html:3 templates/errors/404.html:3
+msgid "Go to home page"
+msgstr "صفحہ اول پر جائیں"
+
+#: templates/errors/404.html:2 templates/errors/404.html:3
+msgid "Page not found"
+msgstr "صفحہ نہیں ملا"
+
+#: templates/errors/404.html:3
+msgid "The page you requested does not exist or is not available to you."
+msgstr ""
+
+#: templates/notifications/_dropdown.html:1
+msgid "View all"
+msgstr "سب دیکھیں"
+
+#: templates/notifications/list.html:2
+msgid "Mark all as read"
+msgstr "سب کو پڑھا ہوا نشان زد کریں"
+
+#: templates/notifications/list.html:3 templates/review/_doclist.html:1
+#: templates/review/_state_filter.html:1
+msgid "Open"
+msgstr "کھولیں"
+
+#: templates/partials/sidebar.html:4
+msgid "Tenancy"
+msgstr "کرایہ داری"
+
+#: templates/partials/sidebar.html:9 templates/review/legal_queue.html:1
+msgid "Legal applications"
+msgstr "قانونی درخواستیں"
+
+#: templates/partials/sidebar.html:10 templates/review/identity_queue.html:1
+msgid "Identity reviews"
+msgstr "شناخت کے جائزے"
+
+#: templates/partials/sidebar.html:11 templates/review/property_queue.html:1
+msgid "Ownership reviews"
+msgstr "ملکیت کے جائزے"
+
+#: templates/partials/sidebar.html:12
+#: templates/review/termination_queue.html:1
+#: templates/review/termination_queue.html:2
+msgid "Disputed terminations"
+msgstr "متنازعہ اختتام"
+
+#: templates/partials/sidebar.html:14
+#: templates/review/registration_queue.html:1
+#: templates/review/registration_queue.html:2
+msgid "Registration applications"
+msgstr "رجسٹریشن کی درخواستیں"
+
+#: templates/partials/sidebar.html:15
+msgid "Administration"
+msgstr "انتظامیہ"
+
+#: templates/partials/sidebar.html:24
+msgid "Templates"
+msgstr "سانچے"
+
+#: templates/partials/sidebar.html:28
+msgid "Account"
+msgstr "اکاؤنٹ"
+
+#: templates/partials/sidebar.html:30
+msgid "Verification"
+msgstr "تصدیق"
+
+#: templates/partials/sidebar.html:31
+msgid "Verify a document"
+msgstr "دستاویز کی تصدیق"
+
+#: templates/properties/detail.html:3
+msgid "Edit"
+msgstr "ترمیم"
+
+#: templates/properties/detail.html:5 templates/properties/list.html:3
+#: templates/review/legal_queue.html:3
+msgid "Location"
+msgstr "مقام"
+
+#: templates/properties/detail.html:6
+msgid "Not matched - pending administrator correction"
+msgstr ""
+
+#: templates/properties/detail.html:6
+msgid "demonstration data"
+msgstr ""
+
+#: templates/properties/detail.html:7
+msgid "Rental units"
+msgstr "کرایہ کے یونٹ"
+
+#: templates/properties/detail.html:8
+msgid "Add unit"
+msgstr "یونٹ شامل کریں"
+
+#: templates/properties/detail.html:11 templates/properties/list.html:3
+#: templates/review/property_detail.html:1
+msgid "Ownership review"
+msgstr "ملکیت کا جائزہ"
+
+#: templates/properties/detail.html:12
+msgid ""
+"A positive result means a reviewer manually inspected your evidence. It is "
+"not an official land-record verification."
+msgstr ""
+
+#: templates/properties/detail.html:13
+msgid "No documents uploaded."
+msgstr ""
+
+#: templates/properties/detail.html:14
+msgid "Ownership document"
+msgstr ""
+
+#: templates/properties/detail.html:14
+msgid "Photograph"
+msgstr ""
+
+#: templates/properties/detail.html:15
+msgid "Submit for ownership review"
+msgstr ""
+
+#: templates/properties/form.html:3
+msgid ""
+"The police station is matched automatically from the tehsil and locality. "
+"Ownership evidence is reviewed manually; this is not an official land-record"
+" verification."
+msgstr ""
+
+#: templates/properties/list.html:2
+msgid "My properties"
+msgstr "میری جائیدادیں"
+
+#: templates/properties/list.html:2
+msgid "Register property"
+msgstr "جائیداد رجسٹر کریں"
+
+#: templates/properties/list.html:3
+msgid "Units"
+msgstr "یونٹ"
+
+#: templates/properties/list.html:4
+msgid "occupied"
+msgstr "زیر قبضہ"
+
+#: templates/properties/list.html:5
+msgid "No properties yet. Register your first property to create agreements."
+msgstr ""
+
+#: templates/public_base.html:11 templates/public_base.html:33
+#: templates/verify/index.html:1
+msgid "Verify agreement"
+msgstr "کرایہ نامے کی تصدیق"
+
+#: templates/public_base.html:12
+msgid "FAQ"
+msgstr "عمومی سوالات"
+
+#: templates/public_base.html:13
+msgid "Help"
+msgstr "مدد"
+
+#: templates/public_base.html:30
+msgid ""
+"An independent digital platform. It is not a government website and does not"
+" issue official government certificates."
+msgstr ""
+
+#: templates/public_base.html:31
+msgid "Platform"
+msgstr "پلیٹ فارم"
+
+#: templates/public_base.html:34
+msgid "Support"
+msgstr "معاونت"
+
+#: templates/public_base.html:37
+msgid "Demonstration build. Fictional data only."
+msgstr ""
+
+#: templates/review/_decision_form.html:1
+msgid "Record decision"
+msgstr "فیصلہ درج کریں"
+
+#: templates/review/_decision_form.html:1
+msgid "Record this decision? It is permanently logged."
+msgstr ""
+
+#: templates/review/_decision_form.html:1
+msgid "This request is closed."
+msgstr ""
+
+#: templates/review/_decision_form.html:2
+msgid "Decision history"
+msgstr "فیصلوں کی تاریخ"
+
+#: templates/review/_decision_form.html:2
+msgid "No decisions yet."
+msgstr ""
+
+#: templates/review/_doclist.html:1
+msgid "None"
+msgstr "کوئی نہیں"
+
+#: templates/review/_state_filter.html:1
+msgid "Decided"
+msgstr ""
+
+#: templates/review/_state_filter.html:1
+msgid "All"
+msgstr "تمام"
+
+#: templates/review/application.html:2
+msgid "Police registration review"
+msgstr "پولیس رجسٹریشن کا جائزہ"
+
+#: templates/review/application.html:3
+msgid ""
+"You may record decisions and request corrections. You cannot change the "
+"agreed terms. Access to this application is logged."
+msgstr ""
+
+#: templates/review/application.html:3
+msgid ""
+"Provider: SIMULATED. Approvals are recorded as simulated registrations and "
+"cannot be presented as official."
+msgstr ""
+
+#: templates/review/application.html:4
+msgid ""
+"The applicable policy requires notary attestation. Recording approval here "
+"is not notarisation; confirm attestation was obtained and record its "
+"reference."
+msgstr ""
+
+#: templates/review/application.html:6
+msgid "Electronic consent records"
+msgstr ""
+
+#: templates/review/application.html:7
+msgid "Identity documents of parties"
+msgstr ""
+
+#: templates/review/application.html:8
+msgid "Property and supporting documents"
+msgstr ""
+
+#: templates/review/application.html:10
+msgid "Acknowledgment record"
+msgstr ""
+
+#: templates/review/identity_detail.html:1
+msgid "Identity review"
+msgstr "شناخت کا جائزہ"
+
+#: templates/review/identity_detail.html:2
+msgid "Identity document review"
+msgstr ""
+
+#: templates/review/identity_detail.html:2
+msgid ""
+"Compare the document images with the declared details. A positive result is "
+"recorded as MANUALLY REVIEWED, not as official verification. Your access is "
+"logged."
+msgstr ""
+
+#: templates/review/identity_detail.html:3
+msgid "Account name"
+msgstr ""
+
+#: templates/review/identity_detail.html:3
+msgid "Name on document"
+msgstr ""
+
+#: templates/review/identity_detail.html:3
+msgid "Contact verified"
+msgstr ""
+
+#: templates/review/identity_queue.html:2
+msgid "Identity document reviews"
+msgstr ""
+
+#: templates/review/identity_queue.html:3
+msgid "Applicant"
+msgstr "درخواست گزار"
+
+#: templates/review/identity_queue.html:5
+msgid "No identity reviews in this view."
+msgstr ""
+
+#: templates/review/legal_queue.html:2
+msgid "Legal review applications"
+msgstr "قانونی جائزے کی درخواستیں"
+
+#: templates/review/legal_queue.html:4
+msgid "unassigned"
+msgstr "غیر تفویض شدہ"
+
+#: templates/review/legal_queue.html:5
+#: templates/review/registration_queue.html:5
+msgid "No applications in this view."
+msgstr ""
+
+#: templates/review/property_detail.html:2
+msgid ""
+"Manual review of ownership evidence. This is not an official land-record "
+"verification."
+msgstr ""
+
+#: templates/review/property_detail.html:3
+msgid "Ownership type"
+msgstr ""
+
+#: templates/review/property_detail.html:3
+msgid "Address"
+msgstr "پتہ"
+
+#: templates/review/property_detail.html:3
+msgid "Record reference"
+msgstr ""
+
+#: templates/review/property_detail.html:4
+msgid "Evidence"
+msgstr ""
+
+#: templates/review/property_queue.html:2
+msgid "Ownership evidence reviews"
+msgstr ""
+
+#: templates/review/property_queue.html:5
+msgid "No ownership reviews in this view."
+msgstr ""
+
+#: templates/review/registration_queue.html:2
+msgid ""
+"Only applications routed to your assigned police station are listed. There "
+"is no search of citizens."
+msgstr ""
+
+#: templates/review/registration_queue.html:3
+msgid "Locality"
+msgstr ""
+
+#: templates/review/registration_queue.html:4
+msgid "simulated provider"
+msgstr ""
+
+#: templates/review/termination_queue.html:2
+msgid ""
+"Record a reasoned legal decision. Upholding completes the termination "
+"record; it is not a court order or eviction."
+msgstr ""
+
+#: templates/review/termination_queue.html:3
+msgid "Response"
+msgstr ""
+
+#: templates/review/termination_queue.html:4
+msgid "Decision reasons"
+msgstr ""
+
+#: templates/review/termination_queue.html:4
+msgid "Reasons for the decision"
+msgstr ""
+
+#: templates/review/termination_queue.html:4
+msgid "Uphold and complete the termination?"
+msgstr ""
+
+#: templates/review/termination_queue.html:4
+msgid "Uphold termination"
+msgstr ""
+
+#: templates/review/termination_queue.html:4
+msgid "Dismiss request"
+msgstr ""
+
+#: templates/review/termination_queue.html:5
+msgid "No disputed terminations."
+msgstr ""
+
+#: templates/verify/index.html:3
+msgid "Verify a PakRent Verify document"
+msgstr "پاک رینٹ ویریفائی دستاویز کی تصدیق کریں"
+
+#: templates/verify/index.html:4
+msgid ""
+"Scan the QR code printed on the document, paste the verification link, or "
+"check a PDF file's fingerprint."
+msgstr ""
+
+#: templates/verify/index.html:5
+msgid "1. Verification link"
+msgstr ""
+
+#: templates/verify/index.html:5
+msgid "Paste the link or code from the QR code"
+msgstr ""
+
+#: templates/verify/index.html:5
+msgid "Verification link"
+msgstr ""
+
+#: templates/verify/index.html:5
+msgid "Check"
+msgstr "جانچیں"
+
+#: templates/verify/index.html:6
+msgid "2. Check a PDF file for modification"
+msgstr ""
+
+#: templates/verify/index.html:6
+msgid ""
+"The SHA-256 fingerprint is calculated in your browser. The file is never "
+"uploaded; only the fingerprint is compared."
+msgstr ""
+
+#: templates/verify/index.html:7 templates/verify/result.html:17
+msgid "PDF file"
+msgstr "پی ڈی ایف فائل"
+
+#: templates/verify/index.html:8
+msgid ""
+"A QR code verifies the associated platform record. A hash comparison "
+"verifies whether the digital file has been modified. Neither independently "
+"establishes legal validity or official identity verification."
+msgstr ""
+
+#: templates/verify/result.html:1
+msgid "Verification result"
+msgstr "تصدیق کا نتیجہ"
+
+#: templates/verify/result.html:3
+msgid "Too many verification requests. Please wait a minute and try again."
+msgstr ""
+
+#: templates/verify/result.html:4
+msgid "No matching document"
+msgstr "کوئی مماثل دستاویز نہیں ملی"
+
+#: templates/verify/result.html:4
+msgid ""
+"This verification code does not match any document issued by this PakRent "
+"Verify installation. Treat the document with caution."
+msgstr ""
+
+#: templates/verify/result.html:7
+msgid "Document found on PakRent Verify"
+msgstr "دستاویز پاک رینٹ ویریفائی پر موجود ہے"
+
+#: templates/verify/result.html:8
+msgid ""
+"DEMONSTRATION DOCUMENT — NOT AN OFFICIAL GOVERNMENT REGISTRATION CERTIFICATE"
+msgstr ""
+
+#: templates/verify/result.html:10
+msgid "version"
+msgstr ""
+
+#: templates/verify/result.html:11
+msgid "Issue date"
+msgstr "تاریخ اجراء"
+
+#: templates/verify/result.html:12
+msgid "Document status"
+msgstr "دستاویز کی حیثیت"
+
+#: templates/verify/result.html:12
+msgid "a newer version exists"
+msgstr ""
+
+#: templates/verify/result.html:13
+msgid "Current validity"
+msgstr "موجودہ قانونی حیثیت"
+
+#: templates/verify/result.html:16
+msgid "Check that your copy is unmodified"
+msgstr ""
+
+#: templates/verify/result.html:16
+msgid ""
+"Choose the PDF you received. Its SHA-256 fingerprint is computed in your "
+"browser and compared with the registered fingerprint below."
+msgstr ""
+
+#: templates/verify/result.html:17
+msgid "Registered SHA-256"
+msgstr ""
+
+#: templates/verify/result.html:18
+msgid ""
+"For privacy, names, CNIC numbers, phone numbers, addresses and rental "
+"amounts are never shown here. A QR code verifies the platform record; a hash"
+" comparison verifies the file. Neither independently establishes legal "
+"validity or official identity verification."
+msgstr ""

@@ -1,0 +1,13 @@
+{% extends "app_base.html" %}{% load i18n prv %}{% block title %}{% trans "Profile" %}{% endblock %}
+{% block content %}<h1 class="h4 fw-bold text-navy mb-3">{% trans "Profile" %}</h1>
+<div class="row g-3"><div class="col-lg-7"><div class="card"><div class="card-header">{% trans "Personal details" %}</div><div class="card-body">
+<form method="post" novalidate>{% csrf_token %}{% include "partials/form.html" %}<button class="btn btn-primary" type="submit">{% trans "Save profile" %}</button></form></div></div></div>
+<div class="col-lg-5">
+<div class="card mb-3"><div class="card-header">{% trans "Mobile number" %}</div><div class="card-body"><p class="small">{% trans "Current" %}: {{ user.masked_mobile }}</p>
+<form method="post" novalidate>{% csrf_token %}<input type="hidden" name="action" value="mobile">{% with form=mobile_form %}{% include "partials/form.html" %}{% endwith %}<button class="btn btn-outline-primary btn-sm" type="submit" data-confirm="{% trans 'Changing your number requires verifying it again. Continue?' %}">{% trans "Change number" %}</button></form></div></div>
+<div class="card"><div class="card-header">{% trans "Roles" %}</div><ul class="list-group list-group-flush">{% for ur in roles %}<li class="list-group-item d-flex justify-content-between"><span>{{ ur.role.name }}</span>{% status_badge ur.status ur.get_status_display %}</li>{% endfor %}</ul>
+{% if requestable %}<div class="card-body border-top"><form method="post" action="{% url 'accounts:request_role' %}">{% csrf_token %}<label class="form-label small fw-semibold" for="role-req">{% trans "Request an additional role" %}</label>
+<select class="form-select form-select-sm mb-2" name="role" id="role-req">{% for c in requestable %}<option value="{{ c }}">{{ c|title }}</option>{% endfor %}</select>
+<input class="form-control form-control-sm mb-2" name="license" placeholder="{% trans 'Licence / service number (professional roles)' %}"><button class="btn btn-sm btn-outline-primary">{% trans "Request" %}</button></form>
+<p class="small text-muted mb-0 mt-2">{% trans "Administrative roles cannot be requested; they are granted only by authorised administrators." %}</p></div>{% endif %}</div>
+</div></div>{% endblock %}

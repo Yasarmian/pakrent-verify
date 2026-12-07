@@ -1,0 +1,10 @@
+{% extends "app_base.html" %}{% load i18n %}{% block title %}{% trans "Electronic consent" %}{% endblock %}
+{% block content %}{% include "agreements/_header.html" %}{% include "agreements/_wizard.html" %}
+<div class="row g-3"><div class="col-lg-7">{% include "agreements/_document.html" %}</div><div class="col-lg-5"><div class="card"><div class="card-header">{% trans "Step 7 · Electronic consent" %}</div><div class="card-body">
+{% if existing %}<div class="alert alert-success">{% blocktrans with r=existing.receipt_number %}You confirmed this version. Receipt {{ r }}.{% endblocktrans %}</div>{% elif agreement.status != 'AWAITING_PARTY_CONSENT' %}<div class="alert alert-secondary">{% trans "This agreement is not awaiting confirmation." %}</div>{% else %}
+<div class="alert alert-light border small">{{ statement }}</div>
+<p class="small text-muted">{% trans "Electronic consent is different from a scanned or drawn signature, a cryptographic digital signature, a legally recognised electronic signature, or notarisation." %}</p>
+{% include "accounts/_demo_code.html" %}
+{% if code_sent %}<form method="post" novalidate>{% csrf_token %}<input type="hidden" name="idempotency_key" value="{{ idempotency_key }}">{% include "partials/form.html" %}<button class="btn btn-teal w-100" type="submit"><i class="bi bi-patch-check"></i> {% trans "Confirm this exact version" %}</button></form>{% endif %}
+<form method="post" class="mt-2">{% csrf_token %}<button class="btn btn-outline-primary w-100" name="action" value="send_code">{% if code_sent %}{% trans "Send a new code" %}{% else %}{% trans "Send one-time code" %}{% endif %}</button></form>{% endif %}
+</div></div></div></div>{% endblock %}

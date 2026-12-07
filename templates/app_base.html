@@ -1,0 +1,35 @@
+{% extends "base.html" %}{% load static i18n %}
+{% block body %}
+<nav class="navbar navbar-expand bg-white border-bottom sticky-top px-3">
+ <button class="btn btn-sm btn-outline-secondary d-lg-none me-2" type="button" data-toggle-sidebar aria-label="{% trans 'Menu' %}"><i class="bi bi-list"></i></button>
+ <a class="navbar-brand d-flex align-items-center gap-2 fw-bold text-navy" href="{% url 'dashboards:home' %}"><span class="logo"><i class="bi bi-check2"></i></span><span class="d-none d-sm-inline">{{ PLATFORM_NAME }}</span></a>
+ <div class="ms-auto d-flex align-items-center gap-2">
+  {% include "partials/lang_switch.html" %}
+  <div class="dropdown">
+   <button class="btn btn-sm btn-light position-relative" data-bs-toggle="dropdown" aria-label="{% trans 'Notifications' %}" hx-get="{% url 'notifications:dropdown' %}" hx-target="#notif-menu" hx-trigger="click once">
+    <i class="bi bi-bell"></i>{% if unread_notifications %}<span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">{{ unread_notifications }}</span>{% endif %}
+   </button>
+   <div class="dropdown-menu dropdown-menu-end notification-menu p-0" id="notif-menu"><div class="p-3 text-muted small">{% trans "Loading..." %}</div></div>
+  </div>
+  <div class="dropdown">
+   <button class="btn btn-sm btn-light dropdown-toggle" data-bs-toggle="dropdown"><i class="bi bi-person-circle"></i> <span class="d-none d-md-inline">{{ user.full_name|truncatechars:24 }}</span></button>
+   <ul class="dropdown-menu dropdown-menu-end">
+    <li><span class="dropdown-item-text small text-muted">{{ user.masked_email }}</span></li>
+    <li><a class="dropdown-item" href="{% url 'accounts:profile' %}"><i class="bi bi-person"></i> {% trans "Profile" %}</a></li>
+    <li><a class="dropdown-item" href="{% url 'accounts:identity' %}"><i class="bi bi-person-vcard"></i> {% trans "Identity verification" %}</a></li>
+    <li><a class="dropdown-item" href="{% url 'accounts:sessions' %}"><i class="bi bi-laptop"></i> {% trans "Devices and sessions" %}</a></li>
+    <li><a class="dropdown-item" href="{% url 'accounts:password_change' %}"><i class="bi bi-key"></i> {% trans "Change password" %}</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button class="dropdown-item" type="submit" data-no-disable><i class="bi bi-box-arrow-right"></i> {% trans "Sign out" %}</button></form></li>
+   </ul>
+  </div>
+ </div>
+</nav>
+<div class="app-shell">
+ <aside class="sidebar py-3" id="sidebar">{% include "partials/sidebar.html" %}</aside>
+ <main class="app-main" id="main">
+  {% include "partials/messages.html" %}
+  {% block content %}{% endblock %}
+ </main>
+</div>
+{% endblock %}

@@ -1,0 +1,6 @@
+-r requirements.txt
+pytest==9.2.0          # Test runner
+pytest-django==4.14.0  # Django integration for pytest
+pytest-cov==7.1.0      # Coverage measurement
+pypdf==7.3.0           # Tests: extract text from generated PDFs (verification URL, demo banner)
+polib==1.2.0           # Dev tool: merges scripts/ur_translations.py into the Urdu .po file

@@ -1,0 +1,9 @@
+{% load i18n %}{% include "core/_steps.html" %}
+<h2 class="h5 fw-bold mt-4">{% trans "Agreement lifecycle" %}</h2>
+<ol class="small"><li>{% trans "Draft: the landlord or an authorised dealer prepares terms, tenants, references and documents." %}</li>
+<li>{% trans "Review: the version is locked and hashed; tenants accept the invitation and review the terms, or request corrections." %}</li>
+<li>{% trans "Consent: each party separately confirms the exact version with a one-time code and receives a receipt." %}</li>
+<li>{% trans "Legal review: an approved legal reviewer checks the application and records any notary attestation reference." %}</li>
+<li>{% trans "Registration: the application is routed to the police station for the property's locality; the officer records a decision." %}</li>
+<li>{% trans "Final documents: a PDF with QR code is generated once and never modified; the agreement becomes active on its start date." %}</li>
+<li>{% trans "Renewal or termination: handled as new linked records, so history is never overwritten." %}</li></ol>

@@ -1,0 +1,1 @@
+{% load i18n %}<ol class="wizard-steps mb-3" aria-label="{% trans 'Progress' %}">{% for s in wizard %}<li class="{{ s.state }}"{% if s.state == 'current' %} aria-current="step"{% endif %}><span class="fw-semibold">{{ forloop.counter }}.</span> {{ s.label }}</li>{% endfor %}</ol>
