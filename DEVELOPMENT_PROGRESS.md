@@ -1,6 +1,6 @@
 # Development progress
 
-Last updated: 2026-12-07. Status key: ✅ done and tested · ⚠️ done with limitation · ❌ not done (out of scope or blocked).
+Last updated: 2026-12-08. Status key: ✅ done and tested · ⚠️ done with limitation · ❌ not done (out of scope or blocked).
 
 ## Modules
 
@@ -41,6 +41,9 @@ Last updated: 2026-12-07. Status key: ✅ done and tested · ⚠️ done with li
 | 2026-12-07 | `collectstatic` | OK |
 | 2026-12-07 | Load test 10/25/50 clients | ≈350 req/s, 0 errors (docs/PERFORMANCE.md) |
 | 2026-12-07 | Smoke test all pages × 9 roles | no 500 responses |
+| 2026-12-08 | `pytest` full suite | 140 passed, 0 failed |
+| 2026-12-08 | Clean unzip → fresh venv → `setup_local.py` → runserver → browser sign-in as landlord, tenant, legal, police, sysadmin (MFA), public verify, Urdu | all OK; fixed Urdu overflow and demo OTP cooldown |
+| 2026-12-08 | Clean copy → `setup_local.py --docker` → `docker compose up` → seed → browser sign-in + PDF download | OK (Linux Docker; not tested on Windows itself) |
 
 ## Open items before a real pilot
 1. Legal opinion on electronic consent, notarisation and stamp duty (legal matrix open questions).
@@ -50,5 +53,5 @@ Last updated: 2026-12-07. Status key: ✅ done and tested · ⚠️ done with li
 5. Decide data-retention periods.
 
 ## Not done
-* No GitHub repository created and nothing pushed (awaiting the owner's go-ahead).
+* Repository: github.com/Yasarmian/pakrent-verify (owner to set visibility to private).
 * No live deployment.

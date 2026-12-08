@@ -5,94 +5,52 @@ PostgreSQL row locks, partial unique indexes and triggers).
 
 ## 1. Local development — Windows (PowerShell)
 
-```powershell
-# 1. Prerequisites: Python 3.13 (python.org, tick "Add to PATH"), PostgreSQL 16 (EDB installer), Git,
-#    GNU gettext for Windows (for compilemessages; optional - see note)
-git clone <your-repo-url> pakrent_verify
-cd pakrent_verify
+Step-by-step instructions, tested from a clean unzip: **[RUN_ON_WINDOWS.md](../RUN_ON_WINDOWS.md)**
+(Docker Desktop or Python + PostgreSQL). Short version of the Python route:
 
-# 2. Virtual environment
+```powershell
 py -3.13 -m venv .venv
-.\.venv\Scripts\Activate.ps1
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe scripts\setup_local.py      # asks for the PostgreSQL 'postgres' password
+.\.venv\Scripts\python.exe manage.py runserver
 ```
 
-If PowerShell says *"running scripts is disabled on this system"*, either allow scripts for your user only:
+`scripts/setup_local.py` writes `.env` with random keys, creates the database, migrates, seeds reference data and
+fictional demo accounts (`demo_credentials.txt`) and runs the demo scenario. Calling `.venv\Scripts\python.exe`
+directly avoids PowerShell's *"running scripts is disabled"* error. If you prefer activating the venv, allow scripts
+for your user once: `Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned`, then `.\.venv\Scripts\Activate.ps1`.
 
-```powershell
-Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
-```
+Urdu translations are committed pre-compiled, so GNU gettext is only needed if you change `django.po`
+(`python manage.py compilemessages -l ur`).
 
-**or skip activation entirely** and call the venv's Python directly (works under any policy):
-
-```powershell
-.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
-.\.venv\Scripts\python.exe manage.py migrate
-# ... use .\.venv\Scripts\python.exe instead of "python" in every command below
-```
-
-Continue (activated venv):
-
-```powershell
-python -m pip install --upgrade pip
-pip install -r requirements-dev.txt
-
-# 3. Database (psql from the PostgreSQL bin folder, as the postgres superuser)
-psql -U postgres -c "CREATE USER pakrent WITH PASSWORD 'choose-a-local-password' CREATEDB;"
-psql -U postgres -c "CREATE DATABASE pakrent_verify OWNER pakrent;"
-
-# 4. Configuration
-Copy-Item .env.example .env
-python -c "import secrets; print(secrets.token_urlsafe(50))"          # -> DJANGO_SECRET_KEY, HASH_PEPPER, JWT_SIGNING_KEY, AUDIT_CHECKPOINT_KEY (one each)
-python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"   # -> FIELD_ENCRYPTION_KEY
-notepad .env      # paste the keys; set DATABASE_URL=postgres://pakrent:<password>@localhost:5432/pakrent_verify
-
-# 5. Schema, translations, demo data
-python manage.py migrate
-python manage.py compilemessages -l ur        # needs gettext; see note
-python manage.py seed_reference_data
-python manage.py seed_demo_accounts --output demo_credentials.txt
-python manage.py run_demo_scenario            # optional: PKR 30,000 rent scenario end to end
-
-# 6. Run
-python manage.py runserver
-# open http://127.0.0.1:8000  ;  API docs: http://127.0.0.1:8000/api/v1/docs/
-
-# 7. Tests
-pytest --cov=apps --cov=integrations
-```
-
-*Note on gettext:* without gettext the Urdu UI falls back to English. Install it from
-<https://mlocati.github.io/articles/gettext-iconv-windows.html>, or use Docker (which compiles translations at build time).
+To run the tests: `.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt`, then `.\.venv\Scripts\python.exe -m pytest`.
 
 ## 2. Local development — Linux / macOS
 
 ```bash
-sudo apt install python3.13 python3.13-venv postgresql gettext      # Debian/Ubuntu; use brew on macOS
-git clone <your-repo-url> pakrent_verify && cd pakrent_verify
+sudo apt install python3.13 python3.13-venv postgresql      # Debian/Ubuntu; use brew on macOS
 python3.13 -m venv .venv && source .venv/bin/activate
-pip install -r requirements-dev.txt
-sudo -u postgres psql -c "CREATE USER pakrent WITH PASSWORD 'choose-a-local-password' CREATEDB;"
-sudo -u postgres psql -c "CREATE DATABASE pakrent_verify OWNER pakrent;"
-cp .env.example .env    # fill keys as above
-python manage.py migrate && python manage.py compilemessages -l ur
-python manage.py seed_reference_data && python manage.py seed_demo_accounts --output demo_credentials.txt
+pip install -r requirements.txt
+sudo -u postgres psql -c "ALTER USER postgres PASSWORD 'choose-a-password';"   # if it has none
+python scripts/setup_local.py
 python manage.py runserver
 ```
 
 `demo_credentials.txt` is created with permissions 0600 and is git-ignored. Passwords are random on every run.
 
-## 3. Docker Compose (PostgreSQL + MinIO private storage + web)
+## 3. Docker Compose (PostgreSQL + web)
 
 ```bash
-cp .env.example .env          # fill the keys; DATABASE_URL/STORAGE_* are overridden by compose
-docker compose up --build
-docker compose exec web python manage.py seed_demo_accounts --output /tmp/demo.txt
-docker compose exec web cat /tmp/demo.txt
+python scripts/setup_local.py --docker      # writes .env with random keys and a database password
+docker compose up --build                   # http://localhost:8000
+docker compose exec web python manage.py seed_demo_accounts
+docker compose exec -e EMAIL_BACKEND=django.core.mail.backends.locmem.EmailBackend web python manage.py run_demo_scenario
 ```
 
-Compose needs `POSTGRES_PASSWORD`, `STORAGE_ACCESS_KEY` and `STORAGE_SECRET_KEY` (MinIO root credentials, secret
-at least 8 characters) in `.env`; it refuses to start without them. It runs production settings over plain HTTP on
-localhost (`SECURE_SSL_REDIRECT=false`). Never expose that configuration publicly.
+Compose runs production settings over plain HTTP on localhost (`SECURE_SSL_REDIRECT=false`, no HSTS) and keeps
+documents in a private Docker volume (`ALLOW_LOCAL_PRIVATE_STORAGE=true`). Never expose that configuration publicly;
+real deployments use private S3-compatible storage (§4). Tested 2026-12-08: build, start, sign-in with MFA, PDF
+download.
 
 ## 4. Render (Blueprint)
 
@@ -105,7 +63,7 @@ localhost (`SECURE_SSL_REDIRECT=false`). Never expose that configuration publicl
    * `STORAGE_BUCKET`, `STORAGE_ENDPOINT`, `STORAGE_ACCESS_KEY`, `STORAGE_SECRET_KEY` — a *private* bucket (AWS S3, Cloudflare R2, Backblaze B2, Wasabi). Render disks are ephemeral; production refuses to start without storage.
    * `ALLOWED_HOSTS` (`pakrent-verify.onrender.com`), `CSRF_TRUSTED_ORIGINS` (`https://pakrent-verify.onrender.com`), `SITE_URL` (used in QR codes).
    * E-mail SMTP settings.
-4. Deploy. The container entrypoint runs `migrate`; `collectstatic` and `compilemessages` run at image build.
+4. Deploy. The container entrypoint runs `migrate`; `collectstatic` runs at image build (translations are pre-compiled).
 5. Create the first system administrator from the Render **Shell**:
    `python manage.py create_system_admin --email admin@your-domain --name "Administrator"` (prompts for password).
 6. For a public demo keep `DEMO_MODE=true` and run `seed_demo_accounts` in the Shell. For real use set
@@ -182,7 +140,7 @@ python manage.py shell -c "from apps.audit.services import verify_chain; print(v
 | CSRF failure page after login | `CSRF_TRUSTED_ORIGINS` must include the scheme: `https://host` |
 | Redirect loop behind a proxy | Proxy must send `X-Forwarded-Proto: https` |
 | Static files 404 / 500 with DEBUG off | Run `collectstatic`; the Docker build does this |
-| Urdu UI shows English | `compilemessages -l ur` (needs gettext) |
+| Urdu UI shows English | Check `locale/ur/LC_MESSAGES/django.mo` exists; after editing `django.po` run `compilemessages -l ur` (needs gettext) |
 | `InvalidToken` when viewing identities | Wrong `FIELD_ENCRYPTION_KEY` for this database |
 | OTP never arrives (demo) | Console provider prints to server log; demo accounts also see the code on screen |
 | `psycopg.OperationalError` | Check `DATABASE_URL`, that PostgreSQL is running and accepts the user |

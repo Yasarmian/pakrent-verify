@@ -2,6 +2,21 @@
 
 All notable changes. Format based on Keep a Changelog; versions follow SemVer.
 
+## [0.1.1] — 2026-12-08 — easier local setup
+
+### Added
+- `scripts/setup_local.py`: one command writes `.env` with random keys, creates the database, migrates and loads
+  demo data (`--docker` writes `.env` for docker compose). Re-running keeps existing secret keys.
+- `RUN_ON_WINDOWS.md`: step-by-step Windows instructions (Docker Desktop or Python + PostgreSQL).
+- Compiled Urdu translations are committed, so gettext is not needed to run the app.
+
+### Fixed
+- Urdu pages had a large horizontal scroll area (skip link positioned off-screen with `left:-999px`).
+- Demo accounts could not sign in again within a minute (OTP resend cooldown); the cooldown now applies only to
+  real accounts. The hourly limit still applies to everyone.
+- docker compose used the MinIO images, which are no longer published on Docker Hub; compose now stores
+  documents in a private Docker volume, and the image no longer needs apt packages.
+
 ## [0.1.0] — 2026-12-07 — first demonstration release
 
 ### Added

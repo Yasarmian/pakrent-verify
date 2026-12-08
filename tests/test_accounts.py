@@ -141,6 +141,18 @@ class TestOTP:
         with pytest.raises(DomainError):
             services.verify_otp(user, OTPChallenge.Purpose.MOBILE_VERIFY, code)
 
+    def test_resend_cooldown_real_vs_demo_account(self, people, settings):
+        settings.OTP_DISABLE_COOLDOWN = False
+        user = people["tenant"]
+        user.is_demo_account = False
+        user.save(update_fields=["is_demo_account"])
+        services.issue_otp(user, OTPChallenge.Purpose.LOGIN_MFA)
+        with pytest.raises(DomainError):  # real accounts must wait before another SMS
+            services.issue_otp(user, OTPChallenge.Purpose.LOGIN_MFA)
+        user.is_demo_account = True
+        user.save(update_fields=["is_demo_account"])
+        services.issue_otp(user, OTPChallenge.Purpose.LOGIN_MFA)  # fictional demo account: no SMS, no wait
+
     def test_otp_bound_to_purpose(self, people):
         user = people["tenant"]
         _c, code = services.issue_otp(user, OTPChallenge.Purpose.MOBILE_VERIFY)

@@ -1,6 +1,8 @@
-# Local, production-like stack: PostgreSQL + MinIO (private S3-compatible storage) + the web app.
-# Usage: cp .env.example .env (fill in the keys, POSTGRES_PASSWORD and STORAGE_ACCESS_KEY/SECRET_KEY),
-# then: docker compose up --build
+# Local demonstration stack: PostgreSQL + the web app (production settings over plain HTTP on localhost).
+# Usage:  python scripts/setup_local.py --docker   (writes .env with random keys)
+#         docker compose up --build                 then open http://localhost:8000
+# Documents are kept in a private Docker volume. For a real deployment use private S3-compatible storage
+# (STORAGE_* variables) instead - see docs/13_deployment.md.
 services:
   db:
     image: postgres:16
@@ -13,38 +15,22 @@ services:
       test: ["CMD-SHELL", "pg_isready -U pakrent -d pakrent_verify"]
       interval: 5s
       retries: 10
-  minio:
-    image: minio/minio:latest
-    command: server /data --console-address ":9001"
-    environment:
-      MINIO_ROOT_USER: ${STORAGE_ACCESS_KEY:?set STORAGE_ACCESS_KEY in .env}
-      MINIO_ROOT_PASSWORD: ${STORAGE_SECRET_KEY:?set STORAGE_SECRET_KEY in .env}
-    volumes: [miniodata:/data]
-    ports: ["9001:9001"]
-  minio-init:
-    image: minio/mc:latest
-    depends_on: [minio]
-    environment:
-      MC_HOST_local: http://${STORAGE_ACCESS_KEY:?set STORAGE_ACCESS_KEY in .env}:${STORAGE_SECRET_KEY:?set STORAGE_SECRET_KEY in .env}@minio:9000
-    entrypoint: ["/bin/sh", "-c", "sleep 3 && mc mb --ignore-existing local/pakrent-private && mc anonymous set none local/pakrent-private"]
   web:
     build: .
     env_file: .env
     environment:
       DJANGO_SETTINGS_MODULE: config.settings.production
-      DATABASE_URL: postgres://pakrent:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}@db:5432/pakrent_verify
-      STORAGE_BUCKET: pakrent-private
-      STORAGE_ENDPOINT: http://minio:9000
-      STORAGE_ACCESS_KEY: ${STORAGE_ACCESS_KEY:?set STORAGE_ACCESS_KEY in .env}
-      STORAGE_SECRET_KEY: ${STORAGE_SECRET_KEY:?set STORAGE_SECRET_KEY in .env}
-      STORAGE_SSE: "false"
+      DATABASE_URL: postgres://pakrent:${POSTGRES_PASSWORD}@db:5432/pakrent_verify
+      ALLOW_LOCAL_PRIVATE_STORAGE: "true"
+      PRIVATE_MEDIA_ROOT: /data/private_media
       SECURE_SSL_REDIRECT: "false"   # local HTTP only; keep true behind HTTPS in real deployments
+      SECURE_HSTS_SECONDS: "0"       # no HSTS for http://localhost
       ALLOWED_HOSTS: localhost,127.0.0.1
-      CSRF_TRUSTED_ORIGINS: http://localhost:8000
+      CSRF_TRUSTED_ORIGINS: http://localhost:8000,http://127.0.0.1:8000
+    volumes: [documents:/data/private_media]
     depends_on:
       db: {condition: service_healthy}
-      minio-init: {condition: service_completed_successfully}
     ports: ["8000:8000"]
 volumes:
   pgdata:
-  miniodata:
+  documents:

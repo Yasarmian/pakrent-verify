@@ -31,7 +31,7 @@ collectstatic and the full suite with coverage against a PostgreSQL 16 service c
 
 | Run | Result |
 |---|---|
-| Full suite | **139 collected, 139 passed, 0 failed**, 95.8 s wall time |
+| Full suite | **139 collected, 139 passed, 0 failed**, 95.8 s wall time (2026-12-08 re-run after setup fixes: 140 passed) |
 | Line coverage, all of `apps/` + `integrations/` | **81 %** (6,693 statements, 1,255 missed) — includes views/forms/templates code paths |
 | Line coverage, critical logic modules (below) | **89 %** (2,168 statements, 242 missed) |
 | `manage.py check` | no issues |

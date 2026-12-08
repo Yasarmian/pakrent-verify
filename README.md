@@ -21,25 +21,24 @@ provinces.
 * Renewal, termination, rent payment records, reminders at 30/15/7/0 days, dashboards, Urdu UI, hash-chained audit log.
 * REST API under `/api/v1/` with Swagger at `/api/v1/docs/`.
 
-## Quick start (Linux/macOS)
+## Quick start
+
+**Windows:** follow [RUN_ON_WINDOWS.md](RUN_ON_WINDOWS.md) (Docker Desktop or Python + PostgreSQL).
+
+**Linux/macOS** (PostgreSQL installed):
 
 ```bash
 python3.13 -m venv .venv && source .venv/bin/activate
-pip install -r requirements-dev.txt
-cp .env.example .env        # fill the keys - see docs/13_deployment.md
-createdb pakrent_verify     # or use the psql commands in the deployment guide
-python manage.py migrate
-python manage.py compilemessages -l ur
-python manage.py seed_reference_data
-python manage.py seed_demo_accounts --output demo_credentials.txt
-python manage.py runserver
+pip install -r requirements.txt
+python scripts/setup_local.py      # .env with random keys, database, demo accounts, demo scenario
+python manage.py runserver         # http://127.0.0.1:8000 - logins in demo_credentials.txt
 ```
 
-Windows PowerShell (including the no-script-activation alternative), Docker, Render and Railway:
-[docs/13_deployment.md](docs/13_deployment.md).
+**Docker:** `python scripts/setup_local.py --docker && docker compose up --build`, then
+`docker compose exec web python manage.py seed_demo_accounts`.
 
-Demo: `python manage.py run_demo_scenario` runs the reference case (PKR 30,000 monthly rent, PKR 60,000 deposit,
-12 months, 30 days' notice, 10 % yearly increase) end to end with fictional accounts.
+The demo scenario is the reference case (PKR 30,000 monthly rent, PKR 60,000 deposit, 12 months, 30 days' notice,
+10 % yearly increase) run end to end with fictional accounts. More: [docs/13_deployment.md](docs/13_deployment.md).
 
 ## Tests
 
@@ -47,7 +46,7 @@ Demo: `python manage.py run_demo_scenario` runs the reference case (PKR 30,000 m
 pytest --cov=apps --cov=integrations
 ```
 
-Latest run (2026-12-07): 139 passed; 81 % line coverage overall, 89 % on critical logic modules. Details and the
+Latest run (2026-12-08): 140 passed; 81 % line coverage overall, 89 % on critical logic modules. Details and the
 mapping of the 29 required scenarios: [docs/12_testing.md](docs/12_testing.md). Load test: [docs/PERFORMANCE.md](docs/PERFORMANCE.md).
 
 ## Layout

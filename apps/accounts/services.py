@@ -204,7 +204,10 @@ def issue_otp(user, purpose, *, context_hash="", channel="sms"):
     recent = OTPChallenge.objects.filter(user=user, purpose=purpose, consumed_at__isnull=True,
                                          created_at__gte=timezone.now() - timedelta(
                                              seconds=settings.OTP_RESEND_COOLDOWN_SECONDS)).exists()
-    if recent and not getattr(settings, "OTP_DISABLE_COOLDOWN", False):
+    # Fictional demo accounts receive no real SMS, so the resend cooldown only gets in the way of demonstrations
+    # (e.g. signing in again within a minute). The hourly rate limit below still applies to them.
+    demo_account = settings.DEMO_MODE and getattr(user, "is_demo_account", False)
+    if recent and not demo_account and not getattr(settings, "OTP_DISABLE_COOLDOWN", False):
         raise DomainError(_("Please wait a minute before requesting another code."), code="otp_cooldown")
     if not ratelimit.hit("otp-issue", str(user.pk), 10, 3600):
         raise DomainError(_("Too many codes requested. Try again later."), code="rate_limited")
